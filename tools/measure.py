@@ -1,0 +1,200 @@
+"""Measures ScaleFables snippets for the bank builder (tools/build-bank.js).
+
+Every growth rate, memory class and parallel claim in the bank comes from here, by running the
+code, never from a hand-written answer.
+
+Input (JSON on stdin): [{"key", "code", "sizes", "measure": "ops" | "mem" | "order"}]
+  The code defines work(n). "ops" counts the steps work(n) takes at each size; "mem" measures its
+  peak memory; "order" runs it with its loop in the given order and in a shuffled order and says
+  whether the result changed (which is what decides if the iterations could run in parallel).
+
+Output (JSON): {key: {"values": [...], "class": "n^2", "fit": {...}} or {"same": true/false}}
+
+Counting steps: every Python line run inside the snippet counts one, and the hidden work inside
+list operations counts too. Snippets build their lists with make_list(...), a list that counts
+each element it touches when searched (in, index, count), copied (slices), shifted (insert,
+pop(0)) or walked by a builtin (max, min, sum). That is how "x in items" inside a loop shows up
+as quadratic, as it really is.
+"""
+import json
+import math
+import random
+import sys
+import tracemalloc
+
+OPS = [0]
+
+
+class CountingList(list):
+    def _touch(self, k):
+        OPS[0] += k
+
+    def __contains__(self, x):
+        for i, v in enumerate(list.__iter__(self)):
+            OPS[0] += 1
+            if v == x:
+                return True
+        return False
+
+    def index(self, x, *args):
+        for i, v in enumerate(list.__iter__(self)):
+            OPS[0] += 1
+            if v == x:
+                return i
+        raise ValueError(x)
+
+    def count(self, x):
+        self._touch(len(self))
+        return list.count(self, x)
+
+    def __iter__(self):
+        for v in list.__iter__(self):
+            OPS[0] += 1
+            yield v
+
+    def __getitem__(self, i):
+        if isinstance(i, slice):
+            out = CountingList(list.__getitem__(self, i))
+            self._touch(len(out))
+            return out
+        return list.__getitem__(self, i)
+
+    def insert(self, i, x):
+        self._touch(max(1, len(self) - i))
+        list.insert(self, i, x)
+
+    def pop(self, i=-1):
+        self._touch(len(self) - i if i >= 0 else 1)
+        return list.pop(self, i)
+
+    def copy(self):
+        self._touch(len(self))
+        return CountingList(self)
+
+    def __add__(self, other):
+        self._touch(len(self) + len(other))
+        return CountingList(list.__add__(self, other))
+
+
+def make_list(items=()):
+    return CountingList(items)
+
+
+CLASSES = {
+    "1": lambda n: 1.0,
+    "log n": lambda n: math.log2(n),
+    "n": lambda n: float(n),
+    "n log n": lambda n: n * math.log2(n),
+    "n^2": lambda n: float(n * n),
+    "n^3": lambda n: float(n ** 3),
+    "2^n": lambda n: 2.0 ** n,
+}
+
+
+def classify(sizes, values, candidates=None):
+    """The growth class whose shape best matches the measurements: the one for which
+    value / f(n) stays most nearly constant across the sizes."""
+    best, best_spread, spreads = None, None, {}
+    for name, f in CLASSES.items():
+        if candidates and name not in candidates:
+            continue
+        if name == "2^n" and max(sizes) > 60:
+            continue  # exponential code can only be run at small sizes, so only test it there
+        ratios = [v / f(n) for n, v in zip(sizes, values) if v > 0]
+        if len(ratios) < len(sizes):
+            continue
+        lo, hi = min(ratios), max(ratios)
+        spread = hi / lo if lo > 0 else float("inf")
+        spreads[name] = round(spread, 3)
+        if best_spread is None or spread < best_spread:
+            best, best_spread = name, spread
+    return best, spreads
+
+
+def prepare(code, n, order=None, plain=False):
+    """Runs the code's definitions and builds its input, outside any measurement. The snippet's
+    input is not part of its cost: only what target(*args) does is counted. `plain` uses ordinary
+    lists (memory and order checks need no step counting, and counting would slow them down)."""
+    env = {"make_list": list if plain else make_list, "__name__": "__puzzle__", "ORDER": order or (lambda seq: seq)}
+    exec(compile(code, "<puzzle>", "exec"), env)
+    return env["target"], env["setup"](n)
+
+
+def run(code, n, order=None):
+    target, args = prepare(code, n, order, plain=True)
+    return target(*args)
+
+
+def count_ops(code, n):
+    OPS[0] = 0
+
+    def tracer(frame, event, arg):
+        if frame.f_code.co_filename == "<puzzle>":
+            if event == "line":
+                OPS[0] += 1
+            return tracer
+        return None
+
+    target, args = prepare(code, n)
+    OPS[0] = 0
+    sys.settrace(tracer)
+    try:
+        target(*args)
+    finally:
+        sys.settrace(None)
+    return OPS[0]
+
+
+def peak_memory(code, n):
+    target, args = prepare(code, n, plain=True)
+    tracemalloc.start()
+    try:
+        result = target(*args)
+        _, peak = tracemalloc.get_traced_memory()
+        del result
+    finally:
+        tracemalloc.stop()
+    return peak
+
+
+def shuffled(seq):
+    items = list(seq)
+    random.Random(7).shuffle(items)
+    return items
+
+
+def main():
+    sys.setrecursionlimit(10000)
+    out = {}
+    for job in json.load(sys.stdin):
+        sizes = job["sizes"]
+        if job["measure"] == "order":
+            n = sizes[-1]
+            plain = run(job["code"], n)
+            mixed = run(job["code"], n, order=shuffled)
+            # Independent iterations that append their results produce the same items in another
+            # order, so lists are compared as collections; a chain changes the values themselves.
+            same = plain == mixed or (isinstance(plain, list) and isinstance(mixed, list) and sorted(map(repr, plain)) == sorted(map(repr, mixed)))
+            out[job["key"]] = {"same": same}
+            continue
+        if job["measure"] == "ops":
+            values = [count_ops(job["code"], n) for n in sizes]
+            cls, spreads = classify(sizes, values)
+        else:
+            # Memory has a fixed overhead (the call, a few objects) that hides growth at small sizes,
+            # so the peak at n = 1 is taken off first. Under 2 KB of growth at every size counts
+            # as constant memory.
+            base = peak_memory(job["code"], 1)
+            values = [max(peak_memory(job["code"], n) - base, 1) for n in sizes]
+            if max(values) < 2048:
+                cls, spreads = "1", {}
+            else:
+                # Lists grow in steps, which blurs n against n log n; memory in these puzzles is
+                # constant, linear, quadratic or cubic, so only those are compared.
+                cls, spreads = classify(sizes, values, ["1", "n", "n^2", "n^3"])
+        out[job["key"]] = {"values": values, "class": cls, "fit": spreads}
+    json.dump(out, sys.stdout)
+
+
+if __name__ == "__main__":
+    main()

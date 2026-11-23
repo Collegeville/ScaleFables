@@ -1,0 +1,94 @@
+'use strict';
+// Every claim in the bank was measured. These tests re-measure known code to check the
+// measurement itself, rebuild the bank to check the committed file, and check the published site.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { readFileSync, mkdtempSync, rmSync } = require('node:fs');
+const { join } = require('node:path');
+const { tmpdir } = require('node:os');
+const Fables = require('../fables-core/fables.js');
+const { build, measureAll, harness } = require('../tools/build-bank.js');
+const { buildSite, loadBank } = require('../tools/build-site.js');
+
+const committed = loadBank();
+
+test('the measurement classifies known code correctly', () => {
+  const cases = [
+    ['1', 'def f(items):\n    return items[0]', 'f(make_list(range(n)))'],
+    ['log n', 'def f(n):\n    s = 0\n    while n > 1:\n        n //= 2\n        s += 1\n    return s', 'f(n)'],
+    ['n', 'def f(items):\n    t = 0\n    for x in items:\n        t += x\n    return t', 'f(make_list(range(n)))'],
+    ['n log n', 'def f(items):\n    t = 0\n    for x in items:\n        k = len(items)\n        while k > 1:\n            k //= 2\n            t += 1\n    return t', 'f(make_list(range(n)))'],
+    ['n^2', 'def f(items):\n    seen = make_list()\n    for x in items:\n        if x not in seen:\n            seen.append(x)\n    return seen', 'f(make_list(range(n)))'],
+    ['2^n', 'def f(n):\n    if n < 2:\n        return n\n    return f(n - 1) + f(n - 2)', 'f(n)'],
+  ];
+  const jobs = cases.map(([cls, code, call], i) => ({ key: `c${i}`, code: harness(code.split('\n'), call), measure: 'ops',
+    sizes: cls === '2^n' ? [12, 14, 16, 18, 20] : cls === 'n^2' ? [32, 64, 128, 256, 512] : [64, 128, 256, 512, 1024] }));
+  const out = measureAll(jobs);
+  cases.forEach(([cls], i) => assert.equal(out[`c${i}`].class, cls, cases[i][1]));
+});
+
+test('the order check tells independent iterations from a chain', () => {
+  const indep = harness(['def f(n):', '    out = [0] * n', '    for i in ORDER(range(n)):', '        out[i] = i * i', '    return out'], 'f(n)');
+  const chain = harness(['def f(n):', '    out = [1] * n', '    for i in ORDER(range(1, n)):', '        out[i] = out[i - 1] + i', '    return out'], 'f(n)');
+  const out = measureAll([{ key: 'a', code: indep, sizes: [200], measure: 'order' }, { key: 'b', code: chain, sizes: [200], measure: 'order' }]);
+  assert.deepEqual([out.a.same, out.b.same], [true, false]);
+});
+
+// Exact step and byte counts can differ slightly between Python versions (the Mac and GitHub's
+// runner), so the numbers quoted in "Measured:" sentences are set aside; every growth class,
+// answer, choice and puzzle must still match exactly, and the build itself fails if any
+// measured class disagrees with its claim.
+const withoutCounts = (bank) => JSON.parse(JSON.stringify(bank, (key, value) => (key === 'explanation' && typeof value === 'string'
+  ? value.replace(/Measured: [^]*?(input\)|n = [\d,]+)\./g, 'Measured: …')
+  : value)));
+
+test('the committed bank is what the builder makes', () => {
+  assert.deepEqual(withoutCounts(committed), withoutCounts(JSON.parse(JSON.stringify(build()))));
+});
+
+test('the bank passes the core checks, with a climbing week and a Sunday capstone', () => {
+  assert.deepEqual(Fables.validateBank(committed), { ok: true, errors: [] });
+  assert.equal(committed.daily.length, 28);
+  assert.equal(committed.unlimited.length, 60);
+  for (const day of committed.daily) {
+    assert.ok(day.parts.length >= 2 && day.parts.length <= 3, day.id);
+    assert.ok(day.parts.at(-1).moral, `${day.id} has no moral`);
+  }
+});
+
+test('every question is well formed', () => {
+  const all = [...committed.daily.flatMap((d) => d.parts), ...committed.unlimited];
+  for (const q of all) {
+    assert.ok(q.prompt && q.explanation, q.id);
+    if (q.kind === 'culprit') assert.ok(q.context.lines[q.answer].trim(), `${q.id} points at a blank line`);
+    else if (q.kind === 'order') {
+      assert.deepEqual([...q.answer].sort(), [0, 1, 2], q.id);
+      assert.notDeepEqual(q.answer, [0, 1, 2], `${q.id} is shown already in order`);
+    }
+    else assert.ok(Number.isInteger(q.answer) && q.answer < q.choices.length, q.id);
+    if (q.choices) assert.equal(new Set(q.choices.map((c) => c.label ?? c.title)).size, q.choices.length, `${q.id} has duplicate choices`);
+  }
+});
+
+test('no scenario appears twice in the same week', () => {
+  for (let w = 0; w < committed.daily.length / 7; w++) {
+    const titles = committed.daily.slice(w * 7, w * 7 + 7).map((d) => d.parts[0].context).filter((c) => c.kind === 'code').map((c) => c.lines.slice(1).join('\n'));
+    assert.equal(new Set(titles).size, titles.length, `week ${w + 1}`);
+  }
+});
+
+test('the published site holds only daily puzzles through today', () => {
+  const out = mkdtempSync(join(tmpdir(), 'scalefables-'));
+  try {
+    const tenth = Fables.addDays(committed.firstDay, 9);
+    const r = buildSite(tenth, out);
+    assert.equal(r.daily, 10);
+    assert.ok(readFileSync(join(out, 'index.html'), 'utf8').includes('ScaleFables'));
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
+});
+
+test('the vendored core matches its VERSION', () => {
+  assert.equal(Fables.VERSION, readFileSync(join(__dirname, '..', 'fables-core', 'VERSION'), 'utf8').trim());
+});

@@ -1,0 +1,12 @@
+{
+  "color": "#9a3412",
+  "accent": "#fbbf24",
+  "out": "icons",
+  "alt": "ScaleFables icon: rising bars, with the last bar shooting up",
+  "symbol": [
+    { "rect": [0.18, 0.66, 0.11, 0.12], "fill": "paper" },
+    { "rect": [0.33, 0.60, 0.11, 0.18], "fill": "paper" },
+    { "rect": [0.48, 0.52, 0.11, 0.26], "fill": "paper" },
+    { "rect": [0.63, 0.16, 0.13, 0.62], "fill": "accent" }
+  ]
+}
