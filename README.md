@@ -30,7 +30,7 @@ Each explanation quotes the measurement, for example "n = 64 took 132 steps, n =
 
 ## The bank
 
-`node tools/build-bank.js` (about 10 seconds) writes `puzzles/bank.js`: four weeks of daily puzzles (28 days, 64 questions) from 2026-11-23, and 60 Unlimited questions across growth rates, hidden costs, redundant work, memory growth, work and span, and speedup limits. No scenario appears twice in a week. The start date should be moved to the Monday the game goes live (`FIRST_MONDAY` in `tools/build-bank.js`).
+`node tools/build-bank.js` (about 10 seconds) writes `puzzles/bank.js`: four weeks of daily puzzles (28 days, 64 questions) from 2026-11-23, and 60 Unlimited questions across growth rates, hidden costs, redundant work, memory growth, work and span, and speedup limits. No scenario appears twice in a week. The game went live on its first day, 2026-11-23.
 
 ## Phases
 
