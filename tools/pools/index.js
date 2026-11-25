@@ -10,5 +10,6 @@ const POOLS = [
   require('./data-movement.js'),
   require('./lenses.js'),
   require('./communication.js'),
+  require('./cache.js'),
 ];
 module.exports = { POOLS };

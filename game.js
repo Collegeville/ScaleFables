@@ -221,6 +221,7 @@
         data: 'Data movement',
         lenses: 'All three lenses',
         communication: 'Between machines',
+        cache: 'Cache effects',
       },
       help: `
         <h2>How to play</h2>

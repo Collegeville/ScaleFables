@@ -148,6 +148,45 @@ def count_data(code, n):
     return counts, repr(out.v) if isinstance(out, Num) else repr(last.items)
 
 
+# ---------- a simulated cache: lines of 8 numbers, the least recently used line dropped when full.
+class Cache:
+    def __init__(self, lines):
+        self.lines, self.held, self.accesses, self.fetches, self.next = lines, [], 0, 0, 0
+
+    def touch(self, line):
+        self.accesses += 1
+        if line in self.held:
+            self.held.remove(line)
+        else:
+            self.fetches += 1
+            if len(self.held) == self.lines:
+                self.held.pop(0)
+        self.held.append(line)
+
+
+def run_cache(code, n, lines):
+    cache = Cache(lines)
+
+    class CachedList:
+        def __init__(self, items=()):
+            self.items = [float(x) for x in items]
+            self.first = cache.next
+            cache.next += (len(self.items) + 7) // 8  # each list starts on a new line
+
+        def __getitem__(self, i):
+            cache.touch(self.first + i // 8)
+            return self.items[i]
+
+        def __setitem__(self, i, x):
+            cache.touch(self.first + i // 8)
+            self.items[i] = x
+
+    env = {"make_list": CachedList, "__name__": "__puzzle__"}
+    exec(compile(code, "<puzzle>", "exec"), env)
+    env["target"](*env["setup"](n))
+    return {"accesses": cache.accesses, "fetches": cache.fetches}
+
+
 CLASSES = {
     "1": lambda n: 1.0,
     "log n": lambda n: math.log2(n),
@@ -253,6 +292,9 @@ def main():
             per = {k: (b[k] - a[k]) / (large - small) for k in b}
             assert all(v == int(v) for v in per.values()), (job["key"], per)
             out[job["key"]] = {**{k: int(v) for k, v in per.items()}, "result": result}
+            continue
+        if job["measure"] == "cache":
+            out[job["key"]] = run_cache(job["code"], *sizes)
             continue
         if job["measure"] == "traffic":
             # How the list items read and written grow with n.

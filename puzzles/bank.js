@@ -9014,6 +9014,1527 @@ window.SCALEFABLES_BANK = {
    "date": "2027-02-14",
    "level": "capstone",
    "serial": 84
+  },
+  {
+   "id": "sf-d-0085",
+   "parts": [
+    {
+     "id": "sf-d-0085a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up a list of n numbers.",
+      "lines": [
+       "def total(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i]",
+       "    return t"
+      ],
+      "note": "n is 800. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 32 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "How many numbers does it read from the list?",
+     "choices": [
+      {
+       "label": "100"
+      },
+      {
+       "label": "400"
+      },
+      {
+       "label": "800"
+      },
+      {
+       "label": "1,600"
+      }
+     ],
+     "answer": 2,
+     "explanation": "One for each item. Run through the simulated cache: 800 accesses, 100 fetches."
+    },
+    {
+     "id": "sf-d-0085b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up a list of n numbers.",
+      "lines": [
+       "def total(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i]",
+       "    return t"
+      ],
+      "note": "n is 800. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 32 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "How many fetches does it make?",
+     "choices": [
+      {
+       "label": "100 fetches"
+      },
+      {
+       "label": "200 fetches"
+      },
+      {
+       "label": "400 fetches"
+      },
+      {
+       "label": "800 fetches"
+      }
+     ],
+     "answer": 0,
+     "explanation": "A line brings in 8 neighbors at once, so one fetch serves 8 reads. Run through the simulated cache: 800 accesses, 100 fetches.",
+     "moral": "Neighbors travel together. Use them together."
+    }
+   ],
+   "difficulty": 1.3,
+   "difficultyInputs": {
+    "level": 1,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "cache"
+   ],
+   "capstone": false,
+   "pool": "cache",
+   "date": "2027-02-15",
+   "level": 1,
+   "serial": 85
+  },
+  {
+   "id": "sf-d-0086",
+   "parts": [
+    {
+     "id": "sf-d-0086a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up every eighth number of a list.",
+      "lines": [
+       "def every_eighth(a, n):",
+       "    t = 0.0",
+       "    for i in range(0, n, 8):",
+       "        t = t + a[i]",
+       "    return t"
+      ],
+      "note": "n is 800. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 32 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "How many fetches does it make?",
+     "choices": [
+      {
+       "label": "13 fetches"
+      },
+      {
+       "label": "25 fetches"
+      },
+      {
+       "label": "50 fetches"
+      },
+      {
+       "label": "100 fetches"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Each number it reads is on a different line, so every read is a fetch. Run through the simulated cache: 100 accesses, 100 fetches."
+    },
+    {
+     "id": "sf-d-0086b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up every eighth number of a list.",
+      "lines": [
+       "def every_eighth(a, n):",
+       "    t = 0.0",
+       "    for i in range(0, n, 8):",
+       "        t = t + a[i]",
+       "    return t"
+      ],
+      "note": "n is 800. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 32 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "Compared with adding up all 800 numbers, how many fetches is that?",
+     "choices": [
+      {
+       "label": "An eighth as many"
+      },
+      {
+       "label": "Half as many"
+      },
+      {
+       "label": "The same number"
+      },
+      {
+       "label": "Eight times as many"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Adding up all 800 takes 100 fetches, and this takes 100: every line is brought in either way.",
+     "moral": "Skipping the work does not skip the waiting."
+    }
+   ],
+   "difficulty": 2.3,
+   "difficultyInputs": {
+    "level": 2,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "cache"
+   ],
+   "capstone": false,
+   "pool": "cache",
+   "date": "2027-02-16",
+   "level": 2,
+   "serial": 86
+  },
+  {
+   "id": "sf-d-0087",
+   "parts": [
+    {
+     "id": "sf-d-0087a",
+     "context": {
+      "kind": "code",
+      "title": "Goes through a list twice.",
+      "lines": [
+       "def twice(a, n):",
+       "    t = 0.0",
+       "    for p in range(2):",
+       "        for i in range(n):",
+       "            t = t + a[i]",
+       "    return t"
+      ],
+      "note": "n is 160. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 32 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "How many fetches does it make?",
+     "choices": [
+      {
+       "label": "10 fetches"
+      },
+      {
+       "label": "20 fetches"
+      },
+      {
+       "label": "40 fetches"
+      },
+      {
+       "label": "160 fetches"
+      }
+     ],
+     "answer": 1,
+     "explanation": "The list is 20 lines and the cache holds 32, so the second pass finds everything there. Run through the simulated cache: 320 accesses, 20 fetches."
+    },
+    {
+     "id": "sf-d-0087b",
+     "context": {
+      "kind": "code",
+      "title": "Goes through a list twice.",
+      "lines": [
+       "def twice(a, n):",
+       "    t = 0.0",
+       "    for p in range(2):",
+       "        for i in range(n):",
+       "            t = t + a[i]",
+       "    return t"
+      ],
+      "note": "n is 160. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 32 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "And with n = 800, with the same cache?",
+     "choices": [
+      {
+       "label": "100 fetches"
+      },
+      {
+       "label": "132 fetches"
+      },
+      {
+       "label": "200 fetches"
+      },
+      {
+       "label": "400 fetches"
+      }
+     ],
+     "answer": 2,
+     "explanation": "The list is 100 lines. By the time the second pass begins, its first lines are gone, so every line is fetched twice. Run through the simulated cache: 1,600 accesses, 200 fetches.",
+     "moral": "It fits or it does not: that is the cliff."
+    }
+   ],
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "cache"
+   ],
+   "capstone": false,
+   "pool": "cache",
+   "date": "2027-02-17",
+   "level": 3,
+   "serial": 87
+  },
+  {
+   "id": "sf-d-0088",
+   "parts": [
+    {
+     "id": "sf-d-0088a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up a list of n numbers and its squares.",
+      "lines": [
+       "# Version A",
+       "def apart(a, n):",
+       "    t = 0.0",
+       "    s = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i]",
+       "    for i in range(n):",
+       "        x = a[i]",
+       "        s = s + x * x",
+       "    return t + s",
+       "",
+       "# Version B",
+       "def joined(a, n):",
+       "    t = 0.0",
+       "    s = 0.0",
+       "    for i in range(n):",
+       "        x = a[i]",
+       "        t = t + x",
+       "        s = s + x * x",
+       "    return t + s"
+      ],
+      "note": "n is 800. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 32 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "Which version makes fewer fetches?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      },
+      {
+       "label": "Both make the same number"
+      }
+     ],
+     "answer": 1,
+     "explanation": "The list is larger than the cache, so a second loop brings every line in again. Run through the simulated cache: A makes 200 fetches and B makes 100."
+    },
+    {
+     "id": "sf-d-0088b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up a list of n numbers and its squares.",
+      "lines": [
+       "# Version A",
+       "def apart(a, n):",
+       "    t = 0.0",
+       "    s = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i]",
+       "    for i in range(n):",
+       "        x = a[i]",
+       "        s = s + x * x",
+       "    return t + s",
+       "",
+       "# Version B",
+       "def joined(a, n):",
+       "    t = 0.0",
+       "    s = 0.0",
+       "    for i in range(n):",
+       "        x = a[i]",
+       "        t = t + x",
+       "        s = s + x * x",
+       "    return t + s"
+      ],
+      "note": "n is 800. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 32 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "About how many times as many does the other make?",
+     "choices": [
+      {
+       "label": "1×"
+      },
+      {
+       "label": "2×"
+      },
+      {
+       "label": "3×"
+      },
+      {
+       "label": "4×"
+      }
+     ],
+     "answer": 1,
+     "explanation": "200 ÷ 100 is about 2.",
+     "moral": "Do it all while the data is here."
+    }
+   ],
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "cache"
+   ],
+   "capstone": false,
+   "pool": "cache",
+   "date": "2027-02-18",
+   "level": 4,
+   "serial": 88
+  },
+  {
+   "id": "sf-d-0089",
+   "parts": [
+    {
+     "id": "sf-d-0089a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up an n by n table. Each row is stored together.",
+      "lines": [
+       "# Version A",
+       "def by_rows(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            t = t + a[i * n + j]",
+       "    return t",
+       "",
+       "# Version B",
+       "def by_columns(a, n):",
+       "    t = 0.0",
+       "    for j in range(n):",
+       "        for i in range(n):",
+       "            t = t + a[i * n + j]",
+       "    return t"
+      ],
+      "note": "n is 64. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 16 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "Which version makes fewer fetches?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      },
+      {
+       "label": "Both make the same number"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Along a row, 8 neighbors share a line. Down a column of 64 rows, each line is dropped before it is used again. Run through the simulated cache: A makes 512 fetches and B makes 4,096."
+    },
+    {
+     "id": "sf-d-0089b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up an n by n table. Each row is stored together.",
+      "lines": [
+       "# Version A",
+       "def by_rows(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            t = t + a[i * n + j]",
+       "    return t",
+       "",
+       "# Version B",
+       "def by_columns(a, n):",
+       "    t = 0.0",
+       "    for j in range(n):",
+       "        for i in range(n):",
+       "            t = t + a[i * n + j]",
+       "    return t"
+      ],
+      "note": "n is 64. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 16 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "About how many times as many does the other make?",
+     "choices": [
+      {
+       "label": "4×"
+      },
+      {
+       "label": "8×"
+      },
+      {
+       "label": "9×"
+      },
+      {
+       "label": "16×"
+      }
+     ],
+     "answer": 1,
+     "explanation": "4,096 ÷ 512 is about 8.",
+     "moral": "Walk along the rows you stored."
+    }
+   ],
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "cache"
+   ],
+   "capstone": false,
+   "pool": "cache",
+   "date": "2027-02-19",
+   "level": 5,
+   "serial": 89
+  },
+  {
+   "id": "sf-d-0090",
+   "parts": [
+    {
+     "id": "sf-d-0090a",
+     "context": {
+      "kind": "code",
+      "title": "Goes over a list of n numbers four times.",
+      "lines": [
+       "# Version A",
+       "def whole(a, n):",
+       "    t = 0.0",
+       "    for p in range(4):",
+       "        for i in range(n):",
+       "            t = t + a[i]",
+       "    return t",
+       "",
+       "# Version B",
+       "def in_chunks(a, n):",
+       "    t = 0.0",
+       "    for c in range(0, n, 80):",
+       "        for p in range(4):",
+       "            for i in range(c, c + 80):",
+       "                t = t + a[i]",
+       "    return t"
+      ],
+      "note": "n is 800. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 32 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "Which version makes fewer fetches?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      },
+      {
+       "label": "Both make the same number"
+      }
+     ],
+     "answer": 1,
+     "explanation": "A chunk of 80 numbers is 10 lines and stays in the cache for all four passes. The whole list does not. Run through the simulated cache: A makes 400 fetches and B makes 100."
+    },
+    {
+     "id": "sf-d-0090b",
+     "context": {
+      "kind": "code",
+      "title": "Goes over a list of n numbers four times.",
+      "lines": [
+       "# Version A",
+       "def whole(a, n):",
+       "    t = 0.0",
+       "    for p in range(4):",
+       "        for i in range(n):",
+       "            t = t + a[i]",
+       "    return t",
+       "",
+       "# Version B",
+       "def in_chunks(a, n):",
+       "    t = 0.0",
+       "    for c in range(0, n, 80):",
+       "        for p in range(4):",
+       "            for i in range(c, c + 80):",
+       "                t = t + a[i]",
+       "    return t"
+      ],
+      "note": "n is 800. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 32 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "About how many times as many does the other make?",
+     "choices": [
+      {
+       "label": "2×"
+      },
+      {
+       "label": "4×"
+      },
+      {
+       "label": "5×"
+      },
+      {
+       "label": "8×"
+      }
+     ],
+     "answer": 1,
+     "explanation": "400 ÷ 100 is about 4.",
+     "moral": "Work in pieces that fit."
+    }
+   ],
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "cache"
+   ],
+   "capstone": false,
+   "pool": "cache",
+   "date": "2027-02-20",
+   "level": 6,
+   "serial": 90
+  },
+  {
+   "id": "sf-d-0091",
+   "parts": [
+    {
+     "id": "sf-d-0091a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up an n by n table, column by column. Each row is stored together.",
+      "lines": [
+       "def by_columns(a, n):",
+       "    t = 0.0",
+       "    for j in range(n):",
+       "        for i in range(n):",
+       "            t = t + a[i * n + j]",
+       "    return t"
+      ],
+      "note": "n is 40. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 8 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "How many fetches does it make?",
+     "choices": [
+      {
+       "label": "200 fetches"
+      },
+      {
+       "label": "400 fetches"
+      },
+      {
+       "label": "800 fetches"
+      },
+      {
+       "label": "1,600 fetches"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Going down a column touches 40 different lines, and only 8 fit, so every read is a fetch. Run through the simulated cache: 1,600 accesses, 1,600 fetches."
+    },
+    {
+     "id": "sf-d-0091b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up an n by n table, column by column. Each row is stored together.",
+      "lines": [
+       "def by_columns(a, n):",
+       "    t = 0.0",
+       "    for j in range(n):",
+       "        for i in range(n):",
+       "            t = t + a[i * n + j]",
+       "    return t"
+      ],
+      "note": "n is 40. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 8 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "How many fetches would it make with the two loops swapped?",
+     "choices": [
+      {
+       "label": "200 fetches"
+      },
+      {
+       "label": "400 fetches"
+      },
+      {
+       "label": "800 fetches"
+      },
+      {
+       "label": "1,600 fetches"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Then 8 neighbors share each line. Run through the simulated cache: 1,600 accesses, 200 fetches."
+    },
+    {
+     "id": "sf-d-0091c",
+     "context": {
+      "kind": "code",
+      "title": "Adds up an n by n table, column by column. Each row is stored together.",
+      "lines": [
+       "def by_columns(a, n):",
+       "    t = 0.0",
+       "    for j in range(n):",
+       "        for i in range(n):",
+       "            t = t + a[i * n + j]",
+       "    return t"
+      ],
+      "note": "n is 40. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 8 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "Which change helps more?",
+     "choices": [
+      {
+       "label": "Swap the two loops"
+      },
+      {
+       "label": "A cache twice as big"
+      },
+      {
+       "label": "Both help equally"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Swapping the loops takes it from 1,600 fetches to 200. A cache of 16 lines leaves it at 1,600: 40 lines still do not fit.",
+     "moral": "Change the order before you buy the hardware."
+    }
+   ],
+   "difficulty": 8.4,
+   "difficultyInputs": {
+    "level": 8,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 3,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "cache"
+   ],
+   "capstone": true,
+   "pool": "cache",
+   "date": "2027-02-21",
+   "level": "capstone",
+   "serial": 91
+  },
+  {
+   "id": "sf-d-0092",
+   "parts": [
+    {
+     "id": "sf-d-0092a",
+     "context": {
+      "kind": "code",
+      "title": "Multiplies two lists item by item.",
+      "lines": [
+       "def dot(a, b, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i] * b[i]",
+       "    return t"
+      ],
+      "note": "n is 800. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 32 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "How many numbers does it read?",
+     "choices": [
+      {
+       "label": "200"
+      },
+      {
+       "label": "800"
+      },
+      {
+       "label": "1,600"
+      },
+      {
+       "label": "3,200"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Two for each step. Run through the simulated cache: 1,600 accesses, 200 fetches."
+    },
+    {
+     "id": "sf-d-0092b",
+     "context": {
+      "kind": "code",
+      "title": "Multiplies two lists item by item.",
+      "lines": [
+       "def dot(a, b, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i] * b[i]",
+       "    return t"
+      ],
+      "note": "n is 800. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 32 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "How many fetches does it make?",
+     "choices": [
+      {
+       "label": "100 fetches"
+      },
+      {
+       "label": "200 fetches"
+      },
+      {
+       "label": "400 fetches"
+      },
+      {
+       "label": "1,600 fetches"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Two lists of 100 lines each, and each line is fetched once. Run through the simulated cache: 1,600 accesses, 200 fetches.",
+     "moral": "Two lists side by side are still two lists of neighbors."
+    }
+   ],
+   "difficulty": 1.3,
+   "difficultyInputs": {
+    "level": 1,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "cache"
+   ],
+   "capstone": false,
+   "pool": "cache",
+   "date": "2027-02-22",
+   "level": 1,
+   "serial": 92
+  },
+  {
+   "id": "sf-d-0093",
+   "parts": [
+    {
+     "id": "sf-d-0093a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the first number of each of n records of 8 numbers.",
+      "lines": [
+       "# Version A",
+       "def from_records(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i * 8]",
+       "    return t",
+       "",
+       "# Version B",
+       "def from_own_list(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i]",
+       "    return t"
+      ],
+      "note": "n is 160. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 32 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "Which version makes fewer fetches?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      },
+      {
+       "label": "Both make the same number"
+      }
+     ],
+     "answer": 1,
+     "explanation": "From the records, each number wanted brings 7 that are not. In a list of its own, 8 wanted numbers share a line. Run through the simulated cache: A makes 160 fetches and B makes 20."
+    },
+    {
+     "id": "sf-d-0093b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the first number of each of n records of 8 numbers.",
+      "lines": [
+       "# Version A",
+       "def from_records(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i * 8]",
+       "    return t",
+       "",
+       "# Version B",
+       "def from_own_list(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i]",
+       "    return t"
+      ],
+      "note": "n is 160. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 32 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "About how many times as many does the other make?",
+     "choices": [
+      {
+       "label": "4×"
+      },
+      {
+       "label": "8×"
+      },
+      {
+       "label": "9×"
+      },
+      {
+       "label": "16×"
+      }
+     ],
+     "answer": 1,
+     "explanation": "160 ÷ 20 is about 8.",
+     "moral": "Store together what is used together."
+    }
+   ],
+   "difficulty": 2.3,
+   "difficultyInputs": {
+    "level": 2,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "cache"
+   ],
+   "capstone": false,
+   "pool": "cache",
+   "date": "2027-02-23",
+   "level": 2,
+   "serial": 93
+  },
+  {
+   "id": "sf-d-0094",
+   "parts": [
+    {
+     "id": "sf-d-0094a",
+     "context": {
+      "kind": "code",
+      "title": "Goes through a list forward, then backward.",
+      "lines": [
+       "def there_and_back(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i]",
+       "    for i in range(n):",
+       "        t = t + a[n - 1 - i]",
+       "    return t"
+      ],
+      "note": "n is 800. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 32 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "How many fetches does it make?",
+     "choices": [
+      {
+       "label": "100 fetches"
+      },
+      {
+       "label": "132 fetches"
+      },
+      {
+       "label": "168 fetches"
+      },
+      {
+       "label": "200 fetches"
+      }
+     ],
+     "answer": 2,
+     "explanation": "The way back starts with the last 32 lines, which are still in the cache; the other 68 are fetched again. Run through the simulated cache: 1,600 accesses, 168 fetches."
+    },
+    {
+     "id": "sf-d-0094b",
+     "context": {
+      "kind": "code",
+      "title": "Goes through a list forward, then backward.",
+      "lines": [
+       "def there_and_back(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i]",
+       "    for i in range(n):",
+       "        t = t + a[n - 1 - i]",
+       "    return t"
+      ],
+      "note": "n is 800. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 32 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "How many if it went forward both times instead?",
+     "choices": [
+      {
+       "label": "100 fetches"
+      },
+      {
+       "label": "168 fetches"
+      },
+      {
+       "label": "200 fetches"
+      },
+      {
+       "label": "400 fetches"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Starting over at the front, nothing needed is still there. Run through the simulated cache: 1,600 accesses, 200 fetches.",
+     "moral": "What you used last is the cheapest to use next."
+    }
+   ],
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "cache"
+   ],
+   "capstone": false,
+   "pool": "cache",
+   "date": "2027-02-24",
+   "level": 3,
+   "serial": 94
+  },
+  {
+   "id": "sf-d-0095",
+   "parts": [
+    {
+     "id": "sf-d-0095a",
+     "context": {
+      "kind": "code",
+      "title": "Averages each item with its neighbors, into a second list.",
+      "lines": [
+       "def smooth(a, b, n):",
+       "    for i in range(1, n - 1):",
+       "        b[i] = (a[i - 1] + a[i] + a[i + 1]) / 3.0"
+      ],
+      "note": "n is 802. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 32 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "How many numbers does it read and write?",
+     "choices": [
+      {
+       "label": "802"
+      },
+      {
+       "label": "1,600"
+      },
+      {
+       "label": "2,400"
+      },
+      {
+       "label": "3,200"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Three reads and one write for each of the 800 items in the middle. Run through the simulated cache: 3,200 accesses, 202 fetches."
+    },
+    {
+     "id": "sf-d-0095b",
+     "context": {
+      "kind": "code",
+      "title": "Averages each item with its neighbors, into a second list.",
+      "lines": [
+       "def smooth(a, b, n):",
+       "    for i in range(1, n - 1):",
+       "        b[i] = (a[i - 1] + a[i] + a[i + 1]) / 3.0"
+      ],
+      "note": "n is 802. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 32 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "How many fetches does it make?",
+     "choices": [
+      {
+       "label": "101 fetches"
+      },
+      {
+       "label": "202 fetches"
+      },
+      {
+       "label": "404 fetches"
+      },
+      {
+       "label": "800 fetches"
+      }
+     ],
+     "answer": 1,
+     "explanation": "The three reads are neighbors, so they share lines; only a new line in either list is a fetch. Run through the simulated cache: 3,200 accesses, 202 fetches.",
+     "moral": "Reading a neighbor again is nearly free."
+    }
+   ],
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "cache"
+   ],
+   "capstone": false,
+   "pool": "cache",
+   "date": "2027-02-25",
+   "level": 4,
+   "serial": 95
+  },
+  {
+   "id": "sf-d-0096",
+   "parts": [
+    {
+     "id": "sf-d-0096a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the same n numbers, in a different order.",
+      "lines": [
+       "# Version A",
+       "def in_jumps(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[(i * 99) % n]",
+       "    return t",
+       "",
+       "# Version B",
+       "def total(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i]",
+       "    return t"
+      ],
+      "note": "n is 800. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 16 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "Which version makes fewer fetches?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      },
+      {
+       "label": "Both make the same number"
+      }
+     ],
+     "answer": 1,
+     "explanation": "In jumps of 99, a line is dropped before its other numbers are wanted. Run through the simulated cache: A makes 800 fetches and B makes 100."
+    },
+    {
+     "id": "sf-d-0096b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the same n numbers, in a different order.",
+      "lines": [
+       "# Version A",
+       "def in_jumps(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[(i * 99) % n]",
+       "    return t",
+       "",
+       "# Version B",
+       "def total(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i]",
+       "    return t"
+      ],
+      "note": "n is 800. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 16 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "About how many times as many does the other make?",
+     "choices": [
+      {
+       "label": "4×"
+      },
+      {
+       "label": "8×"
+      },
+      {
+       "label": "9×"
+      },
+      {
+       "label": "16×"
+      }
+     ],
+     "answer": 1,
+     "explanation": "800 ÷ 100 is about 8.",
+     "moral": "The same work in another order is another speed."
+    }
+   ],
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "cache"
+   ],
+   "capstone": false,
+   "pool": "cache",
+   "date": "2027-02-26",
+   "level": 5,
+   "serial": 96
+  },
+  {
+   "id": "sf-d-0097",
+   "parts": [
+    {
+     "id": "sf-d-0097a",
+     "context": {
+      "kind": "code",
+      "title": "Copies an n by n table with its rows and columns swapped.",
+      "lines": [
+       "def flipped(a, b, n):",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            b[j * n + i] = a[i * n + j]"
+      ],
+      "note": "n is 32. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 8 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "How many fetches does it make?",
+     "choices": [
+      {
+       "label": "256 fetches"
+      },
+      {
+       "label": "576 fetches"
+      },
+      {
+       "label": "1,024 fetches"
+      },
+      {
+       "label": "1,152 fetches"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Reading goes along rows, 8 to a line. Writing goes down columns, and 32 lines do not fit, so every write is a fetch. Run through the simulated cache: 2,048 accesses, 1,152 fetches."
+    },
+    {
+     "id": "sf-d-0097b",
+     "context": {
+      "kind": "code",
+      "title": "Copies an n by n table with its rows and columns swapped.",
+      "lines": [
+       "def flipped(a, b, n):",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            b[j * n + i] = a[i * n + j]"
+      ],
+      "note": "n is 32. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 8 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "How many with a cache of 64 lines?",
+     "choices": [
+      {
+       "label": "128 fetches"
+      },
+      {
+       "label": "256 fetches"
+      },
+      {
+       "label": "512 fetches"
+      },
+      {
+       "label": "1,152 fetches"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Now the 32 lines being written stay until they are full, so each line of both tables is fetched once. Run through the simulated cache: 2,048 accesses, 256 fetches.",
+     "moral": "Sometimes a bit more room changes everything."
+    }
+   ],
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "cache"
+   ],
+   "capstone": false,
+   "pool": "cache",
+   "date": "2027-02-27",
+   "level": 6,
+   "serial": 97
+  },
+  {
+   "id": "sf-d-0098",
+   "parts": [
+    {
+     "id": "sf-d-0098a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the products needed to multiply two n by n tables.",
+      "lines": [
+       "# Version A",
+       "def version_a(a, b, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            for k in range(n):",
+       "                t = t + a[i * n + k] * b[k * n + j]",
+       "    return t",
+       "",
+       "# Version B",
+       "def version_b(a, b, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        for k in range(n):",
+       "            for j in range(n):",
+       "                t = t + a[i * n + k] * b[k * n + j]",
+       "    return t"
+      ],
+      "note": "n is 32. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 16 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "Which version makes fewer fetches?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      },
+      {
+       "label": "Both make the same number"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Version A goes down the columns of b in its inner loop; B goes along the rows. A makes 36,864 fetches and B makes 4,224."
+    },
+    {
+     "id": "sf-d-0098b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the products needed to multiply two n by n tables.",
+      "lines": [
+       "# Version A",
+       "def version_a(a, b, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            for k in range(n):",
+       "                t = t + a[i * n + k] * b[k * n + j]",
+       "    return t",
+       "",
+       "# Version B",
+       "def version_b(a, b, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        for k in range(n):",
+       "            for j in range(n):",
+       "                t = t + a[i * n + k] * b[k * n + j]",
+       "    return t"
+      ],
+      "note": "n is 32. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 16 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "About how many times as many does the other make?",
+     "choices": [
+      {
+       "label": "2×"
+      },
+      {
+       "label": "4×"
+      },
+      {
+       "label": "8.7×"
+      },
+      {
+       "label": "16×"
+      }
+     ],
+     "answer": 2,
+     "explanation": "36,864 ÷ 4,224 is about 8.7."
+    },
+    {
+     "id": "sf-d-0098c",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the products needed to multiply two n by n tables.",
+      "lines": [
+       "# Version A",
+       "def version_a(a, b, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            for k in range(n):",
+       "                t = t + a[i * n + k] * b[k * n + j]",
+       "    return t",
+       "",
+       "# Version B",
+       "def version_b(a, b, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        for k in range(n):",
+       "            for j in range(n):",
+       "                t = t + a[i * n + k] * b[k * n + j]",
+       "    return t"
+      ],
+      "note": "n is 32. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 16 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "For version A, which change helps more?",
+     "choices": [
+      {
+       "label": "Use version B’s loop order"
+      },
+      {
+       "label": "A cache twice as big"
+      },
+      {
+       "label": "Both help equally"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Version B's order makes 4,224 fetches. Version A with a cache of 32 lines makes 32,896.",
+     "moral": "Three loops, six orders, very different waits."
+    }
+   ],
+   "difficulty": 8.4,
+   "difficultyInputs": {
+    "level": 8,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 3,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "cache"
+   ],
+   "capstone": true,
+   "pool": "cache",
+   "date": "2027-02-28",
+   "level": "capstone",
+   "serial": 98
   }
  ],
  "unlimited": [
@@ -13767,6 +15288,220 @@ window.SCALEFABLES_BANK = {
    "moral": "Measure the talking before blaming the computing.",
    "difficulty": 3,
    "serial": 94
+  },
+  {
+   "id": "sf-u-0095",
+   "maxAttempts": 2,
+   "concept": "cache",
+   "pool": "cache",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Adds up a list of n numbers.",
+    "lines": [
+     "def total(a, n):",
+     "    t = 0.0",
+     "    for i in range(n):",
+     "        t = t + a[i]",
+     "    return t"
+    ],
+    "note": "n is 1600. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 16 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+   },
+   "label": "Cache",
+   "kind": "number",
+   "lens": "cache",
+   "prompt": "How many fetches does it make?",
+   "choices": [
+    {
+     "label": "100 fetches"
+    },
+    {
+     "label": "200 fetches"
+    },
+    {
+     "label": "400 fetches"
+    },
+    {
+     "label": "1,600 fetches"
+    }
+   ],
+   "answer": 1,
+   "explanation": "A line serves 8 reads. Run through the simulated cache: 1,600 accesses, 200 fetches.",
+   "moral": "Neighbors travel together. Use them together.",
+   "difficulty": 1,
+   "serial": 95
+  },
+  {
+   "id": "sf-u-0096",
+   "maxAttempts": 2,
+   "concept": "cache",
+   "pool": "cache",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Adds up an n by n table, row by row. Each row is stored together.",
+    "lines": [
+     "def by_rows(a, n):",
+     "    t = 0.0",
+     "    for i in range(n):",
+     "        for j in range(n):",
+     "            t = t + a[i * n + j]",
+     "    return t"
+    ],
+    "note": "n is 48. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 16 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+   },
+   "label": "Cache",
+   "kind": "number",
+   "lens": "cache",
+   "prompt": "How many fetches does it make?",
+   "choices": [
+    {
+     "label": "144 fetches"
+    },
+    {
+     "label": "288 fetches"
+    },
+    {
+     "label": "576 fetches"
+    },
+    {
+     "label": "2,304 fetches"
+    }
+   ],
+   "answer": 1,
+   "explanation": "Along a row, 8 neighbors share a line. Run through the simulated cache: 2,304 accesses, 288 fetches.",
+   "moral": "Walk along the rows you stored.",
+   "difficulty": 2,
+   "serial": 96
+  },
+  {
+   "id": "sf-u-0097",
+   "maxAttempts": 2,
+   "concept": "cache",
+   "pool": "cache",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "The first numbers of all records are kept in a list of their own.",
+    "lines": [
+     "def from_own_list(a, n):",
+     "    t = 0.0",
+     "    for i in range(n):",
+     "        t = t + a[i]",
+     "    return t"
+    ],
+    "note": "n is 400. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 8 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+   },
+   "label": "Cache",
+   "kind": "number",
+   "lens": "cache",
+   "prompt": "How many fetches does it make?",
+   "choices": [
+    {
+     "label": "25 fetches"
+    },
+    {
+     "label": "50 fetches"
+    },
+    {
+     "label": "100 fetches"
+    },
+    {
+     "label": "400 fetches"
+    }
+   ],
+   "answer": 1,
+   "explanation": "Eight wanted numbers share each line. Run through the simulated cache: 400 accesses, 50 fetches.",
+   "moral": "Store together what is used together.",
+   "difficulty": 2,
+   "serial": 97
+  },
+  {
+   "id": "sf-u-0098",
+   "maxAttempts": 2,
+   "concept": "cache",
+   "pool": "cache",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Goes through the whole list four times.",
+    "lines": [
+     "def whole(a, n):",
+     "    t = 0.0",
+     "    for p in range(4):",
+     "        for i in range(n):",
+     "            t = t + a[i]",
+     "    return t"
+    ],
+    "note": "n is 128. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 32 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+   },
+   "label": "Cache",
+   "kind": "number",
+   "lens": "cache",
+   "prompt": "How many fetches does it make?",
+   "choices": [
+    {
+     "label": "16 fetches"
+    },
+    {
+     "label": "32 fetches"
+    },
+    {
+     "label": "64 fetches"
+    },
+    {
+     "label": "128 fetches"
+    }
+   ],
+   "answer": 0,
+   "explanation": "The list is 16 lines and fits, so only the first pass fetches. Run through the simulated cache: 512 accesses, 16 fetches.",
+   "moral": "It fits or it does not: that is the cliff.",
+   "difficulty": 3,
+   "serial": 98
+  },
+  {
+   "id": "sf-u-0099",
+   "maxAttempts": 2,
+   "concept": "cache",
+   "pool": "cache",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Goes through a list forward, then backward.",
+    "lines": [
+     "def there_and_back(a, n):",
+     "    t = 0.0",
+     "    for i in range(n):",
+     "        t = t + a[i]",
+     "    for i in range(n):",
+     "        t = t + a[n - 1 - i]",
+     "    return t"
+    ],
+    "note": "n is 400. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 16 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+   },
+   "label": "Cache",
+   "kind": "number",
+   "lens": "cache",
+   "prompt": "How many fetches does it make?",
+   "choices": [
+    {
+     "label": "50 fetches"
+    },
+    {
+     "label": "66 fetches"
+    },
+    {
+     "label": "84 fetches"
+    },
+    {
+     "label": "100 fetches"
+    }
+   ],
+   "answer": 2,
+   "explanation": "The last 16 lines are still there for the way back. Run through the simulated cache: 800 accesses, 84 fetches.",
+   "moral": "What you used last is the cheapest to use next.",
+   "difficulty": 3,
+   "serial": 99
   }
  ]
 };
