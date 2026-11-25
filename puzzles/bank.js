@@ -7870,6 +7870,1150 @@ window.SCALEFABLES_BANK = {
    "date": "2027-01-31",
    "level": "capstone",
    "serial": 70
+  },
+  {
+   "id": "sf-d-0071",
+   "parts": [
+    {
+     "id": "sf-d-0071a",
+     "context": {
+      "kind": "program",
+      "text": "A weather model sends 50 values of 8 bytes each to another machine. Each message takes 10 microseconds to start, plus 1 microsecond for every 8 bytes. A machine sends one message at a time, and messages between different pairs of machines can travel at once."
+     },
+     "maxAttempts": 2,
+     "label": "Messages",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "How long does it take to send them one value per message?",
+     "choices": [
+      {
+       "label": "60 µs"
+      },
+      {
+       "label": "500 µs"
+      },
+      {
+       "label": "550 µs"
+      },
+      {
+       "label": "1,100 µs"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Each message takes 10 + 8 ÷ 8 = 11 µs, and there are 50: 550 µs."
+    },
+    {
+     "id": "sf-d-0071b",
+     "context": {
+      "kind": "program",
+      "text": "A weather model sends 50 values of 8 bytes each to another machine. Each message takes 10 microseconds to start, plus 1 microsecond for every 8 bytes. A machine sends one message at a time, and messages between different pairs of machines can travel at once."
+     },
+     "maxAttempts": 2,
+     "label": "Messages",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "How much time is saved by sending all of them in one message?",
+     "choices": [
+      {
+       "label": "10 µs"
+      },
+      {
+       "label": "245 µs"
+      },
+      {
+       "label": "490 µs"
+      },
+      {
+       "label": "550 µs"
+      }
+     ],
+     "answer": 2,
+     "explanation": "One message of 400 bytes takes 10 + 50 = 60 µs. The bytes cost the same; 49 starts of 10 µs are saved.",
+     "moral": "Pack before you post: the trip costs more than the cargo."
+    }
+   ],
+   "difficulty": 1.3,
+   "difficultyInputs": {
+    "level": 1,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "communication"
+   ],
+   "capstone": false,
+   "pool": "communication",
+   "date": "2027-02-01",
+   "level": 1,
+   "serial": 71
+  },
+  {
+   "id": "sf-d-0072",
+   "parts": [
+    {
+     "id": "sf-d-0072a",
+     "context": {
+      "kind": "program",
+      "text": "One of 16 machines has a settings file that all the others need. In each round, a machine that has it can send it to one other machine."
+     },
+     "maxAttempts": 2,
+     "label": "Spread",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "If only one machine sends in each round, passing it along a chain, how many rounds until all have it?",
+     "choices": [
+      {
+       "label": "4 rounds"
+      },
+      {
+       "label": "8 rounds"
+      },
+      {
+       "label": "15 rounds"
+      },
+      {
+       "label": "32 rounds"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Each round reaches one more machine: 16 − 1 = 15."
+    },
+    {
+     "id": "sf-d-0072b",
+     "context": {
+      "kind": "program",
+      "text": "One of 16 machines has a settings file that all the others need. In each round, a machine that has it can send it to one other machine."
+     },
+     "maxAttempts": 2,
+     "label": "Spread",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "If every machine that has it sends in each round, how many rounds?",
+     "choices": [
+      {
+       "label": "3 rounds"
+      },
+      {
+       "label": "4 rounds"
+      },
+      {
+       "label": "8 rounds"
+      },
+      {
+       "label": "15 rounds"
+      }
+     ],
+     "answer": 1,
+     "explanation": "The number that have it doubles each round, so 4 rounds reach 16 machines, at least 16.",
+     "moral": "Let everyone who knows help tell the rest."
+    }
+   ],
+   "difficulty": 2.3,
+   "difficultyInputs": {
+    "level": 2,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "communication"
+   ],
+   "capstone": false,
+   "pool": "communication",
+   "date": "2027-02-02",
+   "level": 2,
+   "serial": 72
+  },
+  {
+   "id": "sf-d-0073",
+   "parts": [
+    {
+     "id": "sf-d-0073a",
+     "context": {
+      "kind": "program",
+      "text": "A 64 by 64 grid is shared among 16 machines. In each step, a machine sends the values along its edges to its neighbors. It can be cut into 16 equal strips, or 16 equal squares."
+     },
+     "maxAttempts": 2,
+     "label": "Edges",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "Cut into strips, how many values does a machine in the middle send in each step?",
+     "choices": [
+      {
+       "label": "32 values"
+      },
+      {
+       "label": "64 values"
+      },
+      {
+       "label": "128 values"
+      },
+      {
+       "label": "256 values"
+      }
+     ],
+     "answer": 2,
+     "explanation": "It has a neighbor on each of its two long sides, and sends 64 values to each: 128. (Counted cell by cell.)"
+    },
+    {
+     "id": "sf-d-0073b",
+     "context": {
+      "kind": "program",
+      "text": "A 64 by 64 grid is shared among 16 machines. In each step, a machine sends the values along its edges to its neighbors. It can be cut into 16 equal strips, or 16 equal squares."
+     },
+     "maxAttempts": 2,
+     "label": "Edges",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "Which cut makes the busiest machine send less?",
+     "choices": [
+      {
+       "label": "Strips"
+      },
+      {
+       "label": "Squares"
+      },
+      {
+       "label": "Both send the same amount"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Counted cell by cell: 128 values for strips and 64 for squares. Squares have shorter edges for the same number of cells.",
+     "moral": "Cut the work so that the edges are short."
+    }
+   ],
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "communication"
+   ],
+   "capstone": false,
+   "pool": "communication",
+   "date": "2027-02-03",
+   "level": 3,
+   "serial": 73
+  },
+  {
+   "id": "sf-d-0074",
+   "parts": [
+    {
+     "id": "sf-d-0074a",
+     "context": {
+      "kind": "program",
+      "text": "A sorting step: every one of 10 machines sends one message to every other machine."
+     },
+     "maxAttempts": 2,
+     "label": "Messages",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "How many messages is that in all?",
+     "choices": [
+      {
+       "label": "10 messages"
+      },
+      {
+       "label": "20 messages"
+      },
+      {
+       "label": "90 messages"
+      },
+      {
+       "label": "100 messages"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Each of 10 machines sends 9: 90."
+    },
+    {
+     "id": "sf-d-0074b",
+     "context": {
+      "kind": "program",
+      "text": "A sorting step: every one of 10 machines sends one message to every other machine."
+     },
+     "maxAttempts": 2,
+     "label": "Messages",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "With 20 machines instead, how many messages?",
+     "choices": [
+      {
+       "label": "About twice as many"
+      },
+      {
+       "label": "About four times as many"
+      },
+      {
+       "label": "About eight times as many"
+      },
+      {
+       "label": "The same number"
+      }
+     ],
+     "answer": 1,
+     "explanation": "20 × 19 = 380, which is 4.22 times 90.",
+     "moral": "Everyone talking to everyone grows as the square."
+    }
+   ],
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "communication"
+   ],
+   "capstone": false,
+   "pool": "communication",
+   "date": "2027-02-04",
+   "level": 4,
+   "serial": 74
+  },
+  {
+   "id": "sf-d-0075",
+   "parts": [
+    {
+     "id": "sf-d-0075a",
+     "context": {
+      "kind": "program",
+      "text": "A climate run takes 128 seconds on one machine. On m machines the work is shared evenly, but talking to each other adds 1 second for every machine."
+     },
+     "maxAttempts": 2,
+     "label": "Scaling",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "How long does it take on 16 machines?",
+     "choices": [
+      {
+       "label": "8 seconds"
+      },
+      {
+       "label": "24 seconds"
+      },
+      {
+       "label": "25 seconds"
+      },
+      {
+       "label": "48 seconds"
+      }
+     ],
+     "answer": 1,
+     "explanation": "128 ÷ 16 = 8 seconds of work, plus 16 × 1 = 16 of talking: 24."
+    },
+    {
+     "id": "sf-d-0075b",
+     "context": {
+      "kind": "program",
+      "text": "A climate run takes 128 seconds on one machine. On m machines the work is shared evenly, but talking to each other adds 1 second for every machine."
+     },
+     "maxAttempts": 2,
+     "label": "Scaling",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "Which of these finishes soonest?",
+     "choices": [
+      {
+       "label": "4 machines"
+      },
+      {
+       "label": "8 machines"
+      },
+      {
+       "label": "16 machines"
+      },
+      {
+       "label": "64 machines"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Seconds: 4 machines 36, 8 machines 24, 16 machines 24, 64 machines 66. More machines shorten the work and lengthen the talking.",
+     "moral": "Past some point, adding machines adds only conversation."
+    }
+   ],
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "communication"
+   ],
+   "capstone": false,
+   "pool": "communication",
+   "date": "2027-02-05",
+   "level": 5,
+   "serial": 75
+  },
+  {
+   "id": "sf-d-0076",
+   "parts": [
+    {
+     "id": "sf-d-0076a",
+     "context": {
+      "kind": "program",
+      "text": "In each step a machine computes 2,000 cells, 100 cells per microsecond, then sends 100 values of 8 bytes to each of two neighbors, one after the other. Each message takes 20 microseconds to start, plus 1 microsecond for every 100 bytes. A machine sends one message at a time, and messages between different pairs of machines can travel at once."
+     },
+     "maxAttempts": 2,
+     "label": "Cost",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "Which takes longer in each step?",
+     "choices": [
+      {
+       "label": "The computing"
+      },
+      {
+       "label": "The messages"
+      },
+      {
+       "label": "Both take the same time"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Computing: 2,000 ÷ 100 = 20 µs. Messages: 2 × (20 + 800 ÷ 100) = 56 µs."
+    },
+    {
+     "id": "sf-d-0076b",
+     "context": {
+      "kind": "program",
+      "text": "In each step a machine computes 2,000 cells, 100 cells per microsecond, then sends 100 values of 8 bytes to each of two neighbors, one after the other. Each message takes 20 microseconds to start, plus 1 microsecond for every 100 bytes. A machine sends one message at a time, and messages between different pairs of machines can travel at once."
+     },
+     "maxAttempts": 2,
+     "label": "Cost",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "About what share of each step is spent on messages?",
+     "choices": [
+      {
+       "label": "26%"
+      },
+      {
+       "label": "37%"
+      },
+      {
+       "label": "74%"
+      },
+      {
+       "label": "89%"
+      }
+     ],
+     "answer": 2,
+     "explanation": "56 ÷ (56 + 20) is about 74%.",
+     "moral": "Measure the talking before blaming the computing."
+    }
+   ],
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "communication"
+   ],
+   "capstone": false,
+   "pool": "communication",
+   "date": "2027-02-06",
+   "level": 6,
+   "serial": 76
+  },
+  {
+   "id": "sf-d-0077",
+   "parts": [
+    {
+     "id": "sf-d-0077a",
+     "context": {
+      "kind": "program",
+      "text": "A simulation sends 200 values of 8 bytes to a neighbor in every step. Each message takes 5 microseconds to start, plus 1 microsecond for every 16 bytes. A machine sends one message at a time, and messages between different pairs of machines can travel at once."
+     },
+     "maxAttempts": 2,
+     "label": "Messages",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "How long does it take with one value per message?",
+     "choices": [
+      {
+       "label": "105 µs"
+      },
+      {
+       "label": "550 µs"
+      },
+      {
+       "label": "1,100 µs"
+      },
+      {
+       "label": "2,200 µs"
+      }
+     ],
+     "answer": 2,
+     "explanation": "200 × (5 + 8 ÷ 16) = 1,100 µs."
+    },
+    {
+     "id": "sf-d-0077b",
+     "context": {
+      "kind": "program",
+      "text": "A simulation sends 200 values of 8 bytes to a neighbor in every step. Each message takes 5 microseconds to start, plus 1 microsecond for every 16 bytes. A machine sends one message at a time, and messages between different pairs of machines can travel at once."
+     },
+     "maxAttempts": 2,
+     "label": "Messages",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "How long does it take with all the values in one message?",
+     "choices": [
+      {
+       "label": "5 µs"
+      },
+      {
+       "label": "105 µs"
+      },
+      {
+       "label": "210 µs"
+      },
+      {
+       "label": "1,100 µs"
+      }
+     ],
+     "answer": 1,
+     "explanation": "5 + 1600 ÷ 16 = 105 µs."
+    },
+    {
+     "id": "sf-d-0077c",
+     "context": {
+      "kind": "program",
+      "text": "A simulation sends 200 values of 8 bytes to a neighbor in every step. Each message takes 5 microseconds to start, plus 1 microsecond for every 16 bytes. A machine sends one message at a time, and messages between different pairs of machines can travel at once."
+     },
+     "maxAttempts": 2,
+     "label": "Cost",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "It sends one value per message now. Which change helps more?",
+     "choices": [
+      {
+       "label": "Group them into one message"
+      },
+      {
+       "label": "A network that moves bytes twice as fast"
+      },
+      {
+       "label": "Both help equally"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Grouping makes it 10.48 times as fast; the faster network, 1.05 times. The time to start each message dominates.",
+     "moral": "Change how you talk before you buy a faster line."
+    }
+   ],
+   "difficulty": 8.4,
+   "difficultyInputs": {
+    "level": 8,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 3,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "communication"
+   ],
+   "capstone": true,
+   "pool": "communication",
+   "date": "2027-02-07",
+   "level": "capstone",
+   "serial": 77
+  },
+  {
+   "id": "sf-d-0078",
+   "parts": [
+    {
+     "id": "sf-d-0078a",
+     "context": {
+      "kind": "program",
+      "text": "A sensor network sends 120 values of 16 bytes each to another machine. Each message takes 4 microseconds to start, plus 1 microsecond for every 16 bytes. A machine sends one message at a time, and messages between different pairs of machines can travel at once."
+     },
+     "maxAttempts": 2,
+     "label": "Messages",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "How long does it take to send them one value per message?",
+     "choices": [
+      {
+       "label": "124 µs"
+      },
+      {
+       "label": "480 µs"
+      },
+      {
+       "label": "600 µs"
+      },
+      {
+       "label": "1,200 µs"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Each message takes 4 + 16 ÷ 16 = 5 µs, and there are 120: 600 µs."
+    },
+    {
+     "id": "sf-d-0078b",
+     "context": {
+      "kind": "program",
+      "text": "A sensor network sends 120 values of 16 bytes each to another machine. Each message takes 4 microseconds to start, plus 1 microsecond for every 16 bytes. A machine sends one message at a time, and messages between different pairs of machines can travel at once."
+     },
+     "maxAttempts": 2,
+     "label": "Messages",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "How much time is saved by sending all of them in one message?",
+     "choices": [
+      {
+       "label": "4 µs"
+      },
+      {
+       "label": "238 µs"
+      },
+      {
+       "label": "476 µs"
+      },
+      {
+       "label": "600 µs"
+      }
+     ],
+     "answer": 2,
+     "explanation": "One message of 1,920 bytes takes 4 + 120 = 124 µs. The bytes cost the same; 119 starts of 4 µs are saved.",
+     "moral": "Pack before you post: the trip costs more than the cargo."
+    }
+   ],
+   "difficulty": 1.3,
+   "difficultyInputs": {
+    "level": 1,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "communication"
+   ],
+   "capstone": false,
+   "pool": "communication",
+   "date": "2027-02-08",
+   "level": 1,
+   "serial": 78
+  },
+  {
+   "id": "sf-d-0079",
+   "parts": [
+    {
+     "id": "sf-d-0079a",
+     "context": {
+      "kind": "program",
+      "text": "One of 50 machines has a new password list that all the others need. In each round, a machine that has it can send it to one other machine."
+     },
+     "maxAttempts": 2,
+     "label": "Spread",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "If only one machine sends in each round, passing it along a chain, how many rounds until all have it?",
+     "choices": [
+      {
+       "label": "6 rounds"
+      },
+      {
+       "label": "25 rounds"
+      },
+      {
+       "label": "49 rounds"
+      },
+      {
+       "label": "100 rounds"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Each round reaches one more machine: 50 − 1 = 49."
+    },
+    {
+     "id": "sf-d-0079b",
+     "context": {
+      "kind": "program",
+      "text": "One of 50 machines has a new password list that all the others need. In each round, a machine that has it can send it to one other machine."
+     },
+     "maxAttempts": 2,
+     "label": "Spread",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "If every machine that has it sends in each round, how many have it after 5 rounds?",
+     "choices": [
+      {
+       "label": "6 machines"
+      },
+      {
+       "label": "10 machines"
+      },
+      {
+       "label": "32 machines"
+      },
+      {
+       "label": "64 machines"
+      }
+     ],
+     "answer": 2,
+     "explanation": "The number that have it doubles each round: 1, 2, 4, 8, 16, 32.",
+     "moral": "Let everyone who knows help tell the rest."
+    }
+   ],
+   "difficulty": 2.3,
+   "difficultyInputs": {
+    "level": 2,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "communication"
+   ],
+   "capstone": false,
+   "pool": "communication",
+   "date": "2027-02-09",
+   "level": 2,
+   "serial": 79
+  },
+  {
+   "id": "sf-d-0080",
+   "parts": [
+    {
+     "id": "sf-d-0080a",
+     "context": {
+      "kind": "program",
+      "text": "A 96 by 96 grid is cut into 16 equal squares, one for each machine. In each step, a machine sends the values along its edges to its neighbors."
+     },
+     "maxAttempts": 2,
+     "label": "Edges",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "How many values does a machine in the middle send in each step?",
+     "choices": [
+      {
+       "label": "48 values"
+      },
+      {
+       "label": "96 values"
+      },
+      {
+       "label": "192 values"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Its square is 24 cells on a side, with a neighbor on each of four sides: 96. (Counted cell by cell.)"
+    },
+    {
+     "id": "sf-d-0080b",
+     "context": {
+      "kind": "program",
+      "text": "A 96 by 96 grid is cut into 16 equal squares, one for each machine. In each step, a machine sends the values along its edges to its neighbors."
+     },
+     "maxAttempts": 2,
+     "label": "Edges",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "With 64 machines instead, how many values does a machine in the middle send?",
+     "choices": [
+      {
+       "label": "A quarter as many"
+      },
+      {
+       "label": "Half as many"
+      },
+      {
+       "label": "The same number"
+      },
+      {
+       "label": "Twice as many"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Counted cell by cell: 48. Each square has a quarter of the cells but half the edge, so talking shrinks more slowly than work.",
+     "moral": "Smaller pieces mean more edge for every cell."
+    }
+   ],
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "communication"
+   ],
+   "capstone": false,
+   "pool": "communication",
+   "date": "2027-02-10",
+   "level": 3,
+   "serial": 80
+  },
+  {
+   "id": "sf-d-0081",
+   "parts": [
+    {
+     "id": "sf-d-0081a",
+     "context": {
+      "kind": "program",
+      "text": "A search index update: every one of 25 machines sends one message to every other machine."
+     },
+     "maxAttempts": 2,
+     "label": "Messages",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "How many messages is that in all?",
+     "choices": [
+      {
+       "label": "25 messages"
+      },
+      {
+       "label": "50 messages"
+      },
+      {
+       "label": "600 messages"
+      },
+      {
+       "label": "625 messages"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Each of 25 machines sends 24: 600."
+    },
+    {
+     "id": "sf-d-0081b",
+     "context": {
+      "kind": "program",
+      "text": "A search index update: every one of 25 machines sends one message to every other machine."
+     },
+     "maxAttempts": 2,
+     "label": "Messages",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "With 50 machines instead, how many messages does one machine send?",
+     "choices": [
+      {
+       "label": "About twice as many"
+      },
+      {
+       "label": "About four times as many"
+      },
+      {
+       "label": "About eight times as many"
+      },
+      {
+       "label": "The same number"
+      }
+     ],
+     "answer": 0,
+     "explanation": "49 instead of 24. One machine's share doubles, while the total grows about four times.",
+     "moral": "Everyone talking to everyone grows as the square."
+    }
+   ],
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "communication"
+   ],
+   "capstone": false,
+   "pool": "communication",
+   "date": "2027-02-11",
+   "level": 4,
+   "serial": 81
+  },
+  {
+   "id": "sf-d-0082",
+   "parts": [
+    {
+     "id": "sf-d-0082a",
+     "context": {
+      "kind": "program",
+      "text": "A genome search takes 64 seconds on one machine. On m machines the work is shared evenly, but talking to each other adds 4 seconds for every machine."
+     },
+     "maxAttempts": 2,
+     "label": "Scaling",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "How long does it take on 8 machines?",
+     "choices": [
+      {
+       "label": "8 seconds"
+      },
+      {
+       "label": "40 seconds"
+      },
+      {
+       "label": "44 seconds"
+      },
+      {
+       "label": "80 seconds"
+      }
+     ],
+     "answer": 1,
+     "explanation": "64 ÷ 8 = 8 seconds of work, plus 8 × 4 = 32 of talking: 40."
+    },
+    {
+     "id": "sf-d-0082b",
+     "context": {
+      "kind": "program",
+      "text": "A genome search takes 64 seconds on one machine. On m machines the work is shared evenly, but talking to each other adds 4 seconds for every machine."
+     },
+     "maxAttempts": 2,
+     "label": "Scaling",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "Which of these finishes soonest?",
+     "choices": [
+      {
+       "label": "2 machines"
+      },
+      {
+       "label": "4 machines"
+      },
+      {
+       "label": "8 machines"
+      },
+      {
+       "label": "64 machines"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Seconds: 2 machines 40, 4 machines 32, 8 machines 40, 64 machines 257. More machines shorten the work and lengthen the talking.",
+     "moral": "Past some point, adding machines adds only conversation."
+    }
+   ],
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "communication"
+   ],
+   "capstone": false,
+   "pool": "communication",
+   "date": "2027-02-12",
+   "level": 5,
+   "serial": 82
+  },
+  {
+   "id": "sf-d-0083",
+   "parts": [
+    {
+     "id": "sf-d-0083a",
+     "context": {
+      "kind": "program",
+      "text": "In each step a machine computes 90,000 cells, 300 cells per microsecond, then sends 300 values of 8 bytes to each of two neighbors, one after the other. Each message takes 10 microseconds to start, plus 1 microsecond for every 80 bytes. A machine sends one message at a time, and messages between different pairs of machines can travel at once."
+     },
+     "maxAttempts": 2,
+     "label": "Cost",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "Which takes longer in each step?",
+     "choices": [
+      {
+       "label": "The computing"
+      },
+      {
+       "label": "The messages"
+      },
+      {
+       "label": "Both take the same time"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computing: 90,000 ÷ 300 = 300 µs. Messages: 2 × (10 + 2400 ÷ 80) = 80 µs."
+    },
+    {
+     "id": "sf-d-0083b",
+     "context": {
+      "kind": "program",
+      "text": "In each step a machine computes 90,000 cells, 300 cells per microsecond, then sends 300 values of 8 bytes to each of two neighbors, one after the other. Each message takes 10 microseconds to start, plus 1 microsecond for every 80 bytes. A machine sends one message at a time, and messages between different pairs of machines can travel at once."
+     },
+     "maxAttempts": 2,
+     "label": "Cost",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "About what share of each step is spent on messages?",
+     "choices": [
+      {
+       "label": "11%"
+      },
+      {
+       "label": "21%"
+      },
+      {
+       "label": "36%"
+      },
+      {
+       "label": "79%"
+      }
+     ],
+     "answer": 1,
+     "explanation": "80 ÷ (80 + 300) is about 21%.",
+     "moral": "Measure the talking before blaming the computing."
+    }
+   ],
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "communication"
+   ],
+   "capstone": false,
+   "pool": "communication",
+   "date": "2027-02-13",
+   "level": 6,
+   "serial": 83
+  },
+  {
+   "id": "sf-d-0084",
+   "parts": [
+    {
+     "id": "sf-d-0084a",
+     "context": {
+      "kind": "program",
+      "text": "A flood model sends 64 values of 8 bytes to a neighbor in every step. Each message takes 1 microseconds to start, plus 1 microsecond for every 2 bytes. A machine sends one message at a time, and messages between different pairs of machines can travel at once."
+     },
+     "maxAttempts": 2,
+     "label": "Messages",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "How long does it take with one value per message?",
+     "choices": [
+      {
+       "label": "160 µs"
+      },
+      {
+       "label": "257 µs"
+      },
+      {
+       "label": "320 µs"
+      },
+      {
+       "label": "640 µs"
+      }
+     ],
+     "answer": 2,
+     "explanation": "64 × (1 + 8 ÷ 2) = 320 µs."
+    },
+    {
+     "id": "sf-d-0084b",
+     "context": {
+      "kind": "program",
+      "text": "A flood model sends 64 values of 8 bytes to a neighbor in every step. Each message takes 1 microseconds to start, plus 1 microsecond for every 2 bytes. A machine sends one message at a time, and messages between different pairs of machines can travel at once."
+     },
+     "maxAttempts": 2,
+     "label": "Messages",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "How long does it take with all the values in one message?",
+     "choices": [
+      {
+       "label": "1 µs"
+      },
+      {
+       "label": "257 µs"
+      },
+      {
+       "label": "320 µs"
+      },
+      {
+       "label": "514 µs"
+      }
+     ],
+     "answer": 1,
+     "explanation": "1 + 512 ÷ 2 = 257 µs."
+    },
+    {
+     "id": "sf-d-0084c",
+     "context": {
+      "kind": "program",
+      "text": "A flood model sends 64 values of 8 bytes to a neighbor in every step. Each message takes 1 microseconds to start, plus 1 microsecond for every 2 bytes. A machine sends one message at a time, and messages between different pairs of machines can travel at once."
+     },
+     "maxAttempts": 2,
+     "label": "Cost",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "It sends one value per message now. Which change helps more?",
+     "choices": [
+      {
+       "label": "Group them into one message"
+      },
+      {
+       "label": "A network that moves bytes twice as fast"
+      },
+      {
+       "label": "Both help equally"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Grouping makes it 1.25 times as fast; the faster network, 1.67 times. Most of the time goes to the bytes themselves.",
+     "moral": "Know whether you pay for the trips or for the cargo."
+    }
+   ],
+   "difficulty": 8.4,
+   "difficultyInputs": {
+    "level": 8,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 3,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "communication"
+   ],
+   "capstone": true,
+   "pool": "communication",
+   "date": "2027-02-14",
+   "level": "capstone",
+   "serial": 84
   }
  ],
  "unlimited": [
@@ -12419,6 +13563,210 @@ window.SCALEFABLES_BANK = {
    "moral": "Starting over moves the same data again and again.",
    "difficulty": 3,
    "serial": 88
+  },
+  {
+   "id": "sf-u-0089",
+   "maxAttempts": 2,
+   "concept": "communication",
+   "pool": "communication",
+   "level": 1,
+   "context": {
+    "kind": "program",
+    "text": "A game server sends 30 values of 32 bytes each to another machine. Each message takes 6 microseconds to start, plus 1 microsecond for every 8 bytes. A machine sends one message at a time, and messages between different pairs of machines can travel at once."
+   },
+   "label": "Messages",
+   "kind": "number",
+   "lens": "comm",
+   "prompt": "How long does it take to send them one value per message?",
+   "choices": [
+    {
+     "label": "126 µs"
+    },
+    {
+     "label": "180 µs"
+    },
+    {
+     "label": "300 µs"
+    },
+    {
+     "label": "600 µs"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Each message takes 6 + 32 ÷ 8 = 10 µs, and there are 30: 300 µs.",
+   "moral": "Pack before you post: the trip costs more than the cargo.",
+   "difficulty": 1,
+   "serial": 89
+  },
+  {
+   "id": "sf-u-0090",
+   "maxAttempts": 2,
+   "concept": "communication",
+   "pool": "communication",
+   "level": 1,
+   "context": {
+    "kind": "program",
+    "text": "One of 100 machines has a software update that all the others need. In each round, a machine that has it can send it to one other machine."
+   },
+   "label": "Spread",
+   "kind": "number",
+   "lens": "comm",
+   "prompt": "If every machine that has it sends in each round, how many rounds?",
+   "choices": [
+    {
+     "label": "6 rounds"
+    },
+    {
+     "label": "7 rounds"
+    },
+    {
+     "label": "14 rounds"
+    },
+    {
+     "label": "99 rounds"
+    }
+   ],
+   "answer": 1,
+   "explanation": "The number that have it doubles each round, so 7 rounds reach 128 machines, at least 100.",
+   "moral": "Let everyone who knows help tell the rest.",
+   "difficulty": 1,
+   "serial": 90
+  },
+  {
+   "id": "sf-u-0091",
+   "maxAttempts": 2,
+   "concept": "communication",
+   "pool": "communication",
+   "level": 2,
+   "context": {
+    "kind": "program",
+    "text": "A 60 by 60 grid is shared among 9 machines. In each step, a machine sends the values along its edges to its neighbors. It can be cut into 9 equal strips, or 9 equal squares."
+   },
+   "label": "Edges",
+   "kind": "number",
+   "lens": "comm",
+   "prompt": "Cut into strips, how many values does a machine in the middle send in each step?",
+   "choices": [
+    {
+     "label": "60 values"
+    },
+    {
+     "label": "80 values"
+    },
+    {
+     "label": "120 values"
+    },
+    {
+     "label": "240 values"
+    }
+   ],
+   "answer": 2,
+   "explanation": "It has a neighbor on each of its two long sides, and sends 60 values to each: 120. (Counted cell by cell.)",
+   "moral": "Cut the work so that the edges are short.",
+   "difficulty": 2,
+   "serial": 91
+  },
+  {
+   "id": "sf-u-0092",
+   "maxAttempts": 2,
+   "concept": "communication",
+   "pool": "communication",
+   "level": 2,
+   "context": {
+    "kind": "program",
+    "text": "A vote count: every one of 40 machines sends one message to every other machine."
+   },
+   "label": "Messages",
+   "kind": "number",
+   "lens": "comm",
+   "prompt": "With 80 machines instead, how many messages?",
+   "choices": [
+    {
+     "label": "About twice as many"
+    },
+    {
+     "label": "About four times as many"
+    },
+    {
+     "label": "About eight times as many"
+    },
+    {
+     "label": "The same number"
+    }
+   ],
+   "answer": 1,
+   "explanation": "80 × 79 = 6320, which is 4.05 times 1560.",
+   "moral": "Everyone talking to everyone grows as the square.",
+   "difficulty": 2,
+   "serial": 92
+  },
+  {
+   "id": "sf-u-0093",
+   "maxAttempts": 2,
+   "concept": "communication",
+   "pool": "communication",
+   "level": 3,
+   "context": {
+    "kind": "program",
+    "text": "A traffic model takes 256 seconds on one machine. On m machines the work is shared evenly, but talking to each other adds 4 seconds for every machine."
+   },
+   "label": "Scaling",
+   "kind": "number",
+   "lens": "comm",
+   "prompt": "How long does it take on 16 machines?",
+   "choices": [
+    {
+     "label": "16 seconds"
+    },
+    {
+     "label": "80 seconds"
+    },
+    {
+     "label": "84 seconds"
+    },
+    {
+     "label": "160 seconds"
+    }
+   ],
+   "answer": 1,
+   "explanation": "256 ÷ 16 = 16 seconds of work, plus 16 × 4 = 64 of talking: 80.",
+   "moral": "Past some point, adding machines adds only conversation.",
+   "difficulty": 3,
+   "serial": 93
+  },
+  {
+   "id": "sf-u-0094",
+   "maxAttempts": 2,
+   "concept": "communication",
+   "pool": "communication",
+   "level": 3,
+   "context": {
+    "kind": "program",
+    "text": "In each step a machine computes 500 cells, 50 cells per microsecond, then sends 50 values of 8 bytes to each of two neighbors, one after the other. Each message takes 5 microseconds to start, plus 1 microsecond for every 40 bytes. A machine sends one message at a time, and messages between different pairs of machines can travel at once."
+   },
+   "label": "Cost",
+   "kind": "number",
+   "lens": "comm",
+   "prompt": "About what share of each step is spent on messages?",
+   "choices": [
+    {
+     "label": "25%"
+    },
+    {
+     "label": "38%"
+    },
+    {
+     "label": "75%"
+    },
+    {
+     "label": "90%"
+    }
+   ],
+   "answer": 2,
+   "explanation": "30 ÷ (30 + 10) is about 75%.",
+   "moral": "Measure the talking before blaming the computing.",
+   "difficulty": 3,
+   "serial": 94
   }
  ]
 };

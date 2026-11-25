@@ -36,6 +36,7 @@ Later material comes in **pools**, one file each in `tools/pools/`. A pool adds 
 
 1. **Data movement:** bytes moved for each arithmetic step, whether the arithmetic or the memory is the limit, when more cores stop helping, and versions that move less data. Reads, writes and arithmetic are counted by running each loop with instrumented lists; the rest is worked out exactly from those counts and the machine each puzzle describes (no caches).
 2. **All three lenses:** how the steps, the memory held and the data moved each grow, for the same code, and which grows fastest. All three are measured.
+3. **Communication:** grouping messages, spreading news, short edges, everyone talking to everyone, and where adding machines stops helping. Each exchange is carried out message by message under the costs the puzzle states.
 
 ## Phases
 
