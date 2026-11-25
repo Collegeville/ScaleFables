@@ -3,7 +3,7 @@
 Every growth rate, memory class and parallel claim in the bank comes from here, by running the
 code, never from a hand-written answer.
 
-Input (JSON on stdin): [{"key", "code", "sizes", "measure": "ops" | "mem" | "order"}]
+Input (JSON on stdin): [{"key", "code", "sizes", "measure": "ops" | "mem" | "order" | "data"}]
   The code defines work(n). "ops" counts the steps work(n) takes at each size; "mem" measures its
   peak memory; "order" runs it with its loop in the given order and in a shuffled order and says
   whether the result changed (which is what decides if the iterations could run in parallel).
@@ -78,6 +78,71 @@ class CountingList(list):
 
 def make_list(items=()):
     return CountingList(items)
+
+
+# ---------- data movement: list items that count each read and write, and numbers that count each
+# arithmetic step done on them.
+DATA = {"reads": 0, "writes": 0, "steps": 0}
+
+
+class Num:
+    def __init__(self, v):
+        self.v = v
+
+    def _step(self, other, f):
+        DATA["steps"] += 1
+        return Num(f(self.v, other.v if isinstance(other, Num) else other))
+
+    def __add__(self, o):
+        return self._step(o, lambda a, b: a + b)
+
+    def __radd__(self, o):
+        return self._step(o, lambda a, b: b + a)
+
+    def __sub__(self, o):
+        return self._step(o, lambda a, b: a - b)
+
+    def __rsub__(self, o):
+        return self._step(o, lambda a, b: b - a)
+
+    def __mul__(self, o):
+        return self._step(o, lambda a, b: a * b)
+
+    def __rmul__(self, o):
+        return self._step(o, lambda a, b: b * a)
+
+    def __truediv__(self, o):
+        return self._step(o, lambda a, b: a / b)
+
+    def __rtruediv__(self, o):
+        return self._step(o, lambda a, b: b / a)
+
+
+class DataList:
+    def __init__(self, items=()):
+        self.items = [float(x) for x in items]
+
+    def __getitem__(self, i):
+        DATA["reads"] += 1
+        return Num(self.items[i])
+
+    def __setitem__(self, i, x):
+        DATA["writes"] += 1
+        self.items[i] = x.v if isinstance(x, Num) else x
+
+
+def count_data(code, n):
+    """Reads, writes and arithmetic steps of target, and its result: what it returns, or else the
+    last list it was given."""
+    env = {"make_list": DataList, "__name__": "__puzzle__"}
+    exec(compile(code, "<puzzle>", "exec"), env)
+    args = env["setup"](n)
+    for k in DATA:
+        DATA[k] = 0
+    out = env["target"](*args)
+    counts = dict(DATA)
+    last = [a for a in args if isinstance(a, DataList)][-1]
+    return counts, repr(out.v) if isinstance(out, Num) else repr(last.items)
 
 
 CLASSES = {
@@ -176,6 +241,15 @@ def main():
             # order, so lists are compared as collections; a chain changes the values themselves.
             same = plain == mixed or (isinstance(plain, list) and isinstance(mixed, list) and sorted(map(repr, plain)) == sorted(map(repr, mixed)))
             out[job["key"]] = {"same": same}
+            continue
+        if job["measure"] == "data":
+            # Per pass of the loop: the difference between two sizes, so nothing outside it counts.
+            small, large = sizes
+            a, _ = count_data(job["code"], small)
+            b, result = count_data(job["code"], large)
+            per = {k: (b[k] - a[k]) / (large - small) for k in b}
+            assert all(v == int(v) for v in per.values()), (job["key"], per)
+            out[job["key"]] = {**{k: int(v) for k, v in per.items()}, "result": result}
             continue
         if job["measure"] == "ops":
             values = [count_ops(job["code"], n) for n in sizes]
