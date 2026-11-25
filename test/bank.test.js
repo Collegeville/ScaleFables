@@ -10,6 +10,7 @@ const Fables = require('../fables-core/fables.js');
 const { build, measureAll, harness } = require('../tools/build-bank.js');
 const { buildSite, loadBank } = require('../tools/build-site.js');
 
+const { POOLS } = require('../tools/pools/index.js');
 const committed = loadBank();
 
 test('the measurement classifies known code correctly', () => {
@@ -42,14 +43,35 @@ const withoutCounts = (bank) => JSON.parse(JSON.stringify(bank, (key, value) => 
   ? value.replace(/Measured: [^]*?(input\)|n = [\d,]+)\./g, 'Measured: …')
   : value)));
 
+// Everything published in the first edition must stay exactly as it was, IDs and numbers included.
+test('adding pools never changes a puzzle that already exists', () => {
+  const v1 = JSON.parse(readFileSync(join(__dirname, 'fixtures', 'bank-v1.json'), 'utf8'));
+  assert.deepEqual(committed.daily.slice(0, v1.daily.length), v1.daily);
+  assert.deepEqual(committed.unlimited.slice(0, v1.unlimited.length), v1.unlimited);
+});
+
+test('a pool adds whole weeks and never asks the same question twice', () => {
+  for (const pool of POOLS) {
+    assert.equal(committed.daily.filter((d) => d.pool === pool.key).length, pool.weeks * 7, pool.key);
+    const asked = [...committed.daily.filter((d) => d.pool === pool.key).flatMap((d) => d.parts), ...committed.unlimited.filter((q) => q.pool === pool.key)]
+      .map((q) => JSON.stringify([q.prompt, q.context, q.choices.map((c) => c.label).sort()]));
+    assert.equal(new Set(asked).size, asked.length, pool.key);
+  }
+});
+
+test('data movement is counted: reads, writes and arithmetic for each pass', () => {
+  const out = measureAll([{ key: 'triad', code: harness(['def f(a, b, c, n):', '    for i in range(n):', '        c[i] = a[i] + 3.0 * b[i]'], 'f(make_list(range(n)), make_list(range(n)), make_list(range(n)), n)'), sizes: [32, 96], measure: 'data' }]);
+  assert.deepEqual([out.triad.reads, out.triad.writes, out.triad.steps], [2, 1, 2]);
+});
+
 test('the committed bank is what the builder makes', () => {
   assert.deepEqual(withoutCounts(committed), withoutCounts(JSON.parse(JSON.stringify(build()))));
 });
 
 test('the bank passes the core checks, with a climbing week and a Sunday capstone', () => {
   assert.deepEqual(Fables.validateBank(committed), { ok: true, errors: [] });
-  assert.equal(committed.daily.length, 28);
-  assert.equal(committed.unlimited.length, 60);
+  assert.equal(committed.daily.length, 28 + 7 * POOLS.reduce((n, p) => n + p.weeks, 0));
+  assert.ok(committed.unlimited.length >= 60);
   for (const day of committed.daily) {
     assert.ok(day.parts.length >= 2 && day.parts.length <= 3, day.id);
     assert.ok(day.parts.at(-1).moral, `${day.id} has no moral`);

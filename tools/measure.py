@@ -3,7 +3,7 @@
 Every growth rate, memory class and parallel claim in the bank comes from here, by running the
 code, never from a hand-written answer.
 
-Input (JSON on stdin): [{"key", "code", "sizes", "measure": "ops" | "mem" | "order"}]
+Input (JSON on stdin): [{"key", "code", "sizes", "measure": "ops" | "mem" | "order" | "data"}]
   The code defines work(n). "ops" counts the steps work(n) takes at each size; "mem" measures its
   peak memory; "order" runs it with its loop in the given order and in a shuffled order and says
   whether the result changed (which is what decides if the iterations could run in parallel).
@@ -80,6 +80,113 @@ def make_list(items=()):
     return CountingList(items)
 
 
+# ---------- data movement: list items that count each read and write, and numbers that count each
+# arithmetic step done on them.
+DATA = {"reads": 0, "writes": 0, "steps": 0}
+
+
+class Num:
+    def __init__(self, v):
+        self.v = v
+
+    def __gt__(self, o):
+        return self.v > (o.v if isinstance(o, Num) else o)
+
+    def _step(self, other, f):
+        DATA["steps"] += 1
+        return Num(f(self.v, other.v if isinstance(other, Num) else other))
+
+    def __add__(self, o):
+        return self._step(o, lambda a, b: a + b)
+
+    def __radd__(self, o):
+        return self._step(o, lambda a, b: b + a)
+
+    def __sub__(self, o):
+        return self._step(o, lambda a, b: a - b)
+
+    def __rsub__(self, o):
+        return self._step(o, lambda a, b: b - a)
+
+    def __mul__(self, o):
+        return self._step(o, lambda a, b: a * b)
+
+    def __rmul__(self, o):
+        return self._step(o, lambda a, b: b * a)
+
+    def __truediv__(self, o):
+        return self._step(o, lambda a, b: a / b)
+
+    def __rtruediv__(self, o):
+        return self._step(o, lambda a, b: b / a)
+
+
+class DataList:
+    def __init__(self, items=()):
+        self.items = [float(x) for x in items]
+
+    def __getitem__(self, i):
+        DATA["reads"] += 1
+        return Num(self.items[i])
+
+    def __setitem__(self, i, x):
+        DATA["writes"] += 1
+        self.items[i] = x.v if isinstance(x, Num) else x
+
+
+def count_data(code, n):
+    """Reads, writes and arithmetic steps of target, and its result: what it returns, or else the
+    last list it was given."""
+    env = {"make_list": DataList, "blank": (lambda k: DataList([0.0] * k)), "__name__": "__puzzle__"}
+    exec(compile(code, "<puzzle>", "exec"), env)
+    args = env["setup"](n)
+    for k in DATA:
+        DATA[k] = 0
+    out = env["target"](*args)
+    counts = dict(DATA)
+    last = [a for a in args if isinstance(a, DataList)][-1]
+    return counts, repr(out.v) if isinstance(out, Num) else repr(last.items)
+
+
+# ---------- a simulated cache: lines of 8 numbers, the least recently used line dropped when full.
+class Cache:
+    def __init__(self, lines):
+        self.lines, self.held, self.accesses, self.fetches, self.next = lines, [], 0, 0, 0
+
+    def touch(self, line):
+        self.accesses += 1
+        if line in self.held:
+            self.held.remove(line)
+        else:
+            self.fetches += 1
+            if len(self.held) == self.lines:
+                self.held.pop(0)
+        self.held.append(line)
+
+
+def run_cache(code, n, lines):
+    cache = Cache(lines)
+
+    class CachedList:
+        def __init__(self, items=()):
+            self.items = [float(x) for x in items]
+            self.first = cache.next
+            cache.next += (len(self.items) + 7) // 8  # each list starts on a new line
+
+        def __getitem__(self, i):
+            cache.touch(self.first + i // 8)
+            return self.items[i]
+
+        def __setitem__(self, i, x):
+            cache.touch(self.first + i // 8)
+            self.items[i] = x
+
+    env = {"make_list": CachedList, "__name__": "__puzzle__"}
+    exec(compile(code, "<puzzle>", "exec"), env)
+    env["target"](*env["setup"](n))
+    return {"accesses": cache.accesses, "fetches": cache.fetches}
+
+
 CLASSES = {
     "1": lambda n: 1.0,
     "log n": lambda n: math.log2(n),
@@ -115,7 +222,7 @@ def prepare(code, n, order=None, plain=False):
     """Runs the code's definitions and builds its input, outside any measurement. The snippet's
     input is not part of its cost: only what target(*args) does is counted. `plain` uses ordinary
     lists (memory and order checks need no step counting, and counting would slow them down)."""
-    env = {"make_list": list if plain else make_list, "__name__": "__puzzle__", "ORDER": order or (lambda seq: seq)}
+    env = {"make_list": list if plain else make_list, "blank": (lambda k: [0.0] * k), "__name__": "__puzzle__", "ORDER": order or (lambda seq: seq)}
     exec(compile(code, "<puzzle>", "exec"), env)
     return env["target"], env["setup"](n)
 
@@ -177,7 +284,23 @@ def main():
             same = plain == mixed or (isinstance(plain, list) and isinstance(mixed, list) and sorted(map(repr, plain)) == sorted(map(repr, mixed)))
             out[job["key"]] = {"same": same}
             continue
-        if job["measure"] == "ops":
+        if job["measure"] == "data":
+            # Per pass of the loop: the difference between two sizes, so nothing outside it counts.
+            small, large = sizes
+            a, _ = count_data(job["code"], small)
+            b, result = count_data(job["code"], large)
+            per = {k: (b[k] - a[k]) / (large - small) for k in b}
+            assert all(v == int(v) for v in per.values()), (job["key"], per)
+            out[job["key"]] = {**{k: int(v) for k, v in per.items()}, "result": result}
+            continue
+        if job["measure"] == "cache":
+            out[job["key"]] = run_cache(job["code"], *sizes)
+            continue
+        if job["measure"] == "traffic":
+            # How the list items read and written grow with n.
+            values = [sum(count_data(job["code"], n)[0][k] for k in ("reads", "writes")) for n in sizes]
+            cls, spreads = classify(sizes, values)
+        elif job["measure"] == "ops":
             values = [count_ops(job["code"], n) for n in sizes]
             cls, spreads = classify(sizes, values)
         else:

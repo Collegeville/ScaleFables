@@ -123,8 +123,10 @@
 
   function contextFor(puzzle, play) {
     const c = puzzle.context;
+    const note = c.note ? [el('p', { class: 'sf-program' }, c.note)] : [];
+    if (c.kind === 'data-note') return note;
     if (c.kind === 'code') {
-      return [el('p', { class: 'sf-title' }, c.title), puzzle.kind === 'culprit' ? codeBlock(c.lines, { play, puzzle }) : codeBlock(c.lines, { highlight: puzzle.highlight ?? null })];
+      return [...note, el('p', { class: 'sf-title' }, c.title), puzzle.kind === 'culprit' ? codeBlock(c.lines, { play, puzzle }) : codeBlock(c.lines, { highlight: puzzle.highlight ?? null })];
     }
     if (c.kind === 'diagram') return [diagramPicture(c, { reveal: play.done && puzzle.kind === 'critical' ? puzzle.choices[puzzle.answer].task : null })];
     if (c.kind === 'program') return [el('p', { class: 'sf-program' }, c.text)];
@@ -155,7 +157,7 @@
       if (k === 'curve') picture = growthPicture(c.cls);
       if (k === 'speedup') picture = speedupPicture(c.shape);
       if (k === 'amdahl') picture = amdahlPicture(c.limit, top);
-      const content = [picture, el('span', { class: 'sf-choice-label' }, c.label)];
+      const content = [picture, el('span', { class: 'sf-choice-label' }, c.label), c.lines ? el('pre', { class: 'sf-choice-code' }, c.lines.join('\n')) : null];
       return choiceButton(i, puzzle, play, content, c.label);
     });
     return el('ul', { class: `cf-options sf-choices${['curve', 'speedup', 'amdahl'].includes(k) ? ' sf-grid' : ''}`, 'aria-label': 'Choices' }, items);
@@ -216,6 +218,10 @@
         space: 'Memory growth',
         speedup: 'Speedup limits',
         workspan: 'Work and span',
+        data: 'Data movement',
+        lenses: 'All three lenses',
+        communication: 'Between machines',
+        cache: 'Cache effects',
       },
       help: `
         <h2>How to play</h2>
@@ -223,6 +229,7 @@
         <ul>
           <li><strong>Big-O:</strong> as the input size n grows, how do the steps grow? Constant, logarithmic, linear, n log n, quadratic, or worse.</li>
           <li><strong>Memory:</strong> how does the memory it needs grow?</li>
+          <li><strong>Data:</strong> how many bytes does it move for each bit of arithmetic, and when do more cores stop helping because memory cannot keep up?</li>
           <li><strong>Speedup:</strong> what would more processors do: keep speeding it up, help and then level off, or not help at all?</li>
         </ul>
         <p>Every answer is tap only, and you get two tries. Every growth rate was measured by running the code at several sizes, so the answers are checked, not asserted.</p>

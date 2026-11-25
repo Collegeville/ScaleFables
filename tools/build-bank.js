@@ -17,6 +17,7 @@ const { writeFileSync } = require('node:fs');
 const { join } = require('node:path');
 const Fables = require('../fables-core/fables.js');
 const { SCENARIOS } = require('./scenarios.js');
+const { POOLS } = require('./pools/index.js');
 
 const SEED = 'scalefables-v1';
 const FIRST_MONDAY = '2026-11-23';
@@ -485,6 +486,27 @@ function unlimitedPuzzles(seen) {
   return out;
 }
 
+// ---------- pools: later material, a few weeks each (see tools/pools/index.js)
+
+function poolPlan(pool) {
+  const tools = {
+    rng, seed: `${SEED}:pool:${pool.key}`, weeks: pool.weeks,
+    raw: measureAll, harness,
+    // { key, lines, call } -> { key: { reads, writes, steps, result } } for each pass of the loop
+    measureAll: (jobs) => measureAll(jobs.map((j) => ({ key: j.key, code: harness(j.lines, j.call), sizes: [32, 96], measure: 'data' }))),
+  };
+  const { days, unlimited } = pool.plan(tools);
+  if (days.length !== pool.weeks * 7) throw new Error(`${pool.key}: ${days.length} days for ${pool.weeks} weeks`);
+  return {
+    days: days.map(({ level, context, parts }) => {
+      const difficultyInputs = { level: LEVEL_SCORE[level], lenses: new Set(parts.map((p) => p.lens)).size, parallel: 0, questions: parts.length, nesting: 0, hidden: 0 };
+      const difficulty = Fables.difficultyScore(difficultyInputs, { level: 1, lenses: 0.1, parallel: 0.1, questions: 0.1, nesting: 0.05, hidden: 0.15 });
+      return { context, parts, difficulty, difficultyInputs, concepts: [pool.concept], capstone: level === 7, pool: pool.key };
+    }),
+    unlimited: unlimited.map((u) => ({ concept: pool.concept, pool: pool.key, level: u.level, context: u.context, ...u.question, moral: u.moral, difficulty: u.level })).sort((a, b) => a.level - b.level),
+  };
+}
+
 // ---------- the bank
 
 function build() {
@@ -499,6 +521,16 @@ function build() {
     const monday = Fables.addDays(FIRST_MONDAY, 7 * w);
     for (const [i, day] of Fables.planWeek(days, monday).entries()) daily.push({ ...day, level: i === 6 ? 'capstone' : i + 1 });
   }
+  const poolUnlimiteds = [];
+  let week = WEEKS;
+  for (const pool of POOLS) {
+    const { days, unlimited: more } = poolPlan(pool);
+    for (let w = 0; w < pool.weeks; w++) {
+      for (const [i, day] of Fables.planWeek(days.slice(w * 7, w * 7 + 7), Fables.addDays(FIRST_MONDAY, 7 * (week + w))).entries()) daily.push({ ...day, level: i === 6 ? 'capstone' : i + 1 });
+    }
+    poolUnlimiteds.push(...more);
+    week += pool.weeks;
+  }
   const numberedDaily = Fables.assignSerials(daily).map((d) => {
     const id = `sf-d-${String(d.serial).padStart(4, '0')}`;
     const parts = d.parts.map((p, k) => ({ id: `${id}${'abc'[k]}`, context: d.context, maxAttempts: 2, ...p }));
@@ -508,8 +540,8 @@ function build() {
   const order = ['growth', 'hidden', 'redundant', 'space', 'speedup', 'workspan'];
   const unlimited = unlimitedPuzzles(seen)
     .sort((a, b) => order.indexOf(a.concept) - order.indexOf(b.concept) || a.level - b.level);
-  const numberedUnlimited = Fables.assignSerials(unlimited).map((p) => ({ id: `sf-u-${String(p.serial).padStart(4, '0')}`, maxAttempts: 2, ...p }));
-  const bank = { game: 'ScaleFables', seed: SEED, generator: 'build-bank.js v1', firstDay: FIRST_MONDAY, daily: numberedDaily, unlimited: numberedUnlimited };
+  const numberedUnlimited = Fables.assignSerials([...unlimited, ...poolUnlimiteds]).map((p) => ({ id: `sf-u-${String(p.serial).padStart(4, '0')}`, maxAttempts: 2, ...p }));
+  const bank = { game: 'ScaleFables', seed: SEED, generator: 'build-bank.js v2', firstDay: FIRST_MONDAY, daily: numberedDaily, unlimited: numberedUnlimited };
   Fables.assertBank(bank);
   return bank;
 }

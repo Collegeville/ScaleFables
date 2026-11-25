@@ -32,11 +32,17 @@ Each explanation quotes the measurement, for example "n = 64 took 132 steps, n =
 
 `node tools/build-bank.js` (about 10 seconds) writes `puzzles/bank.js`: four weeks of daily puzzles (28 days, 64 questions) from 2026-11-23, and 60 Unlimited questions across growth rates, hidden costs, redundant work, memory growth, work and span, and speedup limits. No scenario appears twice in a week. The game went live on its first day, 2026-11-23.
 
+Later material comes in **pools**, one file each in `tools/pools/`. A pool adds whole weeks of daily puzzles after the ones before it, plus Unlimited puzzles at the end of that list, so adding a pool never changes an earlier puzzle (`test/fixtures/bank-v1.json` pins the first edition). Pools so far:
+
+1. **Data movement:** bytes moved for each arithmetic step, whether the arithmetic or the memory is the limit, when more cores stop helping, and versions that move less data. Reads, writes and arithmetic are counted by running each loop with instrumented lists; the rest is worked out exactly from those counts and the machine each puzzle describes (no caches).
+2. **All three lenses:** how the steps, the memory held and the data moved each grow, for the same code, and which grows fastest. All three are measured.
+3. **Communication:** grouping messages, spreading news, short edges, everyone talking to everyone, and where adding machines stops helping. Each exchange is carried out message by message under the costs the puzzle states.
+4. **Cache effects:** lines, fitting in the cache, rows and columns, chunks, and loop order. Every count comes from running the code through a simulated cache.
+
 ## Phases
 
 - **Phase 1 (this version):** the compute and memory lenses with sequential and parallel questions, concepts 1 to 6 (growth rates, hidden costs, redundant work, space growth, work and span, speedup limits) and the capstones that mix them.
-- **Phase 2 (next):** the data movement and bandwidth lens (code that does little arithmetic per byte moved, where more cores do not help) and capstones that weigh all three lenses.
-- **Later:** communication costs between machines, and cache effects in detail.
+- **Phase 2:** the data movement and bandwidth lens, capstones that weigh all three lenses, communication costs between machines, and cache effects. Added as pools (above).
 
 ## Preview
 

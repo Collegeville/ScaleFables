@@ -2,7 +2,7 @@
 window.SCALEFABLES_BANK = {
  "game": "ScaleFables",
  "seed": "scalefables-v1",
- "generator": "build-bank.js v1",
+ "generator": "build-bank.js v2",
  "firstDay": "2026-11-23",
  "daily": [
   {
@@ -3419,6 +3419,7122 @@ window.SCALEFABLES_BANK = {
    "date": "2026-12-20",
    "level": "capstone",
    "serial": 28
+  },
+  {
+   "id": "sf-d-0029",
+   "parts": [
+    {
+     "id": "sf-d-0029a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up a list.",
+      "lines": [
+       "def total(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i]",
+       "    return t"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "How many bytes does each pass of the loop move?",
+     "choices": [
+      {
+       "value": 8,
+       "label": "8 bytes"
+      },
+      {
+       "value": 24,
+       "label": "24 bytes"
+      },
+      {
+       "value": 32,
+       "label": "32 bytes"
+      },
+      {
+       "value": 16,
+       "label": "16 bytes"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Counted by running it: each pass reads 1 and writes 0 list items, 8 bytes, and does 1 arithmetic step."
+    },
+    {
+     "id": "sf-d-0029b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up a list.",
+      "lines": [
+       "def total(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i]",
+       "    return t"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "How many arithmetic steps (+, −, ×, ÷) does each pass do?",
+     "choices": [
+      {
+       "value": 4,
+       "label": "4"
+      },
+      {
+       "value": 3,
+       "label": "3"
+      },
+      {
+       "value": 1,
+       "label": "1"
+      },
+      {
+       "value": 2,
+       "label": "2"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Counted by running it: each pass reads 1 and writes 0 list items, 8 bytes, and does 1 arithmetic step. Plain counting of the loop itself is left out.",
+     "moral": "Count the bytes as carefully as the arithmetic."
+    }
+   ],
+   "difficulty": 1.3,
+   "difficultyInputs": {
+    "level": 1,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "data"
+   ],
+   "capstone": false,
+   "pool": "data-movement",
+   "date": "2026-12-21",
+   "level": 1,
+   "serial": 29
+  },
+  {
+   "id": "sf-d-0030",
+   "parts": [
+    {
+     "id": "sf-d-0030a",
+     "context": {
+      "kind": "code",
+      "title": "Adds a multiple of one list to another, into a third.",
+      "lines": [
+       "def triad(a, b, c, n, s=3.0):",
+       "    for i in range(n):",
+       "        c[i] = a[i] + s * b[i]"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. One core does 2 billion arithmetic steps a second. Memory moves 12 billion bytes a second, shared by all the cores."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "How many bytes does it move for each arithmetic step?",
+     "choices": [
+      {
+       "value": 6,
+       "label": "6 bytes"
+      },
+      {
+       "value": 12,
+       "label": "12 bytes"
+      },
+      {
+       "value": 24,
+       "label": "24 bytes"
+      },
+      {
+       "value": 18,
+       "label": "18 bytes"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Counted by running it: each pass reads 2 and writes 1 list items, 24 bytes, and does 2 arithmetic steps. That is 24 ÷ 2 = 12 bytes for each step."
+    },
+    {
+     "id": "sf-d-0030b",
+     "context": {
+      "kind": "code",
+      "title": "Adds a multiple of one list to another, into a third.",
+      "lines": [
+       "def triad(a, b, c, n, s=3.0):",
+       "    for i in range(n):",
+       "        c[i] = a[i] + s * b[i]"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. One core does 2 billion arithmetic steps a second. Memory moves 12 billion bytes a second, shared by all the cores."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "On one core, with nothing else running, what limits how fast this loop can go?",
+     "choices": [
+      {
+       "label": "The arithmetic"
+      },
+      {
+       "label": "Moving the data"
+      },
+      {
+       "label": "Both take the same time"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Counted by running it: each pass reads 2 and writes 1 list items, 24 bytes, and does 2 arithmetic steps. In billionths of a second, a pass needs 2 ÷ 2 = 1 for the arithmetic and 24 ÷ 12 = 2 for the data.",
+     "moral": "A fast processor spends its life waiting if each step needs new data."
+    }
+   ],
+   "difficulty": 2.3,
+   "difficultyInputs": {
+    "level": 2,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "data"
+   ],
+   "capstone": false,
+   "pool": "data-movement",
+   "date": "2026-12-22",
+   "level": 2,
+   "serial": 30
+  },
+  {
+   "id": "sf-d-0031",
+   "parts": [
+    {
+     "id": "sf-d-0031a",
+     "context": {
+      "kind": "code",
+      "title": "Multiplies a list by a number.",
+      "lines": [
+       "def scale(a, b, n, s=3.0):",
+       "    for i in range(n):",
+       "        b[i] = s * a[i]"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. One core does 3 billion arithmetic steps a second. Memory moves 240 billion bytes a second, shared by all the cores."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "How many bytes does each pass of the loop move?",
+     "choices": [
+      {
+       "value": 24,
+       "label": "24 bytes"
+      },
+      {
+       "value": 16,
+       "label": "16 bytes"
+      },
+      {
+       "value": 32,
+       "label": "32 bytes"
+      },
+      {
+       "value": 8,
+       "label": "8 bytes"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Counted by running it: each pass reads 1 and writes 1 list items, 16 bytes, and does 1 arithmetic step."
+    },
+    {
+     "id": "sf-d-0031b",
+     "context": {
+      "kind": "code",
+      "title": "Multiplies a list by a number.",
+      "lines": [
+       "def scale(a, b, n, s=3.0):",
+       "    for i in range(n):",
+       "        b[i] = s * a[i]"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. One core does 3 billion arithmetic steps a second. Memory moves 240 billion bytes a second, shared by all the cores."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "The passes are shared out evenly among cores. How many cores can it use before adding more stops helping?",
+     "choices": [
+      {
+       "label": "4 cores"
+      },
+      {
+       "label": "5 cores"
+      },
+      {
+       "label": "20 cores"
+      },
+      {
+       "label": "It never stops helping"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Counted by running it: each pass reads 1 and writes 1 list items, 16 bytes, and does 1 arithmetic step. One core uses 3 × 16 = 48 billion bytes a second. Memory moves 240, enough for 240 ÷ 48 = 5. After that, every core waits for data.",
+     "moral": "Cores share the road to memory."
+    }
+   ],
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "data"
+   ],
+   "capstone": false,
+   "pool": "data-movement",
+   "date": "2026-12-23",
+   "level": 3,
+   "serial": 31
+  },
+  {
+   "id": "sf-d-0032",
+   "parts": [
+    {
+     "id": "sf-d-0032a",
+     "context": {
+      "kind": "data-note",
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "Which of these loops moves the most data for each arithmetic step?",
+     "choices": [
+      {
+       "label": "add",
+       "lines": [
+        "def add(a, b, c, n):",
+        "    for i in range(n):",
+        "        c[i] = a[i] + b[i]"
+       ]
+      },
+      {
+       "label": "cubic",
+       "lines": [
+        "def cubic(a, b, n):",
+        "    for i in range(n):",
+        "        x = a[i]",
+        "        b[i] = ((2.0 * x + 3.0) * x + 4.0) * x + 5.0"
+       ]
+      },
+      {
+       "label": "dot",
+       "lines": [
+        "def dot(a, b, n):",
+        "    t = 0.0",
+        "    for i in range(n):",
+        "        t = t + a[i] * b[i]",
+        "    return t"
+       ]
+      }
+     ],
+     "answer": 0,
+     "explanation": "Bytes for each arithmetic step, counted by running them: add 24, cubic 2.67, dot 8."
+    },
+    {
+     "id": "sf-d-0032b",
+     "context": {
+      "kind": "code",
+      "title": "Works out a cubic formula for each item.",
+      "lines": [
+       "def cubic(a, b, n):",
+       "    for i in range(n):",
+       "        x = a[i]",
+       "        b[i] = ((2.0 * x + 3.0) * x + 4.0) * x + 5.0"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "How many bytes does it move for each arithmetic step?",
+     "choices": [
+      {
+       "value": 2.6666666666666665,
+       "label": "2.67 bytes"
+      },
+      {
+       "value": 5.333333333333333,
+       "label": "5.33 bytes"
+      },
+      {
+       "value": 4,
+       "label": "4 bytes"
+      },
+      {
+       "value": 1.3333333333333333,
+       "label": "1.33 bytes"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Counted by running it: each pass reads 1 and writes 1 list items, 16 bytes, and does 6 arithmetic steps. That is 16 ÷ 6 = 2.67 bytes for each step.",
+     "moral": "The busiest-looking loop is not always the one that moves the most."
+    }
+   ],
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "data"
+   ],
+   "capstone": false,
+   "pool": "data-movement",
+   "date": "2026-12-24",
+   "level": 4,
+   "serial": 32
+  },
+  {
+   "id": "sf-d-0033",
+   "parts": [
+    {
+     "id": "sf-d-0033a",
+     "context": {
+      "kind": "code",
+      "title": "Adds a multiple of one list into another.",
+      "lines": [
+       "def update(x, y, n, s=3.0):",
+       "    for i in range(n):",
+       "        y[i] = y[i] + s * x[i]"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. One core does 1 billion arithmetic steps a second. Memory moves 48 billion bytes a second, shared by all the cores."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "The passes are shared out evenly among cores. How many cores can it use before adding more stops helping?",
+     "choices": [
+      {
+       "label": "4 cores"
+      },
+      {
+       "label": "8 cores"
+      },
+      {
+       "label": "16 cores"
+      },
+      {
+       "label": "It never stops helping"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Counted by running it: each pass reads 2 and writes 1 list items, 24 bytes, and does 2 arithmetic steps. One core uses 1 × 12 = 12 billion bytes a second. Memory moves 48, enough for 48 ÷ 12 = 4. After that, every core waits for data."
+    },
+    {
+     "id": "sf-d-0033b",
+     "context": {
+      "kind": "code",
+      "title": "Adds a multiple of one list into another.",
+      "lines": [
+       "def update(x, y, n, s=3.0):",
+       "    for i in range(n):",
+       "        y[i] = y[i] + s * x[i]"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. One core does 1 billion arithmetic steps a second. Memory moves 48 billion bytes a second, shared by all the cores."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "About how many times faster than one core does it run on 16 cores?",
+     "choices": [
+      {
+       "value": 2,
+       "label": "2×"
+      },
+      {
+       "value": 4,
+       "label": "4×"
+      },
+      {
+       "value": 8,
+       "label": "8×"
+      },
+      {
+       "value": 16,
+       "label": "16×"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Memory can feed only 4 cores at full speed. Beyond that the data arrives no faster, so 16 cores run it 4× as fast as one, not 16×.",
+     "moral": "Past the limit, more cores only wait together."
+    }
+   ],
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "data"
+   ],
+   "capstone": false,
+   "pool": "data-movement",
+   "date": "2026-12-25",
+   "level": 5,
+   "serial": 33
+  },
+  {
+   "id": "sf-d-0034",
+   "parts": [
+    {
+     "id": "sf-d-0034a",
+     "context": {
+      "kind": "code",
+      "title": "Two ways to work out a[i] times 3, plus a[i] again.",
+      "lines": [
+       "# Version A",
+       "def two_loops(a, b, c, n):",
+       "    for i in range(n):",
+       "        b[i] = 3.0 * a[i]",
+       "    for i in range(n):",
+       "        c[i] = b[i] + a[i]",
+       "",
+       "# Version B",
+       "def one_loop(a, b, c, n):",
+       "    for i in range(n):",
+       "        x = a[i]",
+       "        c[i] = 3.0 * x + x"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. Memory is the limit on this machine: the arithmetic always keeps up."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "Both give the same result. Which finishes sooner?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      },
+      {
+       "label": "They take the same time"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Counted by running both: A moves 40 bytes for each item and B moves 16, for the same result."
+    },
+    {
+     "id": "sf-d-0034b",
+     "context": {
+      "kind": "code",
+      "title": "Two ways to work out a[i] times 3, plus a[i] again.",
+      "lines": [
+       "# Version A",
+       "def two_loops(a, b, c, n):",
+       "    for i in range(n):",
+       "        b[i] = 3.0 * a[i]",
+       "    for i in range(n):",
+       "        c[i] = b[i] + a[i]",
+       "",
+       "# Version B",
+       "def one_loop(a, b, c, n):",
+       "    for i in range(n):",
+       "        x = a[i]",
+       "        c[i] = 3.0 * x + x"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. Memory is the limit on this machine: the arithmetic always keeps up."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "How many times as many bytes does the slower version move?",
+     "choices": [
+      {
+       "value": 4,
+       "label": "4×"
+      },
+      {
+       "value": 3,
+       "label": "3×"
+      },
+      {
+       "value": 2.5,
+       "label": "2.5×"
+      },
+      {
+       "value": 2,
+       "label": "2×"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Counted by running both: A moves 40 bytes for each item and B moves 16, for the same result.",
+     "moral": "Two trips to memory cost twice as much as one, even for the same answer."
+    }
+   ],
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "data"
+   ],
+   "capstone": false,
+   "pool": "data-movement",
+   "date": "2026-12-26",
+   "level": 6,
+   "serial": 34
+  },
+  {
+   "id": "sf-d-0035",
+   "parts": [
+    {
+     "id": "sf-d-0035a",
+     "context": {
+      "kind": "code",
+      "title": "Finds the squared distance of each point from the center.",
+      "lines": [
+       "def distance(x, y, d, n):",
+       "    for i in range(n):",
+       "        dx = x[i] - 5.0",
+       "        dy = y[i] - 7.0",
+       "        d[i] = dx * dx + dy * dy"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. One core does 6 billion arithmetic steps a second. Memory moves 144 billion bytes a second, shared by all the cores."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "How many bytes does it move for each arithmetic step?",
+     "choices": [
+      {
+       "value": 4.8,
+       "label": "4.8 bytes"
+      },
+      {
+       "value": 2.4,
+       "label": "2.4 bytes"
+      },
+      {
+       "value": 7.199999999999999,
+       "label": "7.2 bytes"
+      },
+      {
+       "value": 9.6,
+       "label": "9.6 bytes"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Counted by running it: each pass reads 2 and writes 1 list items, 24 bytes, and does 5 arithmetic steps. That is 24 ÷ 5 = 4.8 bytes for each step."
+    },
+    {
+     "id": "sf-d-0035b",
+     "context": {
+      "kind": "code",
+      "title": "Finds the squared distance of each point from the center.",
+      "lines": [
+       "def distance(x, y, d, n):",
+       "    for i in range(n):",
+       "        dx = x[i] - 5.0",
+       "        dy = y[i] - 7.0",
+       "        d[i] = dx * dx + dy * dy"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. One core does 6 billion arithmetic steps a second. Memory moves 144 billion bytes a second, shared by all the cores."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "The passes are shared out evenly among cores. How many cores can it use before adding more stops helping?",
+     "choices": [
+      {
+       "label": "2 cores"
+      },
+      {
+       "label": "5 cores"
+      },
+      {
+       "label": "20 cores"
+      },
+      {
+       "label": "It never stops helping"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Counted by running it: each pass reads 2 and writes 1 list items, 24 bytes, and does 5 arithmetic steps. One core uses 6 × 4.8 = 28.8 billion bytes a second. Memory moves 144, enough for 144 ÷ 28.8 = 5. After that, every core waits for data."
+    },
+    {
+     "id": "sf-d-0035c",
+     "context": {
+      "kind": "code",
+      "title": "Finds the squared distance of each point from the center.",
+      "lines": [
+       "def distance(x, y, d, n):",
+       "    for i in range(n):",
+       "        dx = x[i] - 5.0",
+       "        dy = y[i] - 7.0",
+       "        d[i] = dx * dx + dy * dy"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. One core does 6 billion arithmetic steps a second. Memory moves 144 billion bytes a second, shared by all the cores."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "It runs on 10 cores. Which one upgrade would make it finish soonest?",
+     "choices": [
+      {
+       "label": "Twice as many cores"
+      },
+      {
+       "label": "Memory that is twice as fast"
+      },
+      {
+       "label": "Both help equally"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Memory can feed 5 cores at full speed, and there are 10. So twice the cores makes it 1× as fast, and twice the memory speed makes it 2× as fast.",
+     "moral": "Speed up what is slow: find out which it is first."
+    }
+   ],
+   "difficulty": 8.4,
+   "difficultyInputs": {
+    "level": 8,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 3,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "data"
+   ],
+   "capstone": true,
+   "pool": "data-movement",
+   "date": "2026-12-27",
+   "level": "capstone",
+   "serial": 35
+  },
+  {
+   "id": "sf-d-0036",
+   "parts": [
+    {
+     "id": "sf-d-0036a",
+     "context": {
+      "kind": "code",
+      "title": "Adds two lists.",
+      "lines": [
+       "def add(a, b, c, n):",
+       "    for i in range(n):",
+       "        c[i] = a[i] + b[i]"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "How many bytes does each pass of the loop move?",
+     "choices": [
+      {
+       "value": 16,
+       "label": "16 bytes"
+      },
+      {
+       "value": 40,
+       "label": "40 bytes"
+      },
+      {
+       "value": 24,
+       "label": "24 bytes"
+      },
+      {
+       "value": 32,
+       "label": "32 bytes"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Counted by running it: each pass reads 2 and writes 1 list items, 24 bytes, and does 1 arithmetic step."
+    },
+    {
+     "id": "sf-d-0036b",
+     "context": {
+      "kind": "code",
+      "title": "Adds two lists.",
+      "lines": [
+       "def add(a, b, c, n):",
+       "    for i in range(n):",
+       "        c[i] = a[i] + b[i]"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "How many arithmetic steps (+, −, ×, ÷) does each pass do?",
+     "choices": [
+      {
+       "value": 3,
+       "label": "3"
+      },
+      {
+       "value": 2,
+       "label": "2"
+      },
+      {
+       "value": 1,
+       "label": "1"
+      },
+      {
+       "value": 4,
+       "label": "4"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Counted by running it: each pass reads 2 and writes 1 list items, 24 bytes, and does 1 arithmetic step. Plain counting of the loop itself is left out.",
+     "moral": "Count the bytes as carefully as the arithmetic."
+    }
+   ],
+   "difficulty": 1.3,
+   "difficultyInputs": {
+    "level": 1,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "data"
+   ],
+   "capstone": false,
+   "pool": "data-movement",
+   "date": "2026-12-28",
+   "level": 1,
+   "serial": 36
+  },
+  {
+   "id": "sf-d-0037",
+   "parts": [
+    {
+     "id": "sf-d-0037a",
+     "context": {
+      "kind": "code",
+      "title": "Multiplies two lists item by item and adds up the products.",
+      "lines": [
+       "def dot(a, b, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i] * b[i]",
+       "    return t"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. One core does 2 billion arithmetic steps a second. Memory moves 32 billion bytes a second, shared by all the cores."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "How many bytes does it move for each arithmetic step?",
+     "choices": [
+      {
+       "value": 4,
+       "label": "4 bytes"
+      },
+      {
+       "value": 16,
+       "label": "16 bytes"
+      },
+      {
+       "value": 8,
+       "label": "8 bytes"
+      },
+      {
+       "value": 12,
+       "label": "12 bytes"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Counted by running it: each pass reads 2 and writes 0 list items, 16 bytes, and does 2 arithmetic steps. That is 16 ÷ 2 = 8 bytes for each step."
+    },
+    {
+     "id": "sf-d-0037b",
+     "context": {
+      "kind": "code",
+      "title": "Multiplies two lists item by item and adds up the products.",
+      "lines": [
+       "def dot(a, b, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i] * b[i]",
+       "    return t"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. One core does 2 billion arithmetic steps a second. Memory moves 32 billion bytes a second, shared by all the cores."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "On one core, with nothing else running, what limits how fast this loop can go?",
+     "choices": [
+      {
+       "label": "The arithmetic"
+      },
+      {
+       "label": "Moving the data"
+      },
+      {
+       "label": "Both take the same time"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Counted by running it: each pass reads 2 and writes 0 list items, 16 bytes, and does 2 arithmetic steps. In billionths of a second, a pass needs 2 ÷ 2 = 1 for the arithmetic and 16 ÷ 32 = 0.5 for the data.",
+     "moral": "A fast processor spends its life waiting if each step needs new data."
+    }
+   ],
+   "difficulty": 2.3,
+   "difficultyInputs": {
+    "level": 2,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "data"
+   ],
+   "capstone": false,
+   "pool": "data-movement",
+   "date": "2026-12-29",
+   "level": 2,
+   "serial": 37
+  },
+  {
+   "id": "sf-d-0038",
+   "parts": [
+    {
+     "id": "sf-d-0038a",
+     "context": {
+      "kind": "code",
+      "title": "Adds a multiple of one list to another, into a third.",
+      "lines": [
+       "def triad(a, b, c, n, s=3.0):",
+       "    for i in range(n):",
+       "        c[i] = a[i] + s * b[i]"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. One core does 6 billion arithmetic steps a second. Memory moves 144 billion bytes a second, shared by all the cores."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "How many bytes does each pass of the loop move?",
+     "choices": [
+      {
+       "value": 40,
+       "label": "40 bytes"
+      },
+      {
+       "value": 16,
+       "label": "16 bytes"
+      },
+      {
+       "value": 32,
+       "label": "32 bytes"
+      },
+      {
+       "value": 24,
+       "label": "24 bytes"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Counted by running it: each pass reads 2 and writes 1 list items, 24 bytes, and does 2 arithmetic steps."
+    },
+    {
+     "id": "sf-d-0038b",
+     "context": {
+      "kind": "code",
+      "title": "Adds a multiple of one list to another, into a third.",
+      "lines": [
+       "def triad(a, b, c, n, s=3.0):",
+       "    for i in range(n):",
+       "        c[i] = a[i] + s * b[i]"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. One core does 6 billion arithmetic steps a second. Memory moves 144 billion bytes a second, shared by all the cores."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "The passes are shared out evenly among cores. How many cores can it use before adding more stops helping?",
+     "choices": [
+      {
+       "label": "1 core"
+      },
+      {
+       "label": "2 cores"
+      },
+      {
+       "label": "8 cores"
+      },
+      {
+       "label": "It never stops helping"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Counted by running it: each pass reads 2 and writes 1 list items, 24 bytes, and does 2 arithmetic steps. One core uses 6 × 12 = 72 billion bytes a second. Memory moves 144, enough for 144 ÷ 72 = 2. After that, every core waits for data.",
+     "moral": "Cores share the road to memory."
+    }
+   ],
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "data"
+   ],
+   "capstone": false,
+   "pool": "data-movement",
+   "date": "2026-12-30",
+   "level": 3,
+   "serial": 38
+  },
+  {
+   "id": "sf-d-0039",
+   "parts": [
+    {
+     "id": "sf-d-0039a",
+     "context": {
+      "kind": "data-note",
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "Which of these loops moves the most data for each arithmetic step?",
+     "choices": [
+      {
+       "label": "steps",
+       "lines": [
+        "def steps(a, d, n):",
+        "    for i in range(n - 1):",
+        "        d[i] = a[i + 1] - a[i]"
+       ]
+      },
+      {
+       "label": "blend",
+       "lines": [
+        "def blend(a, b, c, n, s=0.25, t=0.75):",
+        "    for i in range(n):",
+        "        c[i] = s * a[i] + t * b[i]"
+       ]
+      },
+      {
+       "label": "squares",
+       "lines": [
+        "def squares(a, n):",
+        "    t = 0.0",
+        "    for i in range(n):",
+        "        x = a[i]",
+        "        t = t + x * x",
+        "    return t"
+       ]
+      }
+     ],
+     "answer": 0,
+     "explanation": "Bytes for each arithmetic step, counted by running them: steps 24, blend 8, squares 4."
+    },
+    {
+     "id": "sf-d-0039b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the squares of a list.",
+      "lines": [
+       "def squares(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        x = a[i]",
+       "        t = t + x * x",
+       "    return t"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "How many bytes does it move for each arithmetic step?",
+     "choices": [
+      {
+       "value": 4,
+       "label": "4 bytes"
+      },
+      {
+       "value": 6,
+       "label": "6 bytes"
+      },
+      {
+       "value": 8,
+       "label": "8 bytes"
+      },
+      {
+       "value": 2,
+       "label": "2 bytes"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Counted by running it: each pass reads 1 and writes 0 list items, 8 bytes, and does 2 arithmetic steps. That is 8 ÷ 2 = 4 bytes for each step.",
+     "moral": "The busiest-looking loop is not always the one that moves the most."
+    }
+   ],
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "data"
+   ],
+   "capstone": false,
+   "pool": "data-movement",
+   "date": "2026-12-31",
+   "level": 4,
+   "serial": 39
+  },
+  {
+   "id": "sf-d-0040",
+   "parts": [
+    {
+     "id": "sf-d-0040a",
+     "context": {
+      "kind": "code",
+      "title": "Works out a cubic formula for each item.",
+      "lines": [
+       "def cubic(a, b, n):",
+       "    for i in range(n):",
+       "        x = a[i]",
+       "        b[i] = ((2.0 * x + 3.0) * x + 4.0) * x + 5.0"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. One core does 6 billion arithmetic steps a second. Memory moves 64 billion bytes a second, shared by all the cores."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "The passes are shared out evenly among cores. How many cores can it use before adding more stops helping?",
+     "choices": [
+      {
+       "label": "2 cores"
+      },
+      {
+       "label": "4 cores"
+      },
+      {
+       "label": "16 cores"
+      },
+      {
+       "label": "It never stops helping"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Counted by running it: each pass reads 1 and writes 1 list items, 16 bytes, and does 6 arithmetic steps. One core uses 6 × 2.67 = 16 billion bytes a second. Memory moves 64, enough for 64 ÷ 16 = 4. After that, every core waits for data."
+    },
+    {
+     "id": "sf-d-0040b",
+     "context": {
+      "kind": "code",
+      "title": "Works out a cubic formula for each item.",
+      "lines": [
+       "def cubic(a, b, n):",
+       "    for i in range(n):",
+       "        x = a[i]",
+       "        b[i] = ((2.0 * x + 3.0) * x + 4.0) * x + 5.0"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. One core does 6 billion arithmetic steps a second. Memory moves 64 billion bytes a second, shared by all the cores."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "About how many times faster than one core does it run on 8 cores?",
+     "choices": [
+      {
+       "value": 1,
+       "label": "1×"
+      },
+      {
+       "value": 2,
+       "label": "2×"
+      },
+      {
+       "value": 4,
+       "label": "4×"
+      },
+      {
+       "value": 8,
+       "label": "8×"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Memory can feed only 4 cores at full speed. Beyond that the data arrives no faster, so 8 cores run it 4× as fast as one, not 8×.",
+     "moral": "Past the limit, more cores only wait together."
+    }
+   ],
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "data"
+   ],
+   "capstone": false,
+   "pool": "data-movement",
+   "date": "2027-01-01",
+   "level": 5,
+   "serial": 40
+  },
+  {
+   "id": "sf-d-0041",
+   "parts": [
+    {
+     "id": "sf-d-0041a",
+     "context": {
+      "kind": "code",
+      "title": "Two ways to add up squared distances from 5.",
+      "lines": [
+       "# Version A",
+       "def direct(a, t, n):",
+       "    s = 0.0",
+       "    for i in range(n):",
+       "        x = a[i] - 5.0",
+       "        s = s + x * x",
+       "    return s",
+       "",
+       "# Version B",
+       "def with_list(a, t, n):",
+       "    for i in range(n):",
+       "        t[i] = a[i] - 5.0",
+       "    s = 0.0",
+       "    for i in range(n):",
+       "        x = t[i]",
+       "        s = s + x * x",
+       "    return s"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. Memory is the limit on this machine: the arithmetic always keeps up."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "Both give the same result. Which finishes sooner?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      },
+      {
+       "label": "They take the same time"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Counted by running both: A moves 8 bytes for each item and B moves 24, for the same result."
+    },
+    {
+     "id": "sf-d-0041b",
+     "context": {
+      "kind": "code",
+      "title": "Two ways to add up squared distances from 5.",
+      "lines": [
+       "# Version A",
+       "def direct(a, t, n):",
+       "    s = 0.0",
+       "    for i in range(n):",
+       "        x = a[i] - 5.0",
+       "        s = s + x * x",
+       "    return s",
+       "",
+       "# Version B",
+       "def with_list(a, t, n):",
+       "    for i in range(n):",
+       "        t[i] = a[i] - 5.0",
+       "    s = 0.0",
+       "    for i in range(n):",
+       "        x = t[i]",
+       "        s = s + x * x",
+       "    return s"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. Memory is the limit on this machine: the arithmetic always keeps up."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "How many times as many bytes does the slower version move?",
+     "choices": [
+      {
+       "value": 2.5,
+       "label": "2.5×"
+      },
+      {
+       "value": 3,
+       "label": "3×"
+      },
+      {
+       "value": 4,
+       "label": "4×"
+      },
+      {
+       "value": 2,
+       "label": "2×"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Counted by running both: A moves 8 bytes for each item and B moves 24, for the same result.",
+     "moral": "A temporary list is a round trip you may not need."
+    }
+   ],
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "data"
+   ],
+   "capstone": false,
+   "pool": "data-movement",
+   "date": "2027-01-02",
+   "level": 6,
+   "serial": 41
+  },
+  {
+   "id": "sf-d-0042",
+   "parts": [
+    {
+     "id": "sf-d-0042a",
+     "context": {
+      "kind": "code",
+      "title": "Averages each item with its neighbors.",
+      "lines": [
+       "def smooth(a, b, n):",
+       "    for i in range(1, n - 1):",
+       "        b[i] = (a[i - 1] + a[i] + a[i + 1]) / 3.0"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. One core does 6 billion arithmetic steps a second. Memory moves 256 billion bytes a second, shared by all the cores."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "How many bytes does it move for each arithmetic step?",
+     "choices": [
+      {
+       "value": 21.333333333333332,
+       "label": "21.33 bytes"
+      },
+      {
+       "value": 10.666666666666666,
+       "label": "10.67 bytes"
+      },
+      {
+       "value": 5.333333333333333,
+       "label": "5.33 bytes"
+      },
+      {
+       "value": 16,
+       "label": "16 bytes"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Counted by running it: each pass reads 3 and writes 1 list items, 32 bytes, and does 3 arithmetic steps. That is 32 ÷ 3 = 10.67 bytes for each step."
+    },
+    {
+     "id": "sf-d-0042b",
+     "context": {
+      "kind": "code",
+      "title": "Averages each item with its neighbors.",
+      "lines": [
+       "def smooth(a, b, n):",
+       "    for i in range(1, n - 1):",
+       "        b[i] = (a[i - 1] + a[i] + a[i + 1]) / 3.0"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. One core does 6 billion arithmetic steps a second. Memory moves 256 billion bytes a second, shared by all the cores."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "The passes are shared out evenly among cores. How many cores can it use before adding more stops helping?",
+     "choices": [
+      {
+       "label": "3 cores"
+      },
+      {
+       "label": "4 cores"
+      },
+      {
+       "label": "8 cores"
+      },
+      {
+       "label": "It never stops helping"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Counted by running it: each pass reads 3 and writes 1 list items, 32 bytes, and does 3 arithmetic steps. One core uses 6 × 10.67 = 64 billion bytes a second. Memory moves 256, enough for 256 ÷ 64 = 4. After that, every core waits for data."
+    },
+    {
+     "id": "sf-d-0042c",
+     "context": {
+      "kind": "code",
+      "title": "Averages each item with its neighbors.",
+      "lines": [
+       "def smooth(a, b, n):",
+       "    for i in range(1, n - 1):",
+       "        b[i] = (a[i - 1] + a[i] + a[i + 1]) / 3.0"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. One core does 6 billion arithmetic steps a second. Memory moves 256 billion bytes a second, shared by all the cores."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "It runs on 2 cores. Which one upgrade would make it finish soonest?",
+     "choices": [
+      {
+       "label": "Twice as many cores"
+      },
+      {
+       "label": "Memory that is twice as fast"
+      },
+      {
+       "label": "Both help equally"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Memory can feed 4 cores at full speed, and there are 2. So twice the cores makes it 2× as fast, and twice the memory speed makes it 1× as fast.",
+     "moral": "Speed up what is slow: find out which it is first."
+    }
+   ],
+   "difficulty": 8.4,
+   "difficultyInputs": {
+    "level": 8,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 3,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "data"
+   ],
+   "capstone": true,
+   "pool": "data-movement",
+   "date": "2027-01-03",
+   "level": "capstone",
+   "serial": 42
+  },
+  {
+   "id": "sf-d-0043",
+   "parts": [
+    {
+     "id": "sf-d-0043a",
+     "context": {
+      "kind": "code",
+      "title": "Averages each item with its neighbors.",
+      "lines": [
+       "def smooth(a, b, n):",
+       "    for i in range(1, n - 1):",
+       "        b[i] = (a[i - 1] + a[i] + a[i + 1]) / 3.0"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "How many bytes does each pass of the loop move?",
+     "choices": [
+      {
+       "value": 48,
+       "label": "48 bytes"
+      },
+      {
+       "value": 40,
+       "label": "40 bytes"
+      },
+      {
+       "value": 32,
+       "label": "32 bytes"
+      },
+      {
+       "value": 24,
+       "label": "24 bytes"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Counted by running it: each pass reads 3 and writes 1 list items, 32 bytes, and does 3 arithmetic steps."
+    },
+    {
+     "id": "sf-d-0043b",
+     "context": {
+      "kind": "code",
+      "title": "Averages each item with its neighbors.",
+      "lines": [
+       "def smooth(a, b, n):",
+       "    for i in range(1, n - 1):",
+       "        b[i] = (a[i - 1] + a[i] + a[i + 1]) / 3.0"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "How many arithmetic steps (+, −, ×, ÷) does each pass do?",
+     "choices": [
+      {
+       "value": 5,
+       "label": "5"
+      },
+      {
+       "value": 2,
+       "label": "2"
+      },
+      {
+       "value": 3,
+       "label": "3"
+      },
+      {
+       "value": 4,
+       "label": "4"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Counted by running it: each pass reads 3 and writes 1 list items, 32 bytes, and does 3 arithmetic steps. Plain counting of the loop itself is left out.",
+     "moral": "Count the bytes as carefully as the arithmetic."
+    }
+   ],
+   "difficulty": 1.3,
+   "difficultyInputs": {
+    "level": 1,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "data"
+   ],
+   "capstone": false,
+   "pool": "data-movement",
+   "date": "2027-01-04",
+   "level": 1,
+   "serial": 43
+  },
+  {
+   "id": "sf-d-0044",
+   "parts": [
+    {
+     "id": "sf-d-0044a",
+     "context": {
+      "kind": "code",
+      "title": "Mixes two lists.",
+      "lines": [
+       "def blend(a, b, c, n, s=0.25, t=0.75):",
+       "    for i in range(n):",
+       "        c[i] = s * a[i] + t * b[i]"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. One core does 2 billion arithmetic steps a second. Memory moves 16 billion bytes a second, shared by all the cores."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "How many bytes does it move for each arithmetic step?",
+     "choices": [
+      {
+       "value": 8,
+       "label": "8 bytes"
+      },
+      {
+       "value": 4,
+       "label": "4 bytes"
+      },
+      {
+       "value": 12,
+       "label": "12 bytes"
+      },
+      {
+       "value": 16,
+       "label": "16 bytes"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Counted by running it: each pass reads 2 and writes 1 list items, 24 bytes, and does 3 arithmetic steps. That is 24 ÷ 3 = 8 bytes for each step."
+    },
+    {
+     "id": "sf-d-0044b",
+     "context": {
+      "kind": "code",
+      "title": "Mixes two lists.",
+      "lines": [
+       "def blend(a, b, c, n, s=0.25, t=0.75):",
+       "    for i in range(n):",
+       "        c[i] = s * a[i] + t * b[i]"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. One core does 2 billion arithmetic steps a second. Memory moves 16 billion bytes a second, shared by all the cores."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "On one core, with nothing else running, what limits how fast this loop can go?",
+     "choices": [
+      {
+       "label": "The arithmetic"
+      },
+      {
+       "label": "Moving the data"
+      },
+      {
+       "label": "Both take the same time"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Counted by running it: each pass reads 2 and writes 1 list items, 24 bytes, and does 3 arithmetic steps. In billionths of a second, a pass needs 3 ÷ 2 = 1.5 for the arithmetic and 24 ÷ 16 = 1.5 for the data. Neither waits for the other.",
+     "moral": "A fast processor spends its life waiting if each step needs new data."
+    }
+   ],
+   "difficulty": 2.3,
+   "difficultyInputs": {
+    "level": 2,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "data"
+   ],
+   "capstone": false,
+   "pool": "data-movement",
+   "date": "2027-01-05",
+   "level": 2,
+   "serial": 44
+  },
+  {
+   "id": "sf-d-0045",
+   "parts": [
+    {
+     "id": "sf-d-0045a",
+     "context": {
+      "kind": "code",
+      "title": "Multiplies two lists item by item and adds up the products.",
+      "lines": [
+       "def dot(a, b, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i] * b[i]",
+       "    return t"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. One core does 1 billion arithmetic steps a second. Memory moves 32 billion bytes a second, shared by all the cores."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "How many bytes does each pass of the loop move?",
+     "choices": [
+      {
+       "value": 32,
+       "label": "32 bytes"
+      },
+      {
+       "value": 8,
+       "label": "8 bytes"
+      },
+      {
+       "value": 24,
+       "label": "24 bytes"
+      },
+      {
+       "value": 16,
+       "label": "16 bytes"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Counted by running it: each pass reads 2 and writes 0 list items, 16 bytes, and does 2 arithmetic steps."
+    },
+    {
+     "id": "sf-d-0045b",
+     "context": {
+      "kind": "code",
+      "title": "Multiplies two lists item by item and adds up the products.",
+      "lines": [
+       "def dot(a, b, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i] * b[i]",
+       "    return t"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. One core does 1 billion arithmetic steps a second. Memory moves 32 billion bytes a second, shared by all the cores."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "The passes are shared out evenly among cores. How many cores can it use before adding more stops helping?",
+     "choices": [
+      {
+       "label": "2 cores"
+      },
+      {
+       "label": "3 cores"
+      },
+      {
+       "label": "4 cores"
+      },
+      {
+       "label": "It never stops helping"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Counted by running it: each pass reads 2 and writes 0 list items, 16 bytes, and does 2 arithmetic steps. One core uses 1 × 8 = 8 billion bytes a second. Memory moves 32, enough for 32 ÷ 8 = 4. After that, every core waits for data.",
+     "moral": "Cores share the road to memory."
+    }
+   ],
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "data"
+   ],
+   "capstone": false,
+   "pool": "data-movement",
+   "date": "2027-01-06",
+   "level": 3,
+   "serial": 45
+  },
+  {
+   "id": "sf-d-0046",
+   "parts": [
+    {
+     "id": "sf-d-0046a",
+     "context": {
+      "kind": "data-note",
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "Which of these loops moves the most data for each arithmetic step?",
+     "choices": [
+      {
+       "label": "distance",
+       "lines": [
+        "def distance(x, y, d, n):",
+        "    for i in range(n):",
+        "        dx = x[i] - 5.0",
+        "        dy = y[i] - 7.0",
+        "        d[i] = dx * dx + dy * dy"
+       ]
+      },
+      {
+       "label": "scale",
+       "lines": [
+        "def scale(a, b, n, s=3.0):",
+        "    for i in range(n):",
+        "        b[i] = s * a[i]"
+       ]
+      },
+      {
+       "label": "series",
+       "lines": [
+        "def series(a, n):",
+        "    t = 0.0",
+        "    for i in range(n):",
+        "        x = a[i]",
+        "        t = t + (((x + 2.0) * x + 3.0) * x + 4.0) * x",
+        "    return t"
+       ]
+      }
+     ],
+     "answer": 1,
+     "explanation": "Bytes for each arithmetic step, counted by running them: distance 4.8, scale 16, series 1.14."
+    },
+    {
+     "id": "sf-d-0046b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up a seven-step formula of each item.",
+      "lines": [
+       "def series(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        x = a[i]",
+       "        t = t + (((x + 2.0) * x + 3.0) * x + 4.0) * x",
+       "    return t"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "How many bytes does it move for each arithmetic step?",
+     "choices": [
+      {
+       "value": 2.2857142857142856,
+       "label": "2.29 bytes"
+      },
+      {
+       "value": 0.5714285714285714,
+       "label": "0.57 bytes"
+      },
+      {
+       "value": 1.7142857142857142,
+       "label": "1.71 bytes"
+      },
+      {
+       "value": 1.1428571428571428,
+       "label": "1.14 bytes"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Counted by running it: each pass reads 1 and writes 0 list items, 8 bytes, and does 7 arithmetic steps. That is 8 ÷ 7 = 1.14 bytes for each step.",
+     "moral": "The busiest-looking loop is not always the one that moves the most."
+    }
+   ],
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "data"
+   ],
+   "capstone": false,
+   "pool": "data-movement",
+   "date": "2027-01-07",
+   "level": 4,
+   "serial": 46
+  },
+  {
+   "id": "sf-d-0047",
+   "parts": [
+    {
+     "id": "sf-d-0047a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the squares of a list.",
+      "lines": [
+       "def squares(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        x = a[i]",
+       "        t = t + x * x",
+       "    return t"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. One core does 1 billion arithmetic steps a second. Memory moves 20 billion bytes a second, shared by all the cores."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "The passes are shared out evenly among cores. How many cores can it use before adding more stops helping?",
+     "choices": [
+      {
+       "label": "5 cores"
+      },
+      {
+       "label": "10 cores"
+      },
+      {
+       "label": "20 cores"
+      },
+      {
+       "label": "It never stops helping"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Counted by running it: each pass reads 1 and writes 0 list items, 8 bytes, and does 2 arithmetic steps. One core uses 1 × 4 = 4 billion bytes a second. Memory moves 20, enough for 20 ÷ 4 = 5. After that, every core waits for data."
+    },
+    {
+     "id": "sf-d-0047b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the squares of a list.",
+      "lines": [
+       "def squares(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        x = a[i]",
+       "        t = t + x * x",
+       "    return t"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. One core does 1 billion arithmetic steps a second. Memory moves 20 billion bytes a second, shared by all the cores."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "About how many times faster than one core does it run on 20 cores?",
+     "choices": [
+      {
+       "value": 2,
+       "label": "2×"
+      },
+      {
+       "value": 5,
+       "label": "5×"
+      },
+      {
+       "value": 10,
+       "label": "10×"
+      },
+      {
+       "value": 20,
+       "label": "20×"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Memory can feed only 5 cores at full speed. Beyond that the data arrives no faster, so 20 cores run it 5× as fast as one, not 20×.",
+     "moral": "Past the limit, more cores only wait together."
+    }
+   ],
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "data"
+   ],
+   "capstone": false,
+   "pool": "data-movement",
+   "date": "2027-01-08",
+   "level": 5,
+   "serial": 47
+  },
+  {
+   "id": "sf-d-0048",
+   "parts": [
+    {
+     "id": "sf-d-0048a",
+     "context": {
+      "kind": "code",
+      "title": "Two ways to add three lists.",
+      "lines": [
+       "# Version A",
+       "def pairwise(a, b, c, d, n):",
+       "    for i in range(n):",
+       "        d[i] = a[i] + b[i]",
+       "    for i in range(n):",
+       "        d[i] = d[i] + c[i]",
+       "",
+       "# Version B",
+       "def together(a, b, c, d, n):",
+       "    for i in range(n):",
+       "        d[i] = a[i] + b[i] + c[i]"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. Memory is the limit on this machine: the arithmetic always keeps up."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "Both give the same result. Which finishes sooner?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      },
+      {
+       "label": "They take the same time"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Counted by running both: A moves 48 bytes for each item and B moves 32, for the same result."
+    },
+    {
+     "id": "sf-d-0048b",
+     "context": {
+      "kind": "code",
+      "title": "Two ways to add three lists.",
+      "lines": [
+       "# Version A",
+       "def pairwise(a, b, c, d, n):",
+       "    for i in range(n):",
+       "        d[i] = a[i] + b[i]",
+       "    for i in range(n):",
+       "        d[i] = d[i] + c[i]",
+       "",
+       "# Version B",
+       "def together(a, b, c, d, n):",
+       "    for i in range(n):",
+       "        d[i] = a[i] + b[i] + c[i]"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. Memory is the limit on this machine: the arithmetic always keeps up."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "How many times as many bytes does the slower version move?",
+     "choices": [
+      {
+       "value": 2,
+       "label": "2×"
+      },
+      {
+       "value": 1.25,
+       "label": "1.25×"
+      },
+      {
+       "value": 1.5,
+       "label": "1.5×"
+      },
+      {
+       "value": 2.5,
+       "label": "2.5×"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Counted by running both: A moves 48 bytes for each item and B moves 32, for the same result.",
+     "moral": "Finish with a number while you have it in hand."
+    }
+   ],
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "data"
+   ],
+   "capstone": false,
+   "pool": "data-movement",
+   "date": "2027-01-09",
+   "level": 6,
+   "serial": 48
+  },
+  {
+   "id": "sf-d-0049",
+   "parts": [
+    {
+     "id": "sf-d-0049a",
+     "context": {
+      "kind": "code",
+      "title": "Adds two lists.",
+      "lines": [
+       "def add(a, b, c, n):",
+       "    for i in range(n):",
+       "        c[i] = a[i] + b[i]"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. One core does 1 billion arithmetic steps a second. Memory moves 96 billion bytes a second, shared by all the cores."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "How many bytes does it move for each arithmetic step?",
+     "choices": [
+      {
+       "value": 48,
+       "label": "48 bytes"
+      },
+      {
+       "value": 36,
+       "label": "36 bytes"
+      },
+      {
+       "value": 32,
+       "label": "32 bytes"
+      },
+      {
+       "value": 24,
+       "label": "24 bytes"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Counted by running it: each pass reads 2 and writes 1 list items, 24 bytes, and does 1 arithmetic step. That is 24 ÷ 1 = 24 bytes for each step."
+    },
+    {
+     "id": "sf-d-0049b",
+     "context": {
+      "kind": "code",
+      "title": "Adds two lists.",
+      "lines": [
+       "def add(a, b, c, n):",
+       "    for i in range(n):",
+       "        c[i] = a[i] + b[i]"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. One core does 1 billion arithmetic steps a second. Memory moves 96 billion bytes a second, shared by all the cores."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "The passes are shared out evenly among cores. How many cores can it use before adding more stops helping?",
+     "choices": [
+      {
+       "label": "4 cores"
+      },
+      {
+       "label": "8 cores"
+      },
+      {
+       "label": "16 cores"
+      },
+      {
+       "label": "It never stops helping"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Counted by running it: each pass reads 2 and writes 1 list items, 24 bytes, and does 1 arithmetic step. One core uses 1 × 24 = 24 billion bytes a second. Memory moves 96, enough for 96 ÷ 24 = 4. After that, every core waits for data."
+    },
+    {
+     "id": "sf-d-0049c",
+     "context": {
+      "kind": "code",
+      "title": "Adds two lists.",
+      "lines": [
+       "def add(a, b, c, n):",
+       "    for i in range(n):",
+       "        c[i] = a[i] + b[i]"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. One core does 1 billion arithmetic steps a second. Memory moves 96 billion bytes a second, shared by all the cores."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "It runs on 8 cores. Which one upgrade would make it finish soonest?",
+     "choices": [
+      {
+       "label": "Twice as many cores"
+      },
+      {
+       "label": "Memory that is twice as fast"
+      },
+      {
+       "label": "Both help equally"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Memory can feed 4 cores at full speed, and there are 8. So twice the cores makes it 1× as fast, and twice the memory speed makes it 2× as fast.",
+     "moral": "Speed up what is slow: find out which it is first."
+    }
+   ],
+   "difficulty": 8.4,
+   "difficultyInputs": {
+    "level": 8,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 3,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "data"
+   ],
+   "capstone": true,
+   "pool": "data-movement",
+   "date": "2027-01-10",
+   "level": "capstone",
+   "serial": 49
+  },
+  {
+   "id": "sf-d-0050",
+   "parts": [
+    {
+     "id": "sf-d-0050a",
+     "context": {
+      "kind": "code",
+      "title": "Finds the squared distance of each point from the center.",
+      "lines": [
+       "def distance(x, y, d, n):",
+       "    for i in range(n):",
+       "        dx = x[i] - 5.0",
+       "        dy = y[i] - 7.0",
+       "        d[i] = dx * dx + dy * dy"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "How many bytes does each pass of the loop move?",
+     "choices": [
+      {
+       "value": 16,
+       "label": "16 bytes"
+      },
+      {
+       "value": 24,
+       "label": "24 bytes"
+      },
+      {
+       "value": 40,
+       "label": "40 bytes"
+      },
+      {
+       "value": 32,
+       "label": "32 bytes"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Counted by running it: each pass reads 2 and writes 1 list items, 24 bytes, and does 5 arithmetic steps."
+    },
+    {
+     "id": "sf-d-0050b",
+     "context": {
+      "kind": "code",
+      "title": "Finds the squared distance of each point from the center.",
+      "lines": [
+       "def distance(x, y, d, n):",
+       "    for i in range(n):",
+       "        dx = x[i] - 5.0",
+       "        dy = y[i] - 7.0",
+       "        d[i] = dx * dx + dy * dy"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "How many arithmetic steps (+, −, ×, ÷) does each pass do?",
+     "choices": [
+      {
+       "value": 5,
+       "label": "5"
+      },
+      {
+       "value": 6,
+       "label": "6"
+      },
+      {
+       "value": 7,
+       "label": "7"
+      },
+      {
+       "value": 4,
+       "label": "4"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Counted by running it: each pass reads 2 and writes 1 list items, 24 bytes, and does 5 arithmetic steps. Plain counting of the loop itself is left out.",
+     "moral": "Count the bytes as carefully as the arithmetic."
+    }
+   ],
+   "difficulty": 1.3,
+   "difficultyInputs": {
+    "level": 1,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "data"
+   ],
+   "capstone": false,
+   "pool": "data-movement",
+   "date": "2027-01-11",
+   "level": 1,
+   "serial": 50
+  },
+  {
+   "id": "sf-d-0051",
+   "parts": [
+    {
+     "id": "sf-d-0051a",
+     "context": {
+      "kind": "code",
+      "title": "Adds a multiple of one list into another.",
+      "lines": [
+       "def update(x, y, n, s=3.0):",
+       "    for i in range(n):",
+       "        y[i] = y[i] + s * x[i]"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. One core does 2 billion arithmetic steps a second. Memory moves 18 billion bytes a second, shared by all the cores."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "How many bytes does it move for each arithmetic step?",
+     "choices": [
+      {
+       "value": 6,
+       "label": "6 bytes"
+      },
+      {
+       "value": 12,
+       "label": "12 bytes"
+      },
+      {
+       "value": 18,
+       "label": "18 bytes"
+      },
+      {
+       "value": 24,
+       "label": "24 bytes"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Counted by running it: each pass reads 2 and writes 1 list items, 24 bytes, and does 2 arithmetic steps. That is 24 ÷ 2 = 12 bytes for each step."
+    },
+    {
+     "id": "sf-d-0051b",
+     "context": {
+      "kind": "code",
+      "title": "Adds a multiple of one list into another.",
+      "lines": [
+       "def update(x, y, n, s=3.0):",
+       "    for i in range(n):",
+       "        y[i] = y[i] + s * x[i]"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. One core does 2 billion arithmetic steps a second. Memory moves 18 billion bytes a second, shared by all the cores."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "On one core, with nothing else running, what limits how fast this loop can go?",
+     "choices": [
+      {
+       "label": "The arithmetic"
+      },
+      {
+       "label": "Moving the data"
+      },
+      {
+       "label": "Both take the same time"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Counted by running it: each pass reads 2 and writes 1 list items, 24 bytes, and does 2 arithmetic steps. In billionths of a second, a pass needs 2 ÷ 2 = 1 for the arithmetic and 24 ÷ 18 = 1.33 for the data.",
+     "moral": "A fast processor spends its life waiting if each step needs new data."
+    }
+   ],
+   "difficulty": 2.3,
+   "difficultyInputs": {
+    "level": 2,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "data"
+   ],
+   "capstone": false,
+   "pool": "data-movement",
+   "date": "2027-01-12",
+   "level": 2,
+   "serial": 51
+  },
+  {
+   "id": "sf-d-0052",
+   "parts": [
+    {
+     "id": "sf-d-0052a",
+     "context": {
+      "kind": "code",
+      "title": "Adds two lists into the first, in place.",
+      "lines": [
+       "def add_in(a, b, n):",
+       "    for i in range(n):",
+       "        a[i] = a[i] + b[i]"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. One core does 1 billion arithmetic steps a second. Memory moves 120 billion bytes a second, shared by all the cores."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "How many bytes does each pass of the loop move?",
+     "choices": [
+      {
+       "value": 16,
+       "label": "16 bytes"
+      },
+      {
+       "value": 40,
+       "label": "40 bytes"
+      },
+      {
+       "value": 32,
+       "label": "32 bytes"
+      },
+      {
+       "value": 24,
+       "label": "24 bytes"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Counted by running it: each pass reads 2 and writes 1 list items, 24 bytes, and does 1 arithmetic step."
+    },
+    {
+     "id": "sf-d-0052b",
+     "context": {
+      "kind": "code",
+      "title": "Adds two lists into the first, in place.",
+      "lines": [
+       "def add_in(a, b, n):",
+       "    for i in range(n):",
+       "        a[i] = a[i] + b[i]"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. One core does 1 billion arithmetic steps a second. Memory moves 120 billion bytes a second, shared by all the cores."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "The passes are shared out evenly among cores. How many cores can it use before adding more stops helping?",
+     "choices": [
+      {
+       "label": "2 cores"
+      },
+      {
+       "label": "5 cores"
+      },
+      {
+       "label": "10 cores"
+      },
+      {
+       "label": "It never stops helping"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Counted by running it: each pass reads 2 and writes 1 list items, 24 bytes, and does 1 arithmetic step. One core uses 1 × 24 = 24 billion bytes a second. Memory moves 120, enough for 120 ÷ 24 = 5. After that, every core waits for data.",
+     "moral": "Cores share the road to memory."
+    }
+   ],
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "data"
+   ],
+   "capstone": false,
+   "pool": "data-movement",
+   "date": "2027-01-13",
+   "level": 3,
+   "serial": 52
+  },
+  {
+   "id": "sf-d-0053",
+   "parts": [
+    {
+     "id": "sf-d-0053a",
+     "context": {
+      "kind": "data-note",
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "Which of these loops moves the most data for each arithmetic step?",
+     "choices": [
+      {
+       "label": "total",
+       "lines": [
+        "def total(a, n):",
+        "    t = 0.0",
+        "    for i in range(n):",
+        "        t = t + a[i]",
+        "    return t"
+       ]
+      },
+      {
+       "label": "triad",
+       "lines": [
+        "def triad(a, b, c, n, s=3.0):",
+        "    for i in range(n):",
+        "        c[i] = a[i] + s * b[i]"
+       ]
+      },
+      {
+       "label": "squares",
+       "lines": [
+        "def squares(a, n):",
+        "    t = 0.0",
+        "    for i in range(n):",
+        "        x = a[i]",
+        "        t = t + x * x",
+        "    return t"
+       ]
+      }
+     ],
+     "answer": 1,
+     "explanation": "Bytes for each arithmetic step, counted by running them: total 8, triad 12, squares 4."
+    },
+    {
+     "id": "sf-d-0053b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up a list.",
+      "lines": [
+       "def total(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i]",
+       "    return t"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "How many bytes does it move for each arithmetic step?",
+     "choices": [
+      {
+       "value": 12,
+       "label": "12 bytes"
+      },
+      {
+       "value": 8,
+       "label": "8 bytes"
+      },
+      {
+       "value": 16,
+       "label": "16 bytes"
+      },
+      {
+       "value": 4,
+       "label": "4 bytes"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Counted by running it: each pass reads 1 and writes 0 list items, 8 bytes, and does 1 arithmetic step. That is 8 ÷ 1 = 8 bytes for each step.",
+     "moral": "The busiest-looking loop is not always the one that moves the most."
+    }
+   ],
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "data"
+   ],
+   "capstone": false,
+   "pool": "data-movement",
+   "date": "2027-01-14",
+   "level": 4,
+   "serial": 53
+  },
+  {
+   "id": "sf-d-0054",
+   "parts": [
+    {
+     "id": "sf-d-0054a",
+     "context": {
+      "kind": "code",
+      "title": "Mixes two lists.",
+      "lines": [
+       "def blend(a, b, c, n, s=0.25, t=0.75):",
+       "    for i in range(n):",
+       "        c[i] = s * a[i] + t * b[i]"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. One core does 3 billion arithmetic steps a second. Memory moves 72 billion bytes a second, shared by all the cores."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "The passes are shared out evenly among cores. How many cores can it use before adding more stops helping?",
+     "choices": [
+      {
+       "label": "2 cores"
+      },
+      {
+       "label": "3 cores"
+      },
+      {
+       "label": "12 cores"
+      },
+      {
+       "label": "It never stops helping"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Counted by running it: each pass reads 2 and writes 1 list items, 24 bytes, and does 3 arithmetic steps. One core uses 3 × 8 = 24 billion bytes a second. Memory moves 72, enough for 72 ÷ 24 = 3. After that, every core waits for data."
+    },
+    {
+     "id": "sf-d-0054b",
+     "context": {
+      "kind": "code",
+      "title": "Mixes two lists.",
+      "lines": [
+       "def blend(a, b, c, n, s=0.25, t=0.75):",
+       "    for i in range(n):",
+       "        c[i] = s * a[i] + t * b[i]"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. One core does 3 billion arithmetic steps a second. Memory moves 72 billion bytes a second, shared by all the cores."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "About how many times faster than one core does it run on 6 cores?",
+     "choices": [
+      {
+       "value": 1,
+       "label": "1×"
+      },
+      {
+       "value": 3,
+       "label": "3×"
+      },
+      {
+       "value": 6,
+       "label": "6×"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Memory can feed only 3 cores at full speed. Beyond that the data arrives no faster, so 6 cores run it 3× as fast as one, not 6×.",
+     "moral": "Past the limit, more cores only wait together."
+    }
+   ],
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "data"
+   ],
+   "capstone": false,
+   "pool": "data-movement",
+   "date": "2027-01-15",
+   "level": 5,
+   "serial": 54
+  },
+  {
+   "id": "sf-d-0055",
+   "parts": [
+    {
+     "id": "sf-d-0055a",
+     "context": {
+      "kind": "code",
+      "title": "Two ways to cube each item.",
+      "lines": [
+       "# Version A",
+       "def reads_once(a, b, n):",
+       "    for i in range(n):",
+       "        x = a[i]",
+       "        b[i] = x * x * x",
+       "",
+       "# Version B",
+       "def rereads(a, b, n):",
+       "    for i in range(n):",
+       "        b[i] = a[i] * a[i] * a[i]"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. Memory is the limit on this machine: the arithmetic always keeps up."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "Both give the same result. Which finishes sooner?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      },
+      {
+       "label": "They take the same time"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Counted by running both: A moves 16 bytes for each item and B moves 32, for the same result."
+    },
+    {
+     "id": "sf-d-0055b",
+     "context": {
+      "kind": "code",
+      "title": "Two ways to cube each item.",
+      "lines": [
+       "# Version A",
+       "def reads_once(a, b, n):",
+       "    for i in range(n):",
+       "        x = a[i]",
+       "        b[i] = x * x * x",
+       "",
+       "# Version B",
+       "def rereads(a, b, n):",
+       "    for i in range(n):",
+       "        b[i] = a[i] * a[i] * a[i]"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. Memory is the limit on this machine: the arithmetic always keeps up."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "How many times as many bytes does the slower version move?",
+     "choices": [
+      {
+       "value": 2,
+       "label": "2×"
+      },
+      {
+       "value": 1.5,
+       "label": "1.5×"
+      },
+      {
+       "value": 3,
+       "label": "3×"
+      },
+      {
+       "value": 2.5,
+       "label": "2.5×"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Counted by running both: A moves 16 bytes for each item and B moves 32, for the same result.",
+     "moral": "Read once, use many times."
+    }
+   ],
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "data"
+   ],
+   "capstone": false,
+   "pool": "data-movement",
+   "date": "2027-01-16",
+   "level": 6,
+   "serial": 55
+  },
+  {
+   "id": "sf-d-0056",
+   "parts": [
+    {
+     "id": "sf-d-0056a",
+     "context": {
+      "kind": "code",
+      "title": "Finds the change from each item to the next.",
+      "lines": [
+       "def steps(a, d, n):",
+       "    for i in range(n - 1):",
+       "        d[i] = a[i + 1] - a[i]"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. One core does 1 billion arithmetic steps a second. Memory moves 144 billion bytes a second, shared by all the cores."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "How many bytes does it move for each arithmetic step?",
+     "choices": [
+      {
+       "value": 36,
+       "label": "36 bytes"
+      },
+      {
+       "value": 24,
+       "label": "24 bytes"
+      },
+      {
+       "value": 32,
+       "label": "32 bytes"
+      },
+      {
+       "value": 48,
+       "label": "48 bytes"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Counted by running it: each pass reads 2 and writes 1 list items, 24 bytes, and does 1 arithmetic step. That is 24 ÷ 1 = 24 bytes for each step."
+    },
+    {
+     "id": "sf-d-0056b",
+     "context": {
+      "kind": "code",
+      "title": "Finds the change from each item to the next.",
+      "lines": [
+       "def steps(a, d, n):",
+       "    for i in range(n - 1):",
+       "        d[i] = a[i + 1] - a[i]"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. One core does 1 billion arithmetic steps a second. Memory moves 144 billion bytes a second, shared by all the cores."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "The passes are shared out evenly among cores. How many cores can it use before adding more stops helping?",
+     "choices": [
+      {
+       "label": "3 cores"
+      },
+      {
+       "label": "6 cores"
+      },
+      {
+       "label": "24 cores"
+      },
+      {
+       "label": "It never stops helping"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Counted by running it: each pass reads 2 and writes 1 list items, 24 bytes, and does 1 arithmetic step. One core uses 1 × 24 = 24 billion bytes a second. Memory moves 144, enough for 144 ÷ 24 = 6. After that, every core waits for data."
+    },
+    {
+     "id": "sf-d-0056c",
+     "context": {
+      "kind": "code",
+      "title": "Finds the change from each item to the next.",
+      "lines": [
+       "def steps(a, d, n):",
+       "    for i in range(n - 1):",
+       "        d[i] = a[i + 1] - a[i]"
+      ],
+      "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. One core does 1 billion arithmetic steps a second. Memory moves 144 billion bytes a second, shared by all the cores."
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "It runs on 3 cores. Which one upgrade would make it finish soonest?",
+     "choices": [
+      {
+       "label": "Twice as many cores"
+      },
+      {
+       "label": "Memory that is twice as fast"
+      },
+      {
+       "label": "Both help equally"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Memory can feed 6 cores at full speed, and there are 3. So twice the cores makes it 2× as fast, and twice the memory speed makes it 1× as fast.",
+     "moral": "Speed up what is slow: find out which it is first."
+    }
+   ],
+   "difficulty": 8.4,
+   "difficultyInputs": {
+    "level": 8,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 3,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "data"
+   ],
+   "capstone": true,
+   "pool": "data-movement",
+   "date": "2027-01-17",
+   "level": "capstone",
+   "serial": 56
+  },
+  {
+   "id": "sf-d-0057",
+   "parts": [
+    {
+     "id": "sf-d-0057a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up a list.",
+      "lines": [
+       "def add_up(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i]",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how does the number of steps grow?",
+     "choices": [
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "One step for each item. That is O(n). Measured: n = 64 took 132 steps, n = 1,024 took 2,052 (×16 for ×16 the input)."
+    },
+    {
+     "id": "sf-d-0057b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up a list.",
+      "lines": [
+       "def add_up(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i]",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "curve",
+     "lens": "data",
+     "prompt": "As n grows, how does the number of list items it reads and writes grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Each item is read once. That is O(n). Measured: n = 64 took 64 reads and writes, n = 1,024 took 1,024 (×16 for ×16 the input).",
+     "moral": "One pass, one answer: the three lenses can agree."
+    }
+   ],
+   "difficulty": 1.4,
+   "difficultyInputs": {
+    "level": 1,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "lenses"
+   ],
+   "capstone": false,
+   "pool": "lenses",
+   "date": "2027-01-18",
+   "level": 1,
+   "serial": 57
+  },
+  {
+   "id": "sf-d-0058",
+   "parts": [
+    {
+     "id": "sf-d-0058a",
+     "context": {
+      "kind": "code",
+      "title": "Makes a reversed copy of a list.",
+      "lines": [
+       "def flipped(a, n):",
+       "    out = [0.0] * n",
+       "    for i in range(n):",
+       "        out[i] = a[n - 1 - i]",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how does the number of steps grow?",
+     "choices": [
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "One step for each item. That is O(n). Measured: n = 64 took 132 steps, n = 1,024 took 2,052 (×16 for ×16 the input)."
+    },
+    {
+     "id": "sf-d-0058b",
+     "context": {
+      "kind": "code",
+      "title": "Makes a reversed copy of a list.",
+      "lines": [
+       "def flipped(a, n):",
+       "    out = [0.0] * n",
+       "    for i in range(n):",
+       "        out[i] = a[n - 1 - i]",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Memory",
+     "kind": "curve",
+     "lens": "memory",
+     "prompt": "As n grows, how does the extra memory it holds grow?",
+     "choices": [
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "A second list of n items. That is O(n). Measured: n = 1,000 took 8,028 bytes, n = 16,000 took 128,028 (×16 for ×16 the input).",
+     "moral": "A copy costs time, space and traffic."
+    }
+   ],
+   "difficulty": 2.4,
+   "difficultyInputs": {
+    "level": 2,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "lenses"
+   ],
+   "capstone": false,
+   "pool": "lenses",
+   "date": "2027-01-19",
+   "level": 2,
+   "serial": 58
+  },
+  {
+   "id": "sf-d-0059",
+   "parts": [
+    {
+     "id": "sf-d-0059a",
+     "context": {
+      "kind": "code",
+      "title": "Works on each item for n steps.",
+      "lines": [
+       "def polish(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        x = a[i]",
+       "        y = 1.0",
+       "        for k in range(n):",
+       "            y = y * 0.5 + 0.25",
+       "        t = t + x * y",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "curve",
+     "lens": "data",
+     "prompt": "As n grows, how does the number of list items it reads and writes grow?",
+     "choices": [
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Each item is read once, then worked on without going back to memory. That is O(n). Measured: n = 32 took 32 reads and writes, n = 256 took 256 (×8.0 for ×8 the input)."
+    },
+    {
+     "id": "sf-d-0059b",
+     "context": {
+      "kind": "code",
+      "title": "Works on each item for n steps.",
+      "lines": [
+       "def polish(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        x = a[i]",
+       "        y = 1.0",
+       "        for k in range(n):",
+       "            y = y * 0.5 + 0.25",
+       "        t = t + x * y",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Lenses",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "For a very large n, which grows faster: the arithmetic, or the data it moves?",
+     "choices": [
+      {
+       "label": "The arithmetic"
+      },
+      {
+       "label": "The data it moves"
+      },
+      {
+       "label": "Both grow at the same rate"
+      }
+     ],
+     "answer": 0,
+     "explanation": "The steps grow as O(n²) and the reads and writes as O(n). It works longer and longer on each item it fetches, so fast cores pay off. Each item is read once, then worked on without going back to memory.",
+     "moral": "Plenty of arithmetic on little data is work that cores love."
+    }
+   ],
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "lenses"
+   ],
+   "capstone": false,
+   "pool": "lenses",
+   "date": "2027-01-20",
+   "level": 3,
+   "serial": 59
+  },
+  {
+   "id": "sf-d-0060",
+   "parts": [
+    {
+     "id": "sf-d-0060a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up each row of an n by n table.",
+      "lines": [
+       "def row_sums(a, n):",
+       "    out = [0.0] * n",
+       "    for i in range(n):",
+       "        t = 0.0",
+       "        for j in range(n):",
+       "            t = t + a[i * n + j]",
+       "        out[i] = t",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Memory",
+     "kind": "curve",
+     "lens": "memory",
+     "prompt": "As n grows, how does the extra memory it holds grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      }
+     ],
+     "answer": 3,
+     "explanation": "One sum for each of the n rows. That is O(n). Measured: n = 256 took 6,008 bytes, n = 2,048 took 63,240 (×11 for ×8 the input)."
+    },
+    {
+     "id": "sf-d-0060b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up each row of an n by n table.",
+      "lines": [
+       "def row_sums(a, n):",
+       "    out = [0.0] * n",
+       "    for i in range(n):",
+       "        t = 0.0",
+       "        for j in range(n):",
+       "            t = t + a[i * n + j]",
+       "        out[i] = t",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "curve",
+     "lens": "data",
+     "prompt": "As n grows, how does the number of list items it reads and writes grow?",
+     "choices": [
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "All n × n entries are read. That is O(n²). Measured: n = 32 took 1,056 reads and writes, n = 256 took 65,792 (×62 for ×8 the input).",
+     "moral": "A small answer can take a lot of reading."
+    }
+   ],
+   "difficulty": 4.4,
+   "difficultyInputs": {
+    "level": 4,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "lenses"
+   ],
+   "capstone": false,
+   "pool": "lenses",
+   "date": "2027-01-21",
+   "level": 4,
+   "serial": 60
+  },
+  {
+   "id": "sf-d-0061",
+   "parts": [
+    {
+     "id": "sf-d-0061a",
+     "context": {
+      "kind": "code",
+      "title": "Goes through the list again each time its step doubles.",
+      "lines": [
+       "def passes(a, n):",
+       "    t = 0.0",
+       "    step = 1",
+       "    while step < n:",
+       "        for i in range(n):",
+       "            t = t + a[i]",
+       "        step = step * 2",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how does the number of steps grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "About log n passes of n steps. That is O(n log n). Measured: n = 64 took 791 steps, n = 1,024 took 20,515 (×26 for ×16 the input)."
+    },
+    {
+     "id": "sf-d-0061b",
+     "context": {
+      "kind": "code",
+      "title": "Goes through the list again each time its step doubles.",
+      "lines": [
+       "def passes(a, n):",
+       "    t = 0.0",
+       "    step = 1",
+       "    while step < n:",
+       "        for i in range(n):",
+       "            t = t + a[i]",
+       "        step = step * 2",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "curve",
+     "lens": "data",
+     "prompt": "As n grows, how does the number of list items it reads and writes grow?",
+     "choices": [
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Each pass reads the whole list again. That is O(n log n). Measured: n = 64 took 384 reads and writes, n = 1,024 took 10,240 (×27 for ×16 the input).",
+     "moral": "Every extra pass is another trip to memory."
+    }
+   ],
+   "difficulty": 5.4,
+   "difficultyInputs": {
+    "level": 5,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "lenses"
+   ],
+   "capstone": false,
+   "pool": "lenses",
+   "date": "2027-01-22",
+   "level": 5,
+   "serial": 61
+  },
+  {
+   "id": "sf-d-0062",
+   "parts": [
+    {
+     "id": "sf-d-0062a",
+     "context": {
+      "kind": "code",
+      "title": "Works on each item for n times n steps.",
+      "lines": [
+       "def deep(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        x = a[i]",
+       "        for j in range(n):",
+       "            for k in range(n):",
+       "                x = x * 0.5 + 1.0",
+       "        t = t + x",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how does the number of steps grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "n × n steps for each of n items. That is O(n³). Measured: n = 8 took 1,188 steps, n = 48 took 225,988 (×190 for ×6 the input)."
+    },
+    {
+     "id": "sf-d-0062b",
+     "context": {
+      "kind": "code",
+      "title": "Works on each item for n times n steps.",
+      "lines": [
+       "def deep(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        x = a[i]",
+       "        for j in range(n):",
+       "            for k in range(n):",
+       "                x = x * 0.5 + 1.0",
+       "        t = t + x",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Lenses",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "For a very large n, which grows faster: the arithmetic, or the data it moves?",
+     "choices": [
+      {
+       "label": "The arithmetic"
+      },
+      {
+       "label": "The data it moves"
+      },
+      {
+       "label": "Both grow at the same rate"
+      }
+     ],
+     "answer": 0,
+     "explanation": "The steps grow as O(n³) and the reads and writes as O(n). It works longer and longer on each item it fetches, so fast cores pay off. Each item is read once.",
+     "moral": "When arithmetic outgrows data, faster cores are the answer."
+    }
+   ],
+   "difficulty": 6.4,
+   "difficultyInputs": {
+    "level": 6,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "lenses"
+   ],
+   "capstone": false,
+   "pool": "lenses",
+   "date": "2027-01-23",
+   "level": 6,
+   "serial": 62
+  },
+  {
+   "id": "sf-d-0063",
+   "parts": [
+    {
+     "id": "sf-d-0063a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the products of all pairs.",
+      "lines": [
+       "def all_products(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            t = t + a[i] * a[j]",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how does the number of steps grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "n steps for each of n items. That is O(n²). Measured: n = 32 took 2,116 steps, n = 256 took 131,588 (×62 for ×8 the input)."
+    },
+    {
+     "id": "sf-d-0063b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the products of all pairs.",
+      "lines": [
+       "def all_products(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            t = t + a[i] * a[j]",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Memory",
+     "kind": "curve",
+     "lens": "memory",
+     "prompt": "As n grows, how does the extra memory it holds grow?",
+     "choices": [
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      }
+     ],
+     "answer": 3,
+     "explanation": "One running total. That is O(1). Measured: never more than 2 KB extra, from n = 32 to n = 256."
+    },
+    {
+     "id": "sf-d-0063c",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the products of all pairs.",
+      "lines": [
+       "def all_products(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            t = t + a[i] * a[j]",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "curve",
+     "lens": "data",
+     "prompt": "As n grows, how does the number of list items it reads and writes grow?",
+     "choices": [
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Every one of the n × n steps reads from the list again. That is O(n²). Measured: n = 32 took 2,048 reads and writes, n = 256 took 131,072 (×64 for ×8 the input).",
+     "moral": "Holding little is not the same as moving little."
+    }
+   ],
+   "difficulty": 8.6,
+   "difficultyInputs": {
+    "level": 8,
+    "lenses": 3,
+    "parallel": 0,
+    "questions": 3,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "lenses"
+   ],
+   "capstone": true,
+   "pool": "lenses",
+   "date": "2027-01-24",
+   "level": "capstone",
+   "serial": 63
+  },
+  {
+   "id": "sf-d-0064",
+   "parts": [
+    {
+     "id": "sf-d-0064a",
+     "context": {
+      "kind": "code",
+      "title": "Repeats a formula n times on one number.",
+      "lines": [
+       "def settle(a, n):",
+       "    x = a[0]",
+       "    for i in range(n):",
+       "        x = x * 0.5 + 1.0",
+       "    return x"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how does the number of steps grow?",
+     "choices": [
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "One step for each repeat. That is O(n). Measured: n = 64 took 132 steps, n = 1,024 took 2,052 (×16 for ×16 the input)."
+    },
+    {
+     "id": "sf-d-0064b",
+     "context": {
+      "kind": "code",
+      "title": "Repeats a formula n times on one number.",
+      "lines": [
+       "def settle(a, n):",
+       "    x = a[0]",
+       "    for i in range(n):",
+       "        x = x * 0.5 + 1.0",
+       "    return x"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "curve",
+     "lens": "data",
+     "prompt": "As n grows, how does the number of list items it reads and writes grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      }
+     ],
+     "answer": 3,
+     "explanation": "One item is read at the start; after that nothing moves. That is O(1). Measured: 1 reads and writes, from n = 64 to n = 1,024.",
+     "moral": "A loop can be long and never touch memory."
+    }
+   ],
+   "difficulty": 1.4,
+   "difficultyInputs": {
+    "level": 1,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "lenses"
+   ],
+   "capstone": false,
+   "pool": "lenses",
+   "date": "2027-01-25",
+   "level": 1,
+   "serial": 64
+  },
+  {
+   "id": "sf-d-0065",
+   "parts": [
+    {
+     "id": "sf-d-0065a",
+     "context": {
+      "kind": "code",
+      "title": "Adds the first item to the last.",
+      "lines": [
+       "def ends(a, n):",
+       "    return a[0] + a[n - 1]"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how does the number of steps grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "One step, whatever n is. That is O(1). Measured: 2 steps, from n = 64 to n = 1,024."
+    },
+    {
+     "id": "sf-d-0065b",
+     "context": {
+      "kind": "code",
+      "title": "Adds the first item to the last.",
+      "lines": [
+       "def ends(a, n):",
+       "    return a[0] + a[n - 1]"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "curve",
+     "lens": "data",
+     "prompt": "As n grows, how does the number of list items it reads and writes grow?",
+     "choices": [
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Two reads, whatever n is. That is O(1). Measured: 2 reads and writes, from n = 64 to n = 1,024.",
+     "moral": "Some questions are the same size whatever the data."
+    }
+   ],
+   "difficulty": 2.4,
+   "difficultyInputs": {
+    "level": 2,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "lenses"
+   ],
+   "capstone": false,
+   "pool": "lenses",
+   "date": "2027-01-26",
+   "level": 2,
+   "serial": 65
+  },
+  {
+   "id": "sf-d-0066",
+   "parts": [
+    {
+     "id": "sf-d-0066a",
+     "context": {
+      "kind": "code",
+      "title": "Finds a value in a sorted list.",
+      "lines": [
+       "def find(a, n, want=0.5):",
+       "    lo = 0",
+       "    hi = n",
+       "    while hi - lo > 1:",
+       "        mid = (lo + hi) // 2",
+       "        if a[mid] > want:",
+       "            hi = mid",
+       "        else:",
+       "            lo = mid",
+       "    return lo"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how does the number of steps grow?",
+     "choices": [
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Each step halves what is left. That is O(log n). Measured: n = 64 took 29 steps, n = 1,024 took 45 (×1.6 for ×16 the input)."
+    },
+    {
+     "id": "sf-d-0066b",
+     "context": {
+      "kind": "code",
+      "title": "Finds a value in a sorted list.",
+      "lines": [
+       "def find(a, n, want=0.5):",
+       "    lo = 0",
+       "    hi = n",
+       "    while hi - lo > 1:",
+       "        mid = (lo + hi) // 2",
+       "        if a[mid] > want:",
+       "            hi = mid",
+       "        else:",
+       "            lo = mid",
+       "    return lo"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "curve",
+     "lens": "data",
+     "prompt": "As n grows, how does the number of list items it reads and writes grow?",
+     "choices": [
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "It reads one item each time it halves the list, and never the rest. That is O(log n). Measured: n = 64 took 6 reads and writes, n = 1,024 took 10 (×1.7 for ×16 the input).",
+     "moral": "Data you never touch costs nothing to move."
+    }
+   ],
+   "difficulty": 3.4,
+   "difficultyInputs": {
+    "level": 3,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "lenses"
+   ],
+   "capstone": false,
+   "pool": "lenses",
+   "date": "2027-01-27",
+   "level": 3,
+   "serial": 66
+  },
+  {
+   "id": "sf-d-0067",
+   "parts": [
+    {
+     "id": "sf-d-0067a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up each row of an n by n table.",
+      "lines": [
+       "def row_sums(a, n):",
+       "    out = [0.0] * n",
+       "    for i in range(n):",
+       "        t = 0.0",
+       "        for j in range(n):",
+       "            t = t + a[i * n + j]",
+       "        out[i] = t",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how does the number of steps grow?",
+     "choices": [
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      }
+     ],
+     "answer": 3,
+     "explanation": "n steps for each of n rows. That is O(n²). Measured: n = 32 took 2,180 steps, n = 256 took 132,100 (×61 for ×8 the input)."
+    },
+    {
+     "id": "sf-d-0067b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up each row of an n by n table.",
+      "lines": [
+       "def row_sums(a, n):",
+       "    out = [0.0] * n",
+       "    for i in range(n):",
+       "        t = 0.0",
+       "        for j in range(n):",
+       "            t = t + a[i * n + j]",
+       "        out[i] = t",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Lenses",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "For a very large n, which grows faster: the arithmetic, or the data it moves?",
+     "choices": [
+      {
+       "label": "The arithmetic"
+      },
+      {
+       "label": "The data it moves"
+      },
+      {
+       "label": "Both grow at the same rate"
+      }
+     ],
+     "answer": 2,
+     "explanation": "The steps grow as O(n²) and the reads and writes as O(n²). Each step keeps needing about as much data, so memory speed matters as much as the cores. All n × n entries are read.",
+     "moral": "A small answer can take a lot of reading."
+    }
+   ],
+   "difficulty": 4.4,
+   "difficultyInputs": {
+    "level": 4,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "lenses"
+   ],
+   "capstone": false,
+   "pool": "lenses",
+   "date": "2027-01-28",
+   "level": 4,
+   "serial": 67
+  },
+  {
+   "id": "sf-d-0068",
+   "parts": [
+    {
+     "id": "sf-d-0068a",
+     "context": {
+      "kind": "code",
+      "title": "Works on each item for n times n steps.",
+      "lines": [
+       "def deep(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        x = a[i]",
+       "        for j in range(n):",
+       "            for k in range(n):",
+       "                x = x * 0.5 + 1.0",
+       "        t = t + x",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Memory",
+     "kind": "curve",
+     "lens": "memory",
+     "prompt": "As n grows, how does the extra memory it holds grow?",
+     "choices": [
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Two numbers, whatever n is. That is O(1). Measured: never more than 2 KB extra, from n = 8 to n = 48."
+    },
+    {
+     "id": "sf-d-0068b",
+     "context": {
+      "kind": "code",
+      "title": "Works on each item for n times n steps.",
+      "lines": [
+       "def deep(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        x = a[i]",
+       "        for j in range(n):",
+       "            for k in range(n):",
+       "                x = x * 0.5 + 1.0",
+       "        t = t + x",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "curve",
+     "lens": "data",
+     "prompt": "As n grows, how does the number of list items it reads and writes grow?",
+     "choices": [
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Each item is read once. That is O(n). Measured: n = 8 took 8 reads and writes, n = 48 took 48 (×6.0 for ×6 the input).",
+     "moral": "When arithmetic outgrows data, faster cores are the answer."
+    }
+   ],
+   "difficulty": 5.4,
+   "difficultyInputs": {
+    "level": 5,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "lenses"
+   ],
+   "capstone": false,
+   "pool": "lenses",
+   "date": "2027-01-29",
+   "level": 5,
+   "serial": 68
+  },
+  {
+   "id": "sf-d-0069",
+   "parts": [
+    {
+     "id": "sf-d-0069a",
+     "context": {
+      "kind": "code",
+      "title": "Makes an n by n multiplication table.",
+      "lines": [
+       "def times_table(a, n):",
+       "    out = [0.0] * (n * n)",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            out[i * n + j] = float(i * j)",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how does the number of steps grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "n steps for each of n rows. That is O(n²). Measured: n = 32 took 2,116 steps, n = 256 took 131,588 (×62 for ×8 the input)."
+    },
+    {
+     "id": "sf-d-0069b",
+     "context": {
+      "kind": "code",
+      "title": "Makes an n by n multiplication table.",
+      "lines": [
+       "def times_table(a, n):",
+       "    out = [0.0] * (n * n)",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            out[i * n + j] = float(i * j)",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Lenses",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "For a very large n, which grows faster: the arithmetic, or the data it moves?",
+     "choices": [
+      {
+       "label": "The arithmetic"
+      },
+      {
+       "label": "The data it moves"
+      },
+      {
+       "label": "Both grow at the same rate"
+      }
+     ],
+     "answer": 2,
+     "explanation": "The steps grow as O(n²) and the reads and writes as O(n²). Each step keeps needing about as much data, so memory speed matters as much as the cores. Every entry is written.",
+     "moral": "A table of every pair is n squared three times over."
+    }
+   ],
+   "difficulty": 6.4,
+   "difficultyInputs": {
+    "level": 6,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "lenses"
+   ],
+   "capstone": false,
+   "pool": "lenses",
+   "date": "2027-01-30",
+   "level": 6,
+   "serial": 69
+  },
+  {
+   "id": "sf-d-0070",
+   "parts": [
+    {
+     "id": "sf-d-0070a",
+     "context": {
+      "kind": "code",
+      "title": "Works out running totals, starting over for each.",
+      "lines": [
+       "def totals(a, n):",
+       "    out = [0.0] * n",
+       "    for i in range(n):",
+       "        t = 0.0",
+       "        for j in range(i + 1):",
+       "            t = t + a[j]",
+       "        out[i] = t",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how does the number of steps grow?",
+     "choices": [
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      }
+     ],
+     "answer": 3,
+     "explanation": "On average n ÷ 2 steps for each of n totals. That is O(n²). Measured: n = 32 took 1,188 steps, n = 256 took 66,820 (×56 for ×8 the input)."
+    },
+    {
+     "id": "sf-d-0070b",
+     "context": {
+      "kind": "code",
+      "title": "Works out running totals, starting over for each.",
+      "lines": [
+       "def totals(a, n):",
+       "    out = [0.0] * n",
+       "    for i in range(n):",
+       "        t = 0.0",
+       "        for j in range(i + 1):",
+       "            t = t + a[j]",
+       "        out[i] = t",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Memory",
+     "kind": "curve",
+     "lens": "memory",
+     "prompt": "As n grows, how does the extra memory it holds grow?",
+     "choices": [
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      }
+     ],
+     "answer": 3,
+     "explanation": "One total for each item. That is O(n). Measured: n = 256 took 5,976 bytes, n = 2,048 took 63,264 (×11 for ×8 the input)."
+    },
+    {
+     "id": "sf-d-0070c",
+     "context": {
+      "kind": "code",
+      "title": "Works out running totals, starting over for each.",
+      "lines": [
+       "def totals(a, n):",
+       "    out = [0.0] * n",
+       "    for i in range(n):",
+       "        t = 0.0",
+       "        for j in range(i + 1):",
+       "            t = t + a[j]",
+       "        out[i] = t",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "curve",
+     "lens": "data",
+     "prompt": "As n grows, how does the number of list items it reads and writes grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Early items are read again for every later total. That is O(n²). Measured: n = 32 took 560 reads and writes, n = 256 took 33,152 (×59 for ×8 the input).",
+     "moral": "Starting over moves the same data again and again."
+    }
+   ],
+   "difficulty": 8.6,
+   "difficultyInputs": {
+    "level": 8,
+    "lenses": 3,
+    "parallel": 0,
+    "questions": 3,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "lenses"
+   ],
+   "capstone": true,
+   "pool": "lenses",
+   "date": "2027-01-31",
+   "level": "capstone",
+   "serial": 70
+  },
+  {
+   "id": "sf-d-0071",
+   "parts": [
+    {
+     "id": "sf-d-0071a",
+     "context": {
+      "kind": "program",
+      "text": "A weather model sends 50 values of 8 bytes each to another machine. Each message takes 10 microseconds to start, plus 1 microsecond for every 8 bytes. A machine sends one message at a time, and messages between different pairs of machines can travel at once."
+     },
+     "maxAttempts": 2,
+     "label": "Messages",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "How long does it take to send them one value per message?",
+     "choices": [
+      {
+       "label": "60 µs"
+      },
+      {
+       "label": "500 µs"
+      },
+      {
+       "label": "550 µs"
+      },
+      {
+       "label": "1,100 µs"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Each message takes 10 + 8 ÷ 8 = 11 µs, and there are 50: 550 µs."
+    },
+    {
+     "id": "sf-d-0071b",
+     "context": {
+      "kind": "program",
+      "text": "A weather model sends 50 values of 8 bytes each to another machine. Each message takes 10 microseconds to start, plus 1 microsecond for every 8 bytes. A machine sends one message at a time, and messages between different pairs of machines can travel at once."
+     },
+     "maxAttempts": 2,
+     "label": "Messages",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "How much time is saved by sending all of them in one message?",
+     "choices": [
+      {
+       "label": "10 µs"
+      },
+      {
+       "label": "245 µs"
+      },
+      {
+       "label": "490 µs"
+      },
+      {
+       "label": "550 µs"
+      }
+     ],
+     "answer": 2,
+     "explanation": "One message of 400 bytes takes 10 + 50 = 60 µs. The bytes cost the same; 49 starts of 10 µs are saved.",
+     "moral": "Pack before you post: the trip costs more than the cargo."
+    }
+   ],
+   "difficulty": 1.3,
+   "difficultyInputs": {
+    "level": 1,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "communication"
+   ],
+   "capstone": false,
+   "pool": "communication",
+   "date": "2027-02-01",
+   "level": 1,
+   "serial": 71
+  },
+  {
+   "id": "sf-d-0072",
+   "parts": [
+    {
+     "id": "sf-d-0072a",
+     "context": {
+      "kind": "program",
+      "text": "One of 16 machines has a settings file that all the others need. In each round, a machine that has it can send it to one other machine."
+     },
+     "maxAttempts": 2,
+     "label": "Spread",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "If only one machine sends in each round, passing it along a chain, how many rounds until all have it?",
+     "choices": [
+      {
+       "label": "4 rounds"
+      },
+      {
+       "label": "8 rounds"
+      },
+      {
+       "label": "15 rounds"
+      },
+      {
+       "label": "32 rounds"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Each round reaches one more machine: 16 − 1 = 15."
+    },
+    {
+     "id": "sf-d-0072b",
+     "context": {
+      "kind": "program",
+      "text": "One of 16 machines has a settings file that all the others need. In each round, a machine that has it can send it to one other machine."
+     },
+     "maxAttempts": 2,
+     "label": "Spread",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "If every machine that has it sends in each round, how many rounds?",
+     "choices": [
+      {
+       "label": "3 rounds"
+      },
+      {
+       "label": "4 rounds"
+      },
+      {
+       "label": "8 rounds"
+      },
+      {
+       "label": "15 rounds"
+      }
+     ],
+     "answer": 1,
+     "explanation": "The number that have it doubles each round, so 4 rounds reach 16 machines, at least 16.",
+     "moral": "Let everyone who knows help tell the rest."
+    }
+   ],
+   "difficulty": 2.3,
+   "difficultyInputs": {
+    "level": 2,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "communication"
+   ],
+   "capstone": false,
+   "pool": "communication",
+   "date": "2027-02-02",
+   "level": 2,
+   "serial": 72
+  },
+  {
+   "id": "sf-d-0073",
+   "parts": [
+    {
+     "id": "sf-d-0073a",
+     "context": {
+      "kind": "program",
+      "text": "A 64 by 64 grid is shared among 16 machines. In each step, a machine sends the values along its edges to its neighbors. It can be cut into 16 equal strips, or 16 equal squares."
+     },
+     "maxAttempts": 2,
+     "label": "Edges",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "Cut into strips, how many values does a machine in the middle send in each step?",
+     "choices": [
+      {
+       "label": "32 values"
+      },
+      {
+       "label": "64 values"
+      },
+      {
+       "label": "128 values"
+      },
+      {
+       "label": "256 values"
+      }
+     ],
+     "answer": 2,
+     "explanation": "It has a neighbor on each of its two long sides, and sends 64 values to each: 128. (Counted cell by cell.)"
+    },
+    {
+     "id": "sf-d-0073b",
+     "context": {
+      "kind": "program",
+      "text": "A 64 by 64 grid is shared among 16 machines. In each step, a machine sends the values along its edges to its neighbors. It can be cut into 16 equal strips, or 16 equal squares."
+     },
+     "maxAttempts": 2,
+     "label": "Edges",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "Which cut makes the busiest machine send less?",
+     "choices": [
+      {
+       "label": "Strips"
+      },
+      {
+       "label": "Squares"
+      },
+      {
+       "label": "Both send the same amount"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Counted cell by cell: 128 values for strips and 64 for squares. Squares have shorter edges for the same number of cells.",
+     "moral": "Cut the work so that the edges are short."
+    }
+   ],
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "communication"
+   ],
+   "capstone": false,
+   "pool": "communication",
+   "date": "2027-02-03",
+   "level": 3,
+   "serial": 73
+  },
+  {
+   "id": "sf-d-0074",
+   "parts": [
+    {
+     "id": "sf-d-0074a",
+     "context": {
+      "kind": "program",
+      "text": "A sorting step: every one of 10 machines sends one message to every other machine."
+     },
+     "maxAttempts": 2,
+     "label": "Messages",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "How many messages is that in all?",
+     "choices": [
+      {
+       "label": "10 messages"
+      },
+      {
+       "label": "20 messages"
+      },
+      {
+       "label": "90 messages"
+      },
+      {
+       "label": "100 messages"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Each of 10 machines sends 9: 90."
+    },
+    {
+     "id": "sf-d-0074b",
+     "context": {
+      "kind": "program",
+      "text": "A sorting step: every one of 10 machines sends one message to every other machine."
+     },
+     "maxAttempts": 2,
+     "label": "Messages",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "With 20 machines instead, how many messages?",
+     "choices": [
+      {
+       "label": "About twice as many"
+      },
+      {
+       "label": "About four times as many"
+      },
+      {
+       "label": "About eight times as many"
+      },
+      {
+       "label": "The same number"
+      }
+     ],
+     "answer": 1,
+     "explanation": "20 × 19 = 380, which is 4.22 times 90.",
+     "moral": "Everyone talking to everyone grows as the square."
+    }
+   ],
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "communication"
+   ],
+   "capstone": false,
+   "pool": "communication",
+   "date": "2027-02-04",
+   "level": 4,
+   "serial": 74
+  },
+  {
+   "id": "sf-d-0075",
+   "parts": [
+    {
+     "id": "sf-d-0075a",
+     "context": {
+      "kind": "program",
+      "text": "A climate run takes 128 seconds on one machine. On m machines the work is shared evenly, but talking to each other adds 1 second for every machine."
+     },
+     "maxAttempts": 2,
+     "label": "Scaling",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "How long does it take on 16 machines?",
+     "choices": [
+      {
+       "label": "8 seconds"
+      },
+      {
+       "label": "24 seconds"
+      },
+      {
+       "label": "25 seconds"
+      },
+      {
+       "label": "48 seconds"
+      }
+     ],
+     "answer": 1,
+     "explanation": "128 ÷ 16 = 8 seconds of work, plus 16 × 1 = 16 of talking: 24."
+    },
+    {
+     "id": "sf-d-0075b",
+     "context": {
+      "kind": "program",
+      "text": "A climate run takes 128 seconds on one machine. On m machines the work is shared evenly, but talking to each other adds 1 second for every machine."
+     },
+     "maxAttempts": 2,
+     "label": "Scaling",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "Which of these finishes soonest?",
+     "choices": [
+      {
+       "label": "4 machines"
+      },
+      {
+       "label": "8 machines"
+      },
+      {
+       "label": "16 machines"
+      },
+      {
+       "label": "64 machines"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Seconds: 4 machines 36, 8 machines 24, 16 machines 24, 64 machines 66. More machines shorten the work and lengthen the talking.",
+     "moral": "Past some point, adding machines adds only conversation."
+    }
+   ],
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "communication"
+   ],
+   "capstone": false,
+   "pool": "communication",
+   "date": "2027-02-05",
+   "level": 5,
+   "serial": 75
+  },
+  {
+   "id": "sf-d-0076",
+   "parts": [
+    {
+     "id": "sf-d-0076a",
+     "context": {
+      "kind": "program",
+      "text": "In each step a machine computes 2,000 cells, 100 cells per microsecond, then sends 100 values of 8 bytes to each of two neighbors, one after the other. Each message takes 20 microseconds to start, plus 1 microsecond for every 100 bytes. A machine sends one message at a time, and messages between different pairs of machines can travel at once."
+     },
+     "maxAttempts": 2,
+     "label": "Cost",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "Which takes longer in each step?",
+     "choices": [
+      {
+       "label": "The computing"
+      },
+      {
+       "label": "The messages"
+      },
+      {
+       "label": "Both take the same time"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Computing: 2,000 ÷ 100 = 20 µs. Messages: 2 × (20 + 800 ÷ 100) = 56 µs."
+    },
+    {
+     "id": "sf-d-0076b",
+     "context": {
+      "kind": "program",
+      "text": "In each step a machine computes 2,000 cells, 100 cells per microsecond, then sends 100 values of 8 bytes to each of two neighbors, one after the other. Each message takes 20 microseconds to start, plus 1 microsecond for every 100 bytes. A machine sends one message at a time, and messages between different pairs of machines can travel at once."
+     },
+     "maxAttempts": 2,
+     "label": "Cost",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "About what share of each step is spent on messages?",
+     "choices": [
+      {
+       "label": "26%"
+      },
+      {
+       "label": "37%"
+      },
+      {
+       "label": "74%"
+      },
+      {
+       "label": "89%"
+      }
+     ],
+     "answer": 2,
+     "explanation": "56 ÷ (56 + 20) is about 74%.",
+     "moral": "Measure the talking before blaming the computing."
+    }
+   ],
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "communication"
+   ],
+   "capstone": false,
+   "pool": "communication",
+   "date": "2027-02-06",
+   "level": 6,
+   "serial": 76
+  },
+  {
+   "id": "sf-d-0077",
+   "parts": [
+    {
+     "id": "sf-d-0077a",
+     "context": {
+      "kind": "program",
+      "text": "A simulation sends 200 values of 8 bytes to a neighbor in every step. Each message takes 5 microseconds to start, plus 1 microsecond for every 16 bytes. A machine sends one message at a time, and messages between different pairs of machines can travel at once."
+     },
+     "maxAttempts": 2,
+     "label": "Messages",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "How long does it take with one value per message?",
+     "choices": [
+      {
+       "label": "105 µs"
+      },
+      {
+       "label": "550 µs"
+      },
+      {
+       "label": "1,100 µs"
+      },
+      {
+       "label": "2,200 µs"
+      }
+     ],
+     "answer": 2,
+     "explanation": "200 × (5 + 8 ÷ 16) = 1,100 µs."
+    },
+    {
+     "id": "sf-d-0077b",
+     "context": {
+      "kind": "program",
+      "text": "A simulation sends 200 values of 8 bytes to a neighbor in every step. Each message takes 5 microseconds to start, plus 1 microsecond for every 16 bytes. A machine sends one message at a time, and messages between different pairs of machines can travel at once."
+     },
+     "maxAttempts": 2,
+     "label": "Messages",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "How long does it take with all the values in one message?",
+     "choices": [
+      {
+       "label": "5 µs"
+      },
+      {
+       "label": "105 µs"
+      },
+      {
+       "label": "210 µs"
+      },
+      {
+       "label": "1,100 µs"
+      }
+     ],
+     "answer": 1,
+     "explanation": "5 + 1600 ÷ 16 = 105 µs."
+    },
+    {
+     "id": "sf-d-0077c",
+     "context": {
+      "kind": "program",
+      "text": "A simulation sends 200 values of 8 bytes to a neighbor in every step. Each message takes 5 microseconds to start, plus 1 microsecond for every 16 bytes. A machine sends one message at a time, and messages between different pairs of machines can travel at once."
+     },
+     "maxAttempts": 2,
+     "label": "Cost",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "It sends one value per message now. Which change helps more?",
+     "choices": [
+      {
+       "label": "Group them into one message"
+      },
+      {
+       "label": "A network that moves bytes twice as fast"
+      },
+      {
+       "label": "Both help equally"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Grouping makes it 10.48 times as fast; the faster network, 1.05 times. The time to start each message dominates.",
+     "moral": "Change how you talk before you buy a faster line."
+    }
+   ],
+   "difficulty": 8.4,
+   "difficultyInputs": {
+    "level": 8,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 3,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "communication"
+   ],
+   "capstone": true,
+   "pool": "communication",
+   "date": "2027-02-07",
+   "level": "capstone",
+   "serial": 77
+  },
+  {
+   "id": "sf-d-0078",
+   "parts": [
+    {
+     "id": "sf-d-0078a",
+     "context": {
+      "kind": "program",
+      "text": "A sensor network sends 120 values of 16 bytes each to another machine. Each message takes 4 microseconds to start, plus 1 microsecond for every 16 bytes. A machine sends one message at a time, and messages between different pairs of machines can travel at once."
+     },
+     "maxAttempts": 2,
+     "label": "Messages",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "How long does it take to send them one value per message?",
+     "choices": [
+      {
+       "label": "124 µs"
+      },
+      {
+       "label": "480 µs"
+      },
+      {
+       "label": "600 µs"
+      },
+      {
+       "label": "1,200 µs"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Each message takes 4 + 16 ÷ 16 = 5 µs, and there are 120: 600 µs."
+    },
+    {
+     "id": "sf-d-0078b",
+     "context": {
+      "kind": "program",
+      "text": "A sensor network sends 120 values of 16 bytes each to another machine. Each message takes 4 microseconds to start, plus 1 microsecond for every 16 bytes. A machine sends one message at a time, and messages between different pairs of machines can travel at once."
+     },
+     "maxAttempts": 2,
+     "label": "Messages",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "How much time is saved by sending all of them in one message?",
+     "choices": [
+      {
+       "label": "4 µs"
+      },
+      {
+       "label": "238 µs"
+      },
+      {
+       "label": "476 µs"
+      },
+      {
+       "label": "600 µs"
+      }
+     ],
+     "answer": 2,
+     "explanation": "One message of 1,920 bytes takes 4 + 120 = 124 µs. The bytes cost the same; 119 starts of 4 µs are saved.",
+     "moral": "Pack before you post: the trip costs more than the cargo."
+    }
+   ],
+   "difficulty": 1.3,
+   "difficultyInputs": {
+    "level": 1,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "communication"
+   ],
+   "capstone": false,
+   "pool": "communication",
+   "date": "2027-02-08",
+   "level": 1,
+   "serial": 78
+  },
+  {
+   "id": "sf-d-0079",
+   "parts": [
+    {
+     "id": "sf-d-0079a",
+     "context": {
+      "kind": "program",
+      "text": "One of 50 machines has a new password list that all the others need. In each round, a machine that has it can send it to one other machine."
+     },
+     "maxAttempts": 2,
+     "label": "Spread",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "If only one machine sends in each round, passing it along a chain, how many rounds until all have it?",
+     "choices": [
+      {
+       "label": "6 rounds"
+      },
+      {
+       "label": "25 rounds"
+      },
+      {
+       "label": "49 rounds"
+      },
+      {
+       "label": "100 rounds"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Each round reaches one more machine: 50 − 1 = 49."
+    },
+    {
+     "id": "sf-d-0079b",
+     "context": {
+      "kind": "program",
+      "text": "One of 50 machines has a new password list that all the others need. In each round, a machine that has it can send it to one other machine."
+     },
+     "maxAttempts": 2,
+     "label": "Spread",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "If every machine that has it sends in each round, how many have it after 5 rounds?",
+     "choices": [
+      {
+       "label": "6 machines"
+      },
+      {
+       "label": "10 machines"
+      },
+      {
+       "label": "32 machines"
+      },
+      {
+       "label": "64 machines"
+      }
+     ],
+     "answer": 2,
+     "explanation": "The number that have it doubles each round: 1, 2, 4, 8, 16, 32.",
+     "moral": "Let everyone who knows help tell the rest."
+    }
+   ],
+   "difficulty": 2.3,
+   "difficultyInputs": {
+    "level": 2,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "communication"
+   ],
+   "capstone": false,
+   "pool": "communication",
+   "date": "2027-02-09",
+   "level": 2,
+   "serial": 79
+  },
+  {
+   "id": "sf-d-0080",
+   "parts": [
+    {
+     "id": "sf-d-0080a",
+     "context": {
+      "kind": "program",
+      "text": "A 96 by 96 grid is cut into 16 equal squares, one for each machine. In each step, a machine sends the values along its edges to its neighbors."
+     },
+     "maxAttempts": 2,
+     "label": "Edges",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "How many values does a machine in the middle send in each step?",
+     "choices": [
+      {
+       "label": "48 values"
+      },
+      {
+       "label": "96 values"
+      },
+      {
+       "label": "192 values"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Its square is 24 cells on a side, with a neighbor on each of four sides: 96. (Counted cell by cell.)"
+    },
+    {
+     "id": "sf-d-0080b",
+     "context": {
+      "kind": "program",
+      "text": "A 96 by 96 grid is cut into 16 equal squares, one for each machine. In each step, a machine sends the values along its edges to its neighbors."
+     },
+     "maxAttempts": 2,
+     "label": "Edges",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "With 64 machines instead, how many values does a machine in the middle send?",
+     "choices": [
+      {
+       "label": "A quarter as many"
+      },
+      {
+       "label": "Half as many"
+      },
+      {
+       "label": "The same number"
+      },
+      {
+       "label": "Twice as many"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Counted cell by cell: 48. Each square has a quarter of the cells but half the edge, so talking shrinks more slowly than work.",
+     "moral": "Smaller pieces mean more edge for every cell."
+    }
+   ],
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "communication"
+   ],
+   "capstone": false,
+   "pool": "communication",
+   "date": "2027-02-10",
+   "level": 3,
+   "serial": 80
+  },
+  {
+   "id": "sf-d-0081",
+   "parts": [
+    {
+     "id": "sf-d-0081a",
+     "context": {
+      "kind": "program",
+      "text": "A search index update: every one of 25 machines sends one message to every other machine."
+     },
+     "maxAttempts": 2,
+     "label": "Messages",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "How many messages is that in all?",
+     "choices": [
+      {
+       "label": "25 messages"
+      },
+      {
+       "label": "50 messages"
+      },
+      {
+       "label": "600 messages"
+      },
+      {
+       "label": "625 messages"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Each of 25 machines sends 24: 600."
+    },
+    {
+     "id": "sf-d-0081b",
+     "context": {
+      "kind": "program",
+      "text": "A search index update: every one of 25 machines sends one message to every other machine."
+     },
+     "maxAttempts": 2,
+     "label": "Messages",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "With 50 machines instead, how many messages does one machine send?",
+     "choices": [
+      {
+       "label": "About twice as many"
+      },
+      {
+       "label": "About four times as many"
+      },
+      {
+       "label": "About eight times as many"
+      },
+      {
+       "label": "The same number"
+      }
+     ],
+     "answer": 0,
+     "explanation": "49 instead of 24. One machine's share doubles, while the total grows about four times.",
+     "moral": "Everyone talking to everyone grows as the square."
+    }
+   ],
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "communication"
+   ],
+   "capstone": false,
+   "pool": "communication",
+   "date": "2027-02-11",
+   "level": 4,
+   "serial": 81
+  },
+  {
+   "id": "sf-d-0082",
+   "parts": [
+    {
+     "id": "sf-d-0082a",
+     "context": {
+      "kind": "program",
+      "text": "A genome search takes 64 seconds on one machine. On m machines the work is shared evenly, but talking to each other adds 4 seconds for every machine."
+     },
+     "maxAttempts": 2,
+     "label": "Scaling",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "How long does it take on 8 machines?",
+     "choices": [
+      {
+       "label": "8 seconds"
+      },
+      {
+       "label": "40 seconds"
+      },
+      {
+       "label": "44 seconds"
+      },
+      {
+       "label": "80 seconds"
+      }
+     ],
+     "answer": 1,
+     "explanation": "64 ÷ 8 = 8 seconds of work, plus 8 × 4 = 32 of talking: 40."
+    },
+    {
+     "id": "sf-d-0082b",
+     "context": {
+      "kind": "program",
+      "text": "A genome search takes 64 seconds on one machine. On m machines the work is shared evenly, but talking to each other adds 4 seconds for every machine."
+     },
+     "maxAttempts": 2,
+     "label": "Scaling",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "Which of these finishes soonest?",
+     "choices": [
+      {
+       "label": "2 machines"
+      },
+      {
+       "label": "4 machines"
+      },
+      {
+       "label": "8 machines"
+      },
+      {
+       "label": "64 machines"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Seconds: 2 machines 40, 4 machines 32, 8 machines 40, 64 machines 257. More machines shorten the work and lengthen the talking.",
+     "moral": "Past some point, adding machines adds only conversation."
+    }
+   ],
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "communication"
+   ],
+   "capstone": false,
+   "pool": "communication",
+   "date": "2027-02-12",
+   "level": 5,
+   "serial": 82
+  },
+  {
+   "id": "sf-d-0083",
+   "parts": [
+    {
+     "id": "sf-d-0083a",
+     "context": {
+      "kind": "program",
+      "text": "In each step a machine computes 90,000 cells, 300 cells per microsecond, then sends 300 values of 8 bytes to each of two neighbors, one after the other. Each message takes 10 microseconds to start, plus 1 microsecond for every 80 bytes. A machine sends one message at a time, and messages between different pairs of machines can travel at once."
+     },
+     "maxAttempts": 2,
+     "label": "Cost",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "Which takes longer in each step?",
+     "choices": [
+      {
+       "label": "The computing"
+      },
+      {
+       "label": "The messages"
+      },
+      {
+       "label": "Both take the same time"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computing: 90,000 ÷ 300 = 300 µs. Messages: 2 × (10 + 2400 ÷ 80) = 80 µs."
+    },
+    {
+     "id": "sf-d-0083b",
+     "context": {
+      "kind": "program",
+      "text": "In each step a machine computes 90,000 cells, 300 cells per microsecond, then sends 300 values of 8 bytes to each of two neighbors, one after the other. Each message takes 10 microseconds to start, plus 1 microsecond for every 80 bytes. A machine sends one message at a time, and messages between different pairs of machines can travel at once."
+     },
+     "maxAttempts": 2,
+     "label": "Cost",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "About what share of each step is spent on messages?",
+     "choices": [
+      {
+       "label": "11%"
+      },
+      {
+       "label": "21%"
+      },
+      {
+       "label": "36%"
+      },
+      {
+       "label": "79%"
+      }
+     ],
+     "answer": 1,
+     "explanation": "80 ÷ (80 + 300) is about 21%.",
+     "moral": "Measure the talking before blaming the computing."
+    }
+   ],
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "communication"
+   ],
+   "capstone": false,
+   "pool": "communication",
+   "date": "2027-02-13",
+   "level": 6,
+   "serial": 83
+  },
+  {
+   "id": "sf-d-0084",
+   "parts": [
+    {
+     "id": "sf-d-0084a",
+     "context": {
+      "kind": "program",
+      "text": "A flood model sends 64 values of 8 bytes to a neighbor in every step. Each message takes 1 microseconds to start, plus 1 microsecond for every 2 bytes. A machine sends one message at a time, and messages between different pairs of machines can travel at once."
+     },
+     "maxAttempts": 2,
+     "label": "Messages",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "How long does it take with one value per message?",
+     "choices": [
+      {
+       "label": "160 µs"
+      },
+      {
+       "label": "257 µs"
+      },
+      {
+       "label": "320 µs"
+      },
+      {
+       "label": "640 µs"
+      }
+     ],
+     "answer": 2,
+     "explanation": "64 × (1 + 8 ÷ 2) = 320 µs."
+    },
+    {
+     "id": "sf-d-0084b",
+     "context": {
+      "kind": "program",
+      "text": "A flood model sends 64 values of 8 bytes to a neighbor in every step. Each message takes 1 microseconds to start, plus 1 microsecond for every 2 bytes. A machine sends one message at a time, and messages between different pairs of machines can travel at once."
+     },
+     "maxAttempts": 2,
+     "label": "Messages",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "How long does it take with all the values in one message?",
+     "choices": [
+      {
+       "label": "1 µs"
+      },
+      {
+       "label": "257 µs"
+      },
+      {
+       "label": "320 µs"
+      },
+      {
+       "label": "514 µs"
+      }
+     ],
+     "answer": 1,
+     "explanation": "1 + 512 ÷ 2 = 257 µs."
+    },
+    {
+     "id": "sf-d-0084c",
+     "context": {
+      "kind": "program",
+      "text": "A flood model sends 64 values of 8 bytes to a neighbor in every step. Each message takes 1 microseconds to start, plus 1 microsecond for every 2 bytes. A machine sends one message at a time, and messages between different pairs of machines can travel at once."
+     },
+     "maxAttempts": 2,
+     "label": "Cost",
+     "kind": "number",
+     "lens": "comm",
+     "prompt": "It sends one value per message now. Which change helps more?",
+     "choices": [
+      {
+       "label": "Group them into one message"
+      },
+      {
+       "label": "A network that moves bytes twice as fast"
+      },
+      {
+       "label": "Both help equally"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Grouping makes it 1.25 times as fast; the faster network, 1.67 times. Most of the time goes to the bytes themselves.",
+     "moral": "Know whether you pay for the trips or for the cargo."
+    }
+   ],
+   "difficulty": 8.4,
+   "difficultyInputs": {
+    "level": 8,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 3,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "communication"
+   ],
+   "capstone": true,
+   "pool": "communication",
+   "date": "2027-02-14",
+   "level": "capstone",
+   "serial": 84
+  },
+  {
+   "id": "sf-d-0085",
+   "parts": [
+    {
+     "id": "sf-d-0085a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up a list of n numbers.",
+      "lines": [
+       "def total(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i]",
+       "    return t"
+      ],
+      "note": "n is 800. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 32 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "How many numbers does it read from the list?",
+     "choices": [
+      {
+       "label": "100"
+      },
+      {
+       "label": "400"
+      },
+      {
+       "label": "800"
+      },
+      {
+       "label": "1,600"
+      }
+     ],
+     "answer": 2,
+     "explanation": "One for each item. Run through the simulated cache: 800 accesses, 100 fetches."
+    },
+    {
+     "id": "sf-d-0085b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up a list of n numbers.",
+      "lines": [
+       "def total(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i]",
+       "    return t"
+      ],
+      "note": "n is 800. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 32 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "How many fetches does it make?",
+     "choices": [
+      {
+       "label": "100 fetches"
+      },
+      {
+       "label": "200 fetches"
+      },
+      {
+       "label": "400 fetches"
+      },
+      {
+       "label": "800 fetches"
+      }
+     ],
+     "answer": 0,
+     "explanation": "A line brings in 8 neighbors at once, so one fetch serves 8 reads. Run through the simulated cache: 800 accesses, 100 fetches.",
+     "moral": "Neighbors travel together. Use them together."
+    }
+   ],
+   "difficulty": 1.3,
+   "difficultyInputs": {
+    "level": 1,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "cache"
+   ],
+   "capstone": false,
+   "pool": "cache",
+   "date": "2027-02-15",
+   "level": 1,
+   "serial": 85
+  },
+  {
+   "id": "sf-d-0086",
+   "parts": [
+    {
+     "id": "sf-d-0086a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up every eighth number of a list.",
+      "lines": [
+       "def every_eighth(a, n):",
+       "    t = 0.0",
+       "    for i in range(0, n, 8):",
+       "        t = t + a[i]",
+       "    return t"
+      ],
+      "note": "n is 800. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 32 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "How many fetches does it make?",
+     "choices": [
+      {
+       "label": "13 fetches"
+      },
+      {
+       "label": "25 fetches"
+      },
+      {
+       "label": "50 fetches"
+      },
+      {
+       "label": "100 fetches"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Each number it reads is on a different line, so every read is a fetch. Run through the simulated cache: 100 accesses, 100 fetches."
+    },
+    {
+     "id": "sf-d-0086b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up every eighth number of a list.",
+      "lines": [
+       "def every_eighth(a, n):",
+       "    t = 0.0",
+       "    for i in range(0, n, 8):",
+       "        t = t + a[i]",
+       "    return t"
+      ],
+      "note": "n is 800. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 32 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "Compared with adding up all 800 numbers, how many fetches is that?",
+     "choices": [
+      {
+       "label": "An eighth as many"
+      },
+      {
+       "label": "Half as many"
+      },
+      {
+       "label": "The same number"
+      },
+      {
+       "label": "Eight times as many"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Adding up all 800 takes 100 fetches, and this takes 100: every line is brought in either way.",
+     "moral": "Skipping the work does not skip the waiting."
+    }
+   ],
+   "difficulty": 2.3,
+   "difficultyInputs": {
+    "level": 2,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "cache"
+   ],
+   "capstone": false,
+   "pool": "cache",
+   "date": "2027-02-16",
+   "level": 2,
+   "serial": 86
+  },
+  {
+   "id": "sf-d-0087",
+   "parts": [
+    {
+     "id": "sf-d-0087a",
+     "context": {
+      "kind": "code",
+      "title": "Goes through a list twice.",
+      "lines": [
+       "def twice(a, n):",
+       "    t = 0.0",
+       "    for p in range(2):",
+       "        for i in range(n):",
+       "            t = t + a[i]",
+       "    return t"
+      ],
+      "note": "n is 160. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 32 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "How many fetches does it make?",
+     "choices": [
+      {
+       "label": "10 fetches"
+      },
+      {
+       "label": "20 fetches"
+      },
+      {
+       "label": "40 fetches"
+      },
+      {
+       "label": "160 fetches"
+      }
+     ],
+     "answer": 1,
+     "explanation": "The list is 20 lines and the cache holds 32, so the second pass finds everything there. Run through the simulated cache: 320 accesses, 20 fetches."
+    },
+    {
+     "id": "sf-d-0087b",
+     "context": {
+      "kind": "code",
+      "title": "Goes through a list twice.",
+      "lines": [
+       "def twice(a, n):",
+       "    t = 0.0",
+       "    for p in range(2):",
+       "        for i in range(n):",
+       "            t = t + a[i]",
+       "    return t"
+      ],
+      "note": "n is 160. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 32 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "And with n = 800, with the same cache?",
+     "choices": [
+      {
+       "label": "100 fetches"
+      },
+      {
+       "label": "132 fetches"
+      },
+      {
+       "label": "200 fetches"
+      },
+      {
+       "label": "400 fetches"
+      }
+     ],
+     "answer": 2,
+     "explanation": "The list is 100 lines. By the time the second pass begins, its first lines are gone, so every line is fetched twice. Run through the simulated cache: 1,600 accesses, 200 fetches.",
+     "moral": "It fits or it does not: that is the cliff."
+    }
+   ],
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "cache"
+   ],
+   "capstone": false,
+   "pool": "cache",
+   "date": "2027-02-17",
+   "level": 3,
+   "serial": 87
+  },
+  {
+   "id": "sf-d-0088",
+   "parts": [
+    {
+     "id": "sf-d-0088a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up a list of n numbers and its squares.",
+      "lines": [
+       "# Version A",
+       "def apart(a, n):",
+       "    t = 0.0",
+       "    s = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i]",
+       "    for i in range(n):",
+       "        x = a[i]",
+       "        s = s + x * x",
+       "    return t + s",
+       "",
+       "# Version B",
+       "def joined(a, n):",
+       "    t = 0.0",
+       "    s = 0.0",
+       "    for i in range(n):",
+       "        x = a[i]",
+       "        t = t + x",
+       "        s = s + x * x",
+       "    return t + s"
+      ],
+      "note": "n is 800. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 32 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "Which version makes fewer fetches?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      },
+      {
+       "label": "Both make the same number"
+      }
+     ],
+     "answer": 1,
+     "explanation": "The list is larger than the cache, so a second loop brings every line in again. Run through the simulated cache: A makes 200 fetches and B makes 100."
+    },
+    {
+     "id": "sf-d-0088b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up a list of n numbers and its squares.",
+      "lines": [
+       "# Version A",
+       "def apart(a, n):",
+       "    t = 0.0",
+       "    s = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i]",
+       "    for i in range(n):",
+       "        x = a[i]",
+       "        s = s + x * x",
+       "    return t + s",
+       "",
+       "# Version B",
+       "def joined(a, n):",
+       "    t = 0.0",
+       "    s = 0.0",
+       "    for i in range(n):",
+       "        x = a[i]",
+       "        t = t + x",
+       "        s = s + x * x",
+       "    return t + s"
+      ],
+      "note": "n is 800. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 32 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "About how many times as many does the other make?",
+     "choices": [
+      {
+       "label": "1×"
+      },
+      {
+       "label": "2×"
+      },
+      {
+       "label": "3×"
+      },
+      {
+       "label": "4×"
+      }
+     ],
+     "answer": 1,
+     "explanation": "200 ÷ 100 is about 2.",
+     "moral": "Do it all while the data is here."
+    }
+   ],
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "cache"
+   ],
+   "capstone": false,
+   "pool": "cache",
+   "date": "2027-02-18",
+   "level": 4,
+   "serial": 88
+  },
+  {
+   "id": "sf-d-0089",
+   "parts": [
+    {
+     "id": "sf-d-0089a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up an n by n table. Each row is stored together.",
+      "lines": [
+       "# Version A",
+       "def by_rows(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            t = t + a[i * n + j]",
+       "    return t",
+       "",
+       "# Version B",
+       "def by_columns(a, n):",
+       "    t = 0.0",
+       "    for j in range(n):",
+       "        for i in range(n):",
+       "            t = t + a[i * n + j]",
+       "    return t"
+      ],
+      "note": "n is 64. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 16 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "Which version makes fewer fetches?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      },
+      {
+       "label": "Both make the same number"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Along a row, 8 neighbors share a line. Down a column of 64 rows, each line is dropped before it is used again. Run through the simulated cache: A makes 512 fetches and B makes 4,096."
+    },
+    {
+     "id": "sf-d-0089b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up an n by n table. Each row is stored together.",
+      "lines": [
+       "# Version A",
+       "def by_rows(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            t = t + a[i * n + j]",
+       "    return t",
+       "",
+       "# Version B",
+       "def by_columns(a, n):",
+       "    t = 0.0",
+       "    for j in range(n):",
+       "        for i in range(n):",
+       "            t = t + a[i * n + j]",
+       "    return t"
+      ],
+      "note": "n is 64. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 16 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "About how many times as many does the other make?",
+     "choices": [
+      {
+       "label": "4×"
+      },
+      {
+       "label": "8×"
+      },
+      {
+       "label": "9×"
+      },
+      {
+       "label": "16×"
+      }
+     ],
+     "answer": 1,
+     "explanation": "4,096 ÷ 512 is about 8.",
+     "moral": "Walk along the rows you stored."
+    }
+   ],
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "cache"
+   ],
+   "capstone": false,
+   "pool": "cache",
+   "date": "2027-02-19",
+   "level": 5,
+   "serial": 89
+  },
+  {
+   "id": "sf-d-0090",
+   "parts": [
+    {
+     "id": "sf-d-0090a",
+     "context": {
+      "kind": "code",
+      "title": "Goes over a list of n numbers four times.",
+      "lines": [
+       "# Version A",
+       "def whole(a, n):",
+       "    t = 0.0",
+       "    for p in range(4):",
+       "        for i in range(n):",
+       "            t = t + a[i]",
+       "    return t",
+       "",
+       "# Version B",
+       "def in_chunks(a, n):",
+       "    t = 0.0",
+       "    for c in range(0, n, 80):",
+       "        for p in range(4):",
+       "            for i in range(c, c + 80):",
+       "                t = t + a[i]",
+       "    return t"
+      ],
+      "note": "n is 800. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 32 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "Which version makes fewer fetches?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      },
+      {
+       "label": "Both make the same number"
+      }
+     ],
+     "answer": 1,
+     "explanation": "A chunk of 80 numbers is 10 lines and stays in the cache for all four passes. The whole list does not. Run through the simulated cache: A makes 400 fetches and B makes 100."
+    },
+    {
+     "id": "sf-d-0090b",
+     "context": {
+      "kind": "code",
+      "title": "Goes over a list of n numbers four times.",
+      "lines": [
+       "# Version A",
+       "def whole(a, n):",
+       "    t = 0.0",
+       "    for p in range(4):",
+       "        for i in range(n):",
+       "            t = t + a[i]",
+       "    return t",
+       "",
+       "# Version B",
+       "def in_chunks(a, n):",
+       "    t = 0.0",
+       "    for c in range(0, n, 80):",
+       "        for p in range(4):",
+       "            for i in range(c, c + 80):",
+       "                t = t + a[i]",
+       "    return t"
+      ],
+      "note": "n is 800. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 32 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "About how many times as many does the other make?",
+     "choices": [
+      {
+       "label": "2×"
+      },
+      {
+       "label": "4×"
+      },
+      {
+       "label": "5×"
+      },
+      {
+       "label": "8×"
+      }
+     ],
+     "answer": 1,
+     "explanation": "400 ÷ 100 is about 4.",
+     "moral": "Work in pieces that fit."
+    }
+   ],
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "cache"
+   ],
+   "capstone": false,
+   "pool": "cache",
+   "date": "2027-02-20",
+   "level": 6,
+   "serial": 90
+  },
+  {
+   "id": "sf-d-0091",
+   "parts": [
+    {
+     "id": "sf-d-0091a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up an n by n table, column by column. Each row is stored together.",
+      "lines": [
+       "def by_columns(a, n):",
+       "    t = 0.0",
+       "    for j in range(n):",
+       "        for i in range(n):",
+       "            t = t + a[i * n + j]",
+       "    return t"
+      ],
+      "note": "n is 40. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 8 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "How many fetches does it make?",
+     "choices": [
+      {
+       "label": "200 fetches"
+      },
+      {
+       "label": "400 fetches"
+      },
+      {
+       "label": "800 fetches"
+      },
+      {
+       "label": "1,600 fetches"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Going down a column touches 40 different lines, and only 8 fit, so every read is a fetch. Run through the simulated cache: 1,600 accesses, 1,600 fetches."
+    },
+    {
+     "id": "sf-d-0091b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up an n by n table, column by column. Each row is stored together.",
+      "lines": [
+       "def by_columns(a, n):",
+       "    t = 0.0",
+       "    for j in range(n):",
+       "        for i in range(n):",
+       "            t = t + a[i * n + j]",
+       "    return t"
+      ],
+      "note": "n is 40. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 8 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "How many fetches would it make with the two loops swapped?",
+     "choices": [
+      {
+       "label": "200 fetches"
+      },
+      {
+       "label": "400 fetches"
+      },
+      {
+       "label": "800 fetches"
+      },
+      {
+       "label": "1,600 fetches"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Then 8 neighbors share each line. Run through the simulated cache: 1,600 accesses, 200 fetches."
+    },
+    {
+     "id": "sf-d-0091c",
+     "context": {
+      "kind": "code",
+      "title": "Adds up an n by n table, column by column. Each row is stored together.",
+      "lines": [
+       "def by_columns(a, n):",
+       "    t = 0.0",
+       "    for j in range(n):",
+       "        for i in range(n):",
+       "            t = t + a[i * n + j]",
+       "    return t"
+      ],
+      "note": "n is 40. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 8 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "Which change helps more?",
+     "choices": [
+      {
+       "label": "Swap the two loops"
+      },
+      {
+       "label": "A cache twice as big"
+      },
+      {
+       "label": "Both help equally"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Swapping the loops takes it from 1,600 fetches to 200. A cache of 16 lines leaves it at 1,600: 40 lines still do not fit.",
+     "moral": "Change the order before you buy the hardware."
+    }
+   ],
+   "difficulty": 8.4,
+   "difficultyInputs": {
+    "level": 8,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 3,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "cache"
+   ],
+   "capstone": true,
+   "pool": "cache",
+   "date": "2027-02-21",
+   "level": "capstone",
+   "serial": 91
+  },
+  {
+   "id": "sf-d-0092",
+   "parts": [
+    {
+     "id": "sf-d-0092a",
+     "context": {
+      "kind": "code",
+      "title": "Multiplies two lists item by item.",
+      "lines": [
+       "def dot(a, b, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i] * b[i]",
+       "    return t"
+      ],
+      "note": "n is 800. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 32 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "How many numbers does it read?",
+     "choices": [
+      {
+       "label": "200"
+      },
+      {
+       "label": "800"
+      },
+      {
+       "label": "1,600"
+      },
+      {
+       "label": "3,200"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Two for each step. Run through the simulated cache: 1,600 accesses, 200 fetches."
+    },
+    {
+     "id": "sf-d-0092b",
+     "context": {
+      "kind": "code",
+      "title": "Multiplies two lists item by item.",
+      "lines": [
+       "def dot(a, b, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i] * b[i]",
+       "    return t"
+      ],
+      "note": "n is 800. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 32 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "How many fetches does it make?",
+     "choices": [
+      {
+       "label": "100 fetches"
+      },
+      {
+       "label": "200 fetches"
+      },
+      {
+       "label": "400 fetches"
+      },
+      {
+       "label": "1,600 fetches"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Two lists of 100 lines each, and each line is fetched once. Run through the simulated cache: 1,600 accesses, 200 fetches.",
+     "moral": "Two lists side by side are still two lists of neighbors."
+    }
+   ],
+   "difficulty": 1.3,
+   "difficultyInputs": {
+    "level": 1,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "cache"
+   ],
+   "capstone": false,
+   "pool": "cache",
+   "date": "2027-02-22",
+   "level": 1,
+   "serial": 92
+  },
+  {
+   "id": "sf-d-0093",
+   "parts": [
+    {
+     "id": "sf-d-0093a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the first number of each of n records of 8 numbers.",
+      "lines": [
+       "# Version A",
+       "def from_records(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i * 8]",
+       "    return t",
+       "",
+       "# Version B",
+       "def from_own_list(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i]",
+       "    return t"
+      ],
+      "note": "n is 160. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 32 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "Which version makes fewer fetches?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      },
+      {
+       "label": "Both make the same number"
+      }
+     ],
+     "answer": 1,
+     "explanation": "From the records, each number wanted brings 7 that are not. In a list of its own, 8 wanted numbers share a line. Run through the simulated cache: A makes 160 fetches and B makes 20."
+    },
+    {
+     "id": "sf-d-0093b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the first number of each of n records of 8 numbers.",
+      "lines": [
+       "# Version A",
+       "def from_records(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i * 8]",
+       "    return t",
+       "",
+       "# Version B",
+       "def from_own_list(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i]",
+       "    return t"
+      ],
+      "note": "n is 160. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 32 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "About how many times as many does the other make?",
+     "choices": [
+      {
+       "label": "4×"
+      },
+      {
+       "label": "8×"
+      },
+      {
+       "label": "9×"
+      },
+      {
+       "label": "16×"
+      }
+     ],
+     "answer": 1,
+     "explanation": "160 ÷ 20 is about 8.",
+     "moral": "Store together what is used together."
+    }
+   ],
+   "difficulty": 2.3,
+   "difficultyInputs": {
+    "level": 2,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "cache"
+   ],
+   "capstone": false,
+   "pool": "cache",
+   "date": "2027-02-23",
+   "level": 2,
+   "serial": 93
+  },
+  {
+   "id": "sf-d-0094",
+   "parts": [
+    {
+     "id": "sf-d-0094a",
+     "context": {
+      "kind": "code",
+      "title": "Goes through a list forward, then backward.",
+      "lines": [
+       "def there_and_back(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i]",
+       "    for i in range(n):",
+       "        t = t + a[n - 1 - i]",
+       "    return t"
+      ],
+      "note": "n is 800. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 32 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "How many fetches does it make?",
+     "choices": [
+      {
+       "label": "100 fetches"
+      },
+      {
+       "label": "132 fetches"
+      },
+      {
+       "label": "168 fetches"
+      },
+      {
+       "label": "200 fetches"
+      }
+     ],
+     "answer": 2,
+     "explanation": "The way back starts with the last 32 lines, which are still in the cache; the other 68 are fetched again. Run through the simulated cache: 1,600 accesses, 168 fetches."
+    },
+    {
+     "id": "sf-d-0094b",
+     "context": {
+      "kind": "code",
+      "title": "Goes through a list forward, then backward.",
+      "lines": [
+       "def there_and_back(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i]",
+       "    for i in range(n):",
+       "        t = t + a[n - 1 - i]",
+       "    return t"
+      ],
+      "note": "n is 800. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 32 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "How many if it went forward both times instead?",
+     "choices": [
+      {
+       "label": "100 fetches"
+      },
+      {
+       "label": "168 fetches"
+      },
+      {
+       "label": "200 fetches"
+      },
+      {
+       "label": "400 fetches"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Starting over at the front, nothing needed is still there. Run through the simulated cache: 1,600 accesses, 200 fetches.",
+     "moral": "What you used last is the cheapest to use next."
+    }
+   ],
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "cache"
+   ],
+   "capstone": false,
+   "pool": "cache",
+   "date": "2027-02-24",
+   "level": 3,
+   "serial": 94
+  },
+  {
+   "id": "sf-d-0095",
+   "parts": [
+    {
+     "id": "sf-d-0095a",
+     "context": {
+      "kind": "code",
+      "title": "Averages each item with its neighbors, into a second list.",
+      "lines": [
+       "def smooth(a, b, n):",
+       "    for i in range(1, n - 1):",
+       "        b[i] = (a[i - 1] + a[i] + a[i + 1]) / 3.0"
+      ],
+      "note": "n is 802. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 32 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "How many numbers does it read and write?",
+     "choices": [
+      {
+       "label": "802"
+      },
+      {
+       "label": "1,600"
+      },
+      {
+       "label": "2,400"
+      },
+      {
+       "label": "3,200"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Three reads and one write for each of the 800 items in the middle. Run through the simulated cache: 3,200 accesses, 202 fetches."
+    },
+    {
+     "id": "sf-d-0095b",
+     "context": {
+      "kind": "code",
+      "title": "Averages each item with its neighbors, into a second list.",
+      "lines": [
+       "def smooth(a, b, n):",
+       "    for i in range(1, n - 1):",
+       "        b[i] = (a[i - 1] + a[i] + a[i + 1]) / 3.0"
+      ],
+      "note": "n is 802. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 32 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "How many fetches does it make?",
+     "choices": [
+      {
+       "label": "101 fetches"
+      },
+      {
+       "label": "202 fetches"
+      },
+      {
+       "label": "404 fetches"
+      },
+      {
+       "label": "800 fetches"
+      }
+     ],
+     "answer": 1,
+     "explanation": "The three reads are neighbors, so they share lines; only a new line in either list is a fetch. Run through the simulated cache: 3,200 accesses, 202 fetches.",
+     "moral": "Reading a neighbor again is nearly free."
+    }
+   ],
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "cache"
+   ],
+   "capstone": false,
+   "pool": "cache",
+   "date": "2027-02-25",
+   "level": 4,
+   "serial": 95
+  },
+  {
+   "id": "sf-d-0096",
+   "parts": [
+    {
+     "id": "sf-d-0096a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the same n numbers, in a different order.",
+      "lines": [
+       "# Version A",
+       "def in_jumps(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[(i * 99) % n]",
+       "    return t",
+       "",
+       "# Version B",
+       "def total(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i]",
+       "    return t"
+      ],
+      "note": "n is 800. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 16 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "Which version makes fewer fetches?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      },
+      {
+       "label": "Both make the same number"
+      }
+     ],
+     "answer": 1,
+     "explanation": "In jumps of 99, a line is dropped before its other numbers are wanted. Run through the simulated cache: A makes 800 fetches and B makes 100."
+    },
+    {
+     "id": "sf-d-0096b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the same n numbers, in a different order.",
+      "lines": [
+       "# Version A",
+       "def in_jumps(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[(i * 99) % n]",
+       "    return t",
+       "",
+       "# Version B",
+       "def total(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i]",
+       "    return t"
+      ],
+      "note": "n is 800. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 16 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "About how many times as many does the other make?",
+     "choices": [
+      {
+       "label": "4×"
+      },
+      {
+       "label": "8×"
+      },
+      {
+       "label": "9×"
+      },
+      {
+       "label": "16×"
+      }
+     ],
+     "answer": 1,
+     "explanation": "800 ÷ 100 is about 8.",
+     "moral": "The same work in another order is another speed."
+    }
+   ],
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "cache"
+   ],
+   "capstone": false,
+   "pool": "cache",
+   "date": "2027-02-26",
+   "level": 5,
+   "serial": 96
+  },
+  {
+   "id": "sf-d-0097",
+   "parts": [
+    {
+     "id": "sf-d-0097a",
+     "context": {
+      "kind": "code",
+      "title": "Copies an n by n table with its rows and columns swapped.",
+      "lines": [
+       "def flipped(a, b, n):",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            b[j * n + i] = a[i * n + j]"
+      ],
+      "note": "n is 32. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 8 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "How many fetches does it make?",
+     "choices": [
+      {
+       "label": "256 fetches"
+      },
+      {
+       "label": "576 fetches"
+      },
+      {
+       "label": "1,024 fetches"
+      },
+      {
+       "label": "1,152 fetches"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Reading goes along rows, 8 to a line. Writing goes down columns, and 32 lines do not fit, so every write is a fetch. Run through the simulated cache: 2,048 accesses, 1,152 fetches."
+    },
+    {
+     "id": "sf-d-0097b",
+     "context": {
+      "kind": "code",
+      "title": "Copies an n by n table with its rows and columns swapped.",
+      "lines": [
+       "def flipped(a, b, n):",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            b[j * n + i] = a[i * n + j]"
+      ],
+      "note": "n is 32. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 8 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "How many with a cache of 64 lines?",
+     "choices": [
+      {
+       "label": "128 fetches"
+      },
+      {
+       "label": "256 fetches"
+      },
+      {
+       "label": "512 fetches"
+      },
+      {
+       "label": "1,152 fetches"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Now the 32 lines being written stay until they are full, so each line of both tables is fetched once. Run through the simulated cache: 2,048 accesses, 256 fetches.",
+     "moral": "Sometimes a bit more room changes everything."
+    }
+   ],
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "cache"
+   ],
+   "capstone": false,
+   "pool": "cache",
+   "date": "2027-02-27",
+   "level": 6,
+   "serial": 97
+  },
+  {
+   "id": "sf-d-0098",
+   "parts": [
+    {
+     "id": "sf-d-0098a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the products needed to multiply two n by n tables.",
+      "lines": [
+       "# Version A",
+       "def version_a(a, b, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            for k in range(n):",
+       "                t = t + a[i * n + k] * b[k * n + j]",
+       "    return t",
+       "",
+       "# Version B",
+       "def version_b(a, b, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        for k in range(n):",
+       "            for j in range(n):",
+       "                t = t + a[i * n + k] * b[k * n + j]",
+       "    return t"
+      ],
+      "note": "n is 32. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 16 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "Which version makes fewer fetches?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      },
+      {
+       "label": "Both make the same number"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Version A goes down the columns of b in its inner loop; B goes along the rows. A makes 36,864 fetches and B makes 4,224."
+    },
+    {
+     "id": "sf-d-0098b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the products needed to multiply two n by n tables.",
+      "lines": [
+       "# Version A",
+       "def version_a(a, b, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            for k in range(n):",
+       "                t = t + a[i * n + k] * b[k * n + j]",
+       "    return t",
+       "",
+       "# Version B",
+       "def version_b(a, b, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        for k in range(n):",
+       "            for j in range(n):",
+       "                t = t + a[i * n + k] * b[k * n + j]",
+       "    return t"
+      ],
+      "note": "n is 32. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 16 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "About how many times as many does the other make?",
+     "choices": [
+      {
+       "label": "2×"
+      },
+      {
+       "label": "4×"
+      },
+      {
+       "label": "8.7×"
+      },
+      {
+       "label": "16×"
+      }
+     ],
+     "answer": 2,
+     "explanation": "36,864 ÷ 4,224 is about 8.7."
+    },
+    {
+     "id": "sf-d-0098c",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the products needed to multiply two n by n tables.",
+      "lines": [
+       "# Version A",
+       "def version_a(a, b, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            for k in range(n):",
+       "                t = t + a[i * n + k] * b[k * n + j]",
+       "    return t",
+       "",
+       "# Version B",
+       "def version_b(a, b, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        for k in range(n):",
+       "            for j in range(n):",
+       "                t = t + a[i * n + k] * b[k * n + j]",
+       "    return t"
+      ],
+      "note": "n is 32. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 16 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+     },
+     "maxAttempts": 2,
+     "label": "Cache",
+     "kind": "number",
+     "lens": "cache",
+     "prompt": "For version A, which change helps more?",
+     "choices": [
+      {
+       "label": "Use version B’s loop order"
+      },
+      {
+       "label": "A cache twice as big"
+      },
+      {
+       "label": "Both help equally"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Version B's order makes 4,224 fetches. Version A with a cache of 32 lines makes 32,896.",
+     "moral": "Three loops, six orders, very different waits."
+    }
+   ],
+   "difficulty": 8.4,
+   "difficultyInputs": {
+    "level": 8,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 3,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "cache"
+   ],
+   "capstone": true,
+   "pool": "cache",
+   "date": "2027-02-28",
+   "level": "capstone",
+   "serial": 98
   }
  ],
  "unlimited": [
@@ -6746,6 +13862,1646 @@ window.SCALEFABLES_BANK = {
    "moral": "A job is only as fast as its longest chain of waiting.",
    "difficulty": 3,
    "serial": 60
+  },
+  {
+   "id": "sf-u-0061",
+   "maxAttempts": 2,
+   "concept": "data",
+   "pool": "data-movement",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Adds a multiple of one list into another.",
+    "lines": [
+     "def update(x, y, n, s=3.0):",
+     "    for i in range(n):",
+     "        y[i] = y[i] + s * x[i]"
+    ],
+    "note": "Every number is 8 bytes, and every list item read or written travels to or from memory."
+   },
+   "label": "Data",
+   "kind": "number",
+   "lens": "data",
+   "prompt": "How many bytes does each pass of the loop move?",
+   "choices": [
+    {
+     "value": 40,
+     "label": "40 bytes"
+    },
+    {
+     "value": 32,
+     "label": "32 bytes"
+    },
+    {
+     "value": 24,
+     "label": "24 bytes"
+    },
+    {
+     "value": 16,
+     "label": "16 bytes"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Counted by running it: each pass reads 2 and writes 1 list items, 24 bytes, and does 2 arithmetic steps.",
+   "moral": "Count the bytes as carefully as the arithmetic.",
+   "difficulty": 1,
+   "serial": 61
+  },
+  {
+   "id": "sf-u-0062",
+   "maxAttempts": 2,
+   "concept": "data",
+   "pool": "data-movement",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Works out a cubic formula for each item.",
+    "lines": [
+     "def cubic(a, b, n):",
+     "    for i in range(n):",
+     "        x = a[i]",
+     "        b[i] = ((2.0 * x + 3.0) * x + 4.0) * x + 5.0"
+    ],
+    "note": "Every number is 8 bytes, and every list item read or written travels to or from memory."
+   },
+   "label": "Data",
+   "kind": "number",
+   "lens": "data",
+   "prompt": "How many bytes does each pass of the loop move?",
+   "choices": [
+    {
+     "value": 8,
+     "label": "8 bytes"
+    },
+    {
+     "value": 32,
+     "label": "32 bytes"
+    },
+    {
+     "value": 16,
+     "label": "16 bytes"
+    },
+    {
+     "value": 24,
+     "label": "24 bytes"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Counted by running it: each pass reads 1 and writes 1 list items, 16 bytes, and does 6 arithmetic steps.",
+   "moral": "Count the bytes as carefully as the arithmetic.",
+   "difficulty": 1,
+   "serial": 62
+  },
+  {
+   "id": "sf-u-0063",
+   "maxAttempts": 2,
+   "concept": "data",
+   "pool": "data-movement",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Adds up the squares of a list.",
+    "lines": [
+     "def squares(a, n):",
+     "    t = 0.0",
+     "    for i in range(n):",
+     "        x = a[i]",
+     "        t = t + x * x",
+     "    return t"
+    ],
+    "note": "Every number is 8 bytes, and every list item read or written travels to or from memory."
+   },
+   "label": "Data",
+   "kind": "number",
+   "lens": "data",
+   "prompt": "How many bytes does each pass of the loop move?",
+   "choices": [
+    {
+     "value": 32,
+     "label": "32 bytes"
+    },
+    {
+     "value": 16,
+     "label": "16 bytes"
+    },
+    {
+     "value": 24,
+     "label": "24 bytes"
+    },
+    {
+     "value": 8,
+     "label": "8 bytes"
+    }
+   ],
+   "answer": 3,
+   "explanation": "Counted by running it: each pass reads 1 and writes 0 list items, 8 bytes, and does 2 arithmetic steps.",
+   "moral": "Count the bytes as carefully as the arithmetic.",
+   "difficulty": 1,
+   "serial": 63
+  },
+  {
+   "id": "sf-u-0064",
+   "maxAttempts": 2,
+   "concept": "data",
+   "pool": "data-movement",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Adds up a seven-step formula of each item.",
+    "lines": [
+     "def series(a, n):",
+     "    t = 0.0",
+     "    for i in range(n):",
+     "        x = a[i]",
+     "        t = t + (((x + 2.0) * x + 3.0) * x + 4.0) * x",
+     "    return t"
+    ],
+    "note": "Every number is 8 bytes, and every list item read or written travels to or from memory."
+   },
+   "label": "Data",
+   "kind": "number",
+   "lens": "data",
+   "prompt": "How many bytes does each pass of the loop move?",
+   "choices": [
+    {
+     "value": 32,
+     "label": "32 bytes"
+    },
+    {
+     "value": 16,
+     "label": "16 bytes"
+    },
+    {
+     "value": 8,
+     "label": "8 bytes"
+    },
+    {
+     "value": 24,
+     "label": "24 bytes"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Counted by running it: each pass reads 1 and writes 0 list items, 8 bytes, and does 7 arithmetic steps.",
+   "moral": "Count the bytes as carefully as the arithmetic.",
+   "difficulty": 1,
+   "serial": 64
+  },
+  {
+   "id": "sf-u-0065",
+   "maxAttempts": 2,
+   "concept": "data",
+   "pool": "data-movement",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Mixes two lists.",
+    "lines": [
+     "def blend(a, b, c, n, s=0.25, t=0.75):",
+     "    for i in range(n):",
+     "        c[i] = s * a[i] + t * b[i]"
+    ],
+    "note": "Every number is 8 bytes, and every list item read or written travels to or from memory."
+   },
+   "label": "Data",
+   "kind": "number",
+   "lens": "data",
+   "prompt": "How many bytes does each pass of the loop move?",
+   "choices": [
+    {
+     "value": 40,
+     "label": "40 bytes"
+    },
+    {
+     "value": 16,
+     "label": "16 bytes"
+    },
+    {
+     "value": 24,
+     "label": "24 bytes"
+    },
+    {
+     "value": 32,
+     "label": "32 bytes"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Counted by running it: each pass reads 2 and writes 1 list items, 24 bytes, and does 3 arithmetic steps.",
+   "moral": "Count the bytes as carefully as the arithmetic.",
+   "difficulty": 1,
+   "serial": 65
+  },
+  {
+   "id": "sf-u-0066",
+   "maxAttempts": 2,
+   "concept": "data",
+   "pool": "data-movement",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Finds the change from each item to the next.",
+    "lines": [
+     "def steps(a, d, n):",
+     "    for i in range(n - 1):",
+     "        d[i] = a[i + 1] - a[i]"
+    ],
+    "note": "Every number is 8 bytes, and every list item read or written travels to or from memory."
+   },
+   "label": "Data",
+   "kind": "number",
+   "lens": "data",
+   "prompt": "How many bytes does each pass of the loop move?",
+   "choices": [
+    {
+     "value": 32,
+     "label": "32 bytes"
+    },
+    {
+     "value": 16,
+     "label": "16 bytes"
+    },
+    {
+     "value": 24,
+     "label": "24 bytes"
+    },
+    {
+     "value": 40,
+     "label": "40 bytes"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Counted by running it: each pass reads 2 and writes 1 list items, 24 bytes, and does 1 arithmetic step.",
+   "moral": "Count the bytes as carefully as the arithmetic.",
+   "difficulty": 1,
+   "serial": 66
+  },
+  {
+   "id": "sf-u-0067",
+   "maxAttempts": 2,
+   "concept": "data",
+   "pool": "data-movement",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Multiplies a list by a number.",
+    "lines": [
+     "def scale(a, b, n, s=3.0):",
+     "    for i in range(n):",
+     "        b[i] = s * a[i]"
+    ],
+    "note": "Every number is 8 bytes, and every list item read or written travels to or from memory."
+   },
+   "label": "Data",
+   "kind": "number",
+   "lens": "data",
+   "prompt": "How many bytes does it move for each arithmetic step?",
+   "choices": [
+    {
+     "value": 8,
+     "label": "8 bytes"
+    },
+    {
+     "value": 32,
+     "label": "32 bytes"
+    },
+    {
+     "value": 24,
+     "label": "24 bytes"
+    },
+    {
+     "value": 16,
+     "label": "16 bytes"
+    }
+   ],
+   "answer": 3,
+   "explanation": "Counted by running it: each pass reads 1 and writes 1 list items, 16 bytes, and does 1 arithmetic step. That is 16 ÷ 1 = 16 bytes for each step.",
+   "moral": "A fast processor spends its life waiting if each step needs new data.",
+   "difficulty": 2,
+   "serial": 67
+  },
+  {
+   "id": "sf-u-0068",
+   "maxAttempts": 2,
+   "concept": "data",
+   "pool": "data-movement",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Adds two lists into the first, in place.",
+    "lines": [
+     "def add_in(a, b, n):",
+     "    for i in range(n):",
+     "        a[i] = a[i] + b[i]"
+    ],
+    "note": "Every number is 8 bytes, and every list item read or written travels to or from memory."
+   },
+   "label": "Data",
+   "kind": "number",
+   "lens": "data",
+   "prompt": "How many bytes does it move for each arithmetic step?",
+   "choices": [
+    {
+     "value": 24,
+     "label": "24 bytes"
+    },
+    {
+     "value": 32,
+     "label": "32 bytes"
+    },
+    {
+     "value": 48,
+     "label": "48 bytes"
+    },
+    {
+     "value": 36,
+     "label": "36 bytes"
+    }
+   ],
+   "answer": 0,
+   "explanation": "Counted by running it: each pass reads 2 and writes 1 list items, 24 bytes, and does 1 arithmetic step. That is 24 ÷ 1 = 24 bytes for each step.",
+   "moral": "A fast processor spends its life waiting if each step needs new data.",
+   "difficulty": 2,
+   "serial": 68
+  },
+  {
+   "id": "sf-u-0069",
+   "maxAttempts": 2,
+   "concept": "data",
+   "pool": "data-movement",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Adds up a list.",
+    "lines": [
+     "def total(a, n):",
+     "    t = 0.0",
+     "    for i in range(n):",
+     "        t = t + a[i]",
+     "    return t"
+    ],
+    "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. One core does 6 billion arithmetic steps a second. Memory moves 288 billion bytes a second, shared by all the cores."
+   },
+   "label": "Data",
+   "kind": "number",
+   "lens": "data",
+   "prompt": "The passes are shared out evenly among cores. How many cores can it use before adding more stops helping?",
+   "choices": [
+    {
+     "label": "3 cores"
+    },
+    {
+     "label": "6 cores"
+    },
+    {
+     "label": "12 cores"
+    },
+    {
+     "label": "It never stops helping"
+    }
+   ],
+   "answer": 1,
+   "explanation": "Counted by running it: each pass reads 1 and writes 0 list items, 8 bytes, and does 1 arithmetic step. One core uses 6 × 8 = 48 billion bytes a second. Memory moves 288, enough for 288 ÷ 48 = 6. After that, every core waits for data.",
+   "moral": "Cores share the road to memory.",
+   "difficulty": 3,
+   "serial": 69
+  },
+  {
+   "id": "sf-u-0070",
+   "maxAttempts": 2,
+   "concept": "data",
+   "pool": "data-movement",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Adds up a seven-step formula of each item.",
+    "lines": [
+     "def series(a, n):",
+     "    t = 0.0",
+     "    for i in range(n):",
+     "        x = a[i]",
+     "        t = t + (((x + 2.0) * x + 3.0) * x + 4.0) * x",
+     "    return t"
+    ],
+    "note": "Every number is 8 bytes, and every list item read or written travels to or from memory. One core does 1 billion arithmetic steps a second. Memory moves 8 billion bytes a second, shared by all the cores."
+   },
+   "label": "Data",
+   "kind": "number",
+   "lens": "data",
+   "prompt": "The passes are shared out evenly among cores. How many cores can it use before adding more stops helping?",
+   "choices": [
+    {
+     "label": "6 cores"
+    },
+    {
+     "label": "7 cores"
+    },
+    {
+     "label": "28 cores"
+    },
+    {
+     "label": "It never stops helping"
+    }
+   ],
+   "answer": 1,
+   "explanation": "Counted by running it: each pass reads 1 and writes 0 list items, 8 bytes, and does 7 arithmetic steps. One core uses 1 × 1.14 = 1.14 billion bytes a second. Memory moves 8, enough for 8 ÷ 1.14 = 7. After that, every core waits for data.",
+   "moral": "Cores share the road to memory.",
+   "difficulty": 3,
+   "serial": 70
+  },
+  {
+   "id": "sf-u-0071",
+   "maxAttempts": 2,
+   "concept": "lenses",
+   "pool": "lenses",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Adds up a list.",
+    "lines": [
+     "def add_up(a, n):",
+     "    t = 0.0",
+     "    for i in range(n):",
+     "        t = t + a[i]",
+     "    return t"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory it holds grow?",
+   "choices": [
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    },
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "1",
+     "label": "O(1)"
+    }
+   ],
+   "answer": 3,
+   "explanation": "One running total. That is O(1). Measured: never more than 2 KB extra, from n = 1,000 to n = 16,000.",
+   "moral": "One pass, one answer: the three lenses can agree.",
+   "difficulty": 1,
+   "serial": 71
+  },
+  {
+   "id": "sf-u-0072",
+   "maxAttempts": 2,
+   "concept": "lenses",
+   "pool": "lenses",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Finds a value in a sorted list.",
+    "lines": [
+     "def find(a, n, want=0.5):",
+     "    lo = 0",
+     "    hi = n",
+     "    while hi - lo > 1:",
+     "        mid = (lo + hi) // 2",
+     "        if a[mid] > want:",
+     "            hi = mid",
+     "        else:",
+     "            lo = mid",
+     "    return lo"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory it holds grow?",
+   "choices": [
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    },
+    {
+     "cls": "1",
+     "label": "O(1)"
+    }
+   ],
+   "answer": 3,
+   "explanation": "A few numbers, whatever n is. That is O(1). Measured: never more than 2 KB extra, from n = 1,000 to n = 16,000.",
+   "moral": "Data you never touch costs nothing to move.",
+   "difficulty": 1,
+   "serial": 72
+  },
+  {
+   "id": "sf-u-0073",
+   "maxAttempts": 2,
+   "concept": "lenses",
+   "pool": "lenses",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Works on each item for n steps.",
+    "lines": [
+     "def polish(a, n):",
+     "    t = 0.0",
+     "    for i in range(n):",
+     "        x = a[i]",
+     "        y = 1.0",
+     "        for k in range(n):",
+     "            y = y * 0.5 + 0.25",
+     "        t = t + x * y",
+     "    return t"
+    ]
+   },
+   "label": "Big-O",
+   "kind": "curve",
+   "lens": "compute",
+   "prompt": "As n grows, how does the number of steps grow?",
+   "choices": [
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "n^2",
+     "label": "O(n²)"
+    },
+    {
+     "cls": "n^3",
+     "label": "O(n³)"
+    }
+   ],
+   "answer": 2,
+   "explanation": "n steps for each of n items. That is O(n²). Measured: n = 32 took 2,212 steps, n = 256 took 132,356 (×60 for ×8 the input).",
+   "moral": "Plenty of arithmetic on little data is work that cores love.",
+   "difficulty": 1,
+   "serial": 73
+  },
+  {
+   "id": "sf-u-0074",
+   "maxAttempts": 2,
+   "concept": "lenses",
+   "pool": "lenses",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Works on each item for n steps.",
+    "lines": [
+     "def polish(a, n):",
+     "    t = 0.0",
+     "    for i in range(n):",
+     "        x = a[i]",
+     "        y = 1.0",
+     "        for k in range(n):",
+     "            y = y * 0.5 + 0.25",
+     "        t = t + x * y",
+     "    return t"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory it holds grow?",
+   "choices": [
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "1",
+     "label": "O(1)"
+    }
+   ],
+   "answer": 3,
+   "explanation": "Three numbers, whatever n is. That is O(1). Measured: never more than 2 KB extra, from n = 32 to n = 256.",
+   "moral": "Plenty of arithmetic on little data is work that cores love.",
+   "difficulty": 1,
+   "serial": 74
+  },
+  {
+   "id": "sf-u-0075",
+   "maxAttempts": 2,
+   "concept": "lenses",
+   "pool": "lenses",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Makes an n by n multiplication table.",
+    "lines": [
+     "def times_table(a, n):",
+     "    out = [0.0] * (n * n)",
+     "    for i in range(n):",
+     "        for j in range(n):",
+     "            out[i * n + j] = float(i * j)",
+     "    return out"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory it holds grow?",
+   "choices": [
+    {
+     "cls": "n^2",
+     "label": "O(n²)"
+    },
+    {
+     "cls": "n^3",
+     "label": "O(n³)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "n",
+     "label": "O(n)"
+    }
+   ],
+   "answer": 0,
+   "explanation": "n × n numbers are kept. That is O(n²). Measured: n = 32 took 30,512 bytes, n = 256 took 2,094,752 (×69 for ×8 the input).",
+   "moral": "A table of every pair is n squared three times over.",
+   "difficulty": 1,
+   "serial": 75
+  },
+  {
+   "id": "sf-u-0076",
+   "maxAttempts": 2,
+   "concept": "lenses",
+   "pool": "lenses",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Repeats a formula n times on one number.",
+    "lines": [
+     "def settle(a, n):",
+     "    x = a[0]",
+     "    for i in range(n):",
+     "        x = x * 0.5 + 1.0",
+     "    return x"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory it holds grow?",
+   "choices": [
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    },
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "1",
+     "label": "O(1)"
+    }
+   ],
+   "answer": 3,
+   "explanation": "One number. That is O(1). Measured: never more than 2 KB extra, from n = 1,000 to n = 16,000.",
+   "moral": "A loop can be long and never touch memory.",
+   "difficulty": 1,
+   "serial": 76
+  },
+  {
+   "id": "sf-u-0077",
+   "maxAttempts": 2,
+   "concept": "lenses",
+   "pool": "lenses",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Adds the first item to the last.",
+    "lines": [
+     "def ends(a, n):",
+     "    return a[0] + a[n - 1]"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory it holds grow?",
+   "choices": [
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    },
+    {
+     "cls": "1",
+     "label": "O(1)"
+    }
+   ],
+   "answer": 3,
+   "explanation": "Nothing is kept. That is O(1). Measured: never more than 2 KB extra, from n = 1,000 to n = 16,000.",
+   "moral": "Some questions are the same size whatever the data.",
+   "difficulty": 1,
+   "serial": 77
+  },
+  {
+   "id": "sf-u-0078",
+   "maxAttempts": 2,
+   "concept": "lenses",
+   "pool": "lenses",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Goes through the list again each time its step doubles.",
+    "lines": [
+     "def passes(a, n):",
+     "    t = 0.0",
+     "    step = 1",
+     "    while step < n:",
+     "        for i in range(n):",
+     "            t = t + a[i]",
+     "        step = step * 2",
+     "    return t"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory it holds grow?",
+   "choices": [
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "1",
+     "label": "O(1)"
+    },
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    }
+   ],
+   "answer": 1,
+   "explanation": "Two numbers, whatever n is. That is O(1). Measured: never more than 2 KB extra, from n = 1,000 to n = 16,000.",
+   "moral": "Every extra pass is another trip to memory.",
+   "difficulty": 1,
+   "serial": 78
+  },
+  {
+   "id": "sf-u-0079",
+   "maxAttempts": 2,
+   "concept": "lenses",
+   "pool": "lenses",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Makes a reversed copy of a list.",
+    "lines": [
+     "def flipped(a, n):",
+     "    out = [0.0] * n",
+     "    for i in range(n):",
+     "        out[i] = a[n - 1 - i]",
+     "    return out"
+    ]
+   },
+   "label": "Data",
+   "kind": "curve",
+   "lens": "data",
+   "prompt": "As n grows, how does the number of list items it reads and writes grow?",
+   "choices": [
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    },
+    {
+     "cls": "1",
+     "label": "O(1)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    }
+   ],
+   "answer": 0,
+   "explanation": "One read and one write for each item. That is O(n). Measured: n = 64 took 128 reads and writes, n = 1,024 took 2,048 (×16 for ×16 the input).",
+   "moral": "A copy costs time, space and traffic.",
+   "difficulty": 2,
+   "serial": 79
+  },
+  {
+   "id": "sf-u-0080",
+   "maxAttempts": 2,
+   "concept": "lenses",
+   "pool": "lenses",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Makes an n by n multiplication table.",
+    "lines": [
+     "def times_table(a, n):",
+     "    out = [0.0] * (n * n)",
+     "    for i in range(n):",
+     "        for j in range(n):",
+     "            out[i * n + j] = float(i * j)",
+     "    return out"
+    ]
+   },
+   "label": "Data",
+   "kind": "curve",
+   "lens": "data",
+   "prompt": "As n grows, how does the number of list items it reads and writes grow?",
+   "choices": [
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "n^2",
+     "label": "O(n²)"
+    },
+    {
+     "cls": "n^3",
+     "label": "O(n³)"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Every entry is written. That is O(n²). Measured: n = 32 took 1,024 reads and writes, n = 256 took 65,536 (×64 for ×8 the input).",
+   "moral": "A table of every pair is n squared three times over.",
+   "difficulty": 2,
+   "serial": 80
+  },
+  {
+   "id": "sf-u-0081",
+   "maxAttempts": 2,
+   "concept": "lenses",
+   "pool": "lenses",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Adds up a list.",
+    "lines": [
+     "def add_up(a, n):",
+     "    t = 0.0",
+     "    for i in range(n):",
+     "        t = t + a[i]",
+     "    return t"
+    ]
+   },
+   "label": "Lenses",
+   "kind": "number",
+   "lens": "data",
+   "prompt": "For a very large n, which grows faster: the arithmetic, or the data it moves?",
+   "choices": [
+    {
+     "label": "The arithmetic"
+    },
+    {
+     "label": "The data it moves"
+    },
+    {
+     "label": "Both grow at the same rate"
+    }
+   ],
+   "answer": 2,
+   "explanation": "The steps grow as O(n) and the reads and writes as O(n). Each step keeps needing about as much data, so memory speed matters as much as the cores. Each item is read once.",
+   "moral": "One pass, one answer: the three lenses can agree.",
+   "difficulty": 3,
+   "serial": 81
+  },
+  {
+   "id": "sf-u-0082",
+   "maxAttempts": 2,
+   "concept": "lenses",
+   "pool": "lenses",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Finds a value in a sorted list.",
+    "lines": [
+     "def find(a, n, want=0.5):",
+     "    lo = 0",
+     "    hi = n",
+     "    while hi - lo > 1:",
+     "        mid = (lo + hi) // 2",
+     "        if a[mid] > want:",
+     "            hi = mid",
+     "        else:",
+     "            lo = mid",
+     "    return lo"
+    ]
+   },
+   "label": "Lenses",
+   "kind": "number",
+   "lens": "data",
+   "prompt": "For a very large n, which grows faster: the arithmetic, or the data it moves?",
+   "choices": [
+    {
+     "label": "The arithmetic"
+    },
+    {
+     "label": "The data it moves"
+    },
+    {
+     "label": "Both grow at the same rate"
+    }
+   ],
+   "answer": 2,
+   "explanation": "The steps grow as O(log n) and the reads and writes as O(log n). Each step keeps needing about as much data, so memory speed matters as much as the cores. It reads one item each time it halves the list, and never the rest.",
+   "moral": "Data you never touch costs nothing to move.",
+   "difficulty": 3,
+   "serial": 82
+  },
+  {
+   "id": "sf-u-0083",
+   "maxAttempts": 2,
+   "concept": "lenses",
+   "pool": "lenses",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Adds up the products of all pairs.",
+    "lines": [
+     "def all_products(a, n):",
+     "    t = 0.0",
+     "    for i in range(n):",
+     "        for j in range(n):",
+     "            t = t + a[i] * a[j]",
+     "    return t"
+    ]
+   },
+   "label": "Lenses",
+   "kind": "number",
+   "lens": "data",
+   "prompt": "For a very large n, which grows faster: the arithmetic, or the data it moves?",
+   "choices": [
+    {
+     "label": "The arithmetic"
+    },
+    {
+     "label": "The data it moves"
+    },
+    {
+     "label": "Both grow at the same rate"
+    }
+   ],
+   "answer": 2,
+   "explanation": "The steps grow as O(n²) and the reads and writes as O(n²). Each step keeps needing about as much data, so memory speed matters as much as the cores. Every one of the n × n steps reads from the list again.",
+   "moral": "Holding little is not the same as moving little.",
+   "difficulty": 3,
+   "serial": 83
+  },
+  {
+   "id": "sf-u-0084",
+   "maxAttempts": 2,
+   "concept": "lenses",
+   "pool": "lenses",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Makes a reversed copy of a list.",
+    "lines": [
+     "def flipped(a, n):",
+     "    out = [0.0] * n",
+     "    for i in range(n):",
+     "        out[i] = a[n - 1 - i]",
+     "    return out"
+    ]
+   },
+   "label": "Lenses",
+   "kind": "number",
+   "lens": "data",
+   "prompt": "For a very large n, which grows faster: the arithmetic, or the data it moves?",
+   "choices": [
+    {
+     "label": "The arithmetic"
+    },
+    {
+     "label": "The data it moves"
+    },
+    {
+     "label": "Both grow at the same rate"
+    }
+   ],
+   "answer": 2,
+   "explanation": "The steps grow as O(n) and the reads and writes as O(n). Each step keeps needing about as much data, so memory speed matters as much as the cores. One read and one write for each item.",
+   "moral": "A copy costs time, space and traffic.",
+   "difficulty": 3,
+   "serial": 84
+  },
+  {
+   "id": "sf-u-0085",
+   "maxAttempts": 2,
+   "concept": "lenses",
+   "pool": "lenses",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Repeats a formula n times on one number.",
+    "lines": [
+     "def settle(a, n):",
+     "    x = a[0]",
+     "    for i in range(n):",
+     "        x = x * 0.5 + 1.0",
+     "    return x"
+    ]
+   },
+   "label": "Lenses",
+   "kind": "number",
+   "lens": "data",
+   "prompt": "For a very large n, which grows faster: the arithmetic, or the data it moves?",
+   "choices": [
+    {
+     "label": "The arithmetic"
+    },
+    {
+     "label": "The data it moves"
+    },
+    {
+     "label": "Both grow at the same rate"
+    }
+   ],
+   "answer": 0,
+   "explanation": "The steps grow as O(n) and the reads and writes as O(1). It works longer and longer on each item it fetches, so fast cores pay off. One item is read at the start; after that nothing moves.",
+   "moral": "A loop can be long and never touch memory.",
+   "difficulty": 3,
+   "serial": 85
+  },
+  {
+   "id": "sf-u-0086",
+   "maxAttempts": 2,
+   "concept": "lenses",
+   "pool": "lenses",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Adds the first item to the last.",
+    "lines": [
+     "def ends(a, n):",
+     "    return a[0] + a[n - 1]"
+    ]
+   },
+   "label": "Lenses",
+   "kind": "number",
+   "lens": "data",
+   "prompt": "For a very large n, which grows faster: the arithmetic, or the data it moves?",
+   "choices": [
+    {
+     "label": "The arithmetic"
+    },
+    {
+     "label": "The data it moves"
+    },
+    {
+     "label": "Both grow at the same rate"
+    }
+   ],
+   "answer": 2,
+   "explanation": "The steps grow as O(1) and the reads and writes as O(1). Each step keeps needing about as much data, so memory speed matters as much as the cores. Two reads, whatever n is.",
+   "moral": "Some questions are the same size whatever the data.",
+   "difficulty": 3,
+   "serial": 86
+  },
+  {
+   "id": "sf-u-0087",
+   "maxAttempts": 2,
+   "concept": "lenses",
+   "pool": "lenses",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Goes through the list again each time its step doubles.",
+    "lines": [
+     "def passes(a, n):",
+     "    t = 0.0",
+     "    step = 1",
+     "    while step < n:",
+     "        for i in range(n):",
+     "            t = t + a[i]",
+     "        step = step * 2",
+     "    return t"
+    ]
+   },
+   "label": "Lenses",
+   "kind": "number",
+   "lens": "data",
+   "prompt": "For a very large n, which grows faster: the arithmetic, or the data it moves?",
+   "choices": [
+    {
+     "label": "The arithmetic"
+    },
+    {
+     "label": "The data it moves"
+    },
+    {
+     "label": "Both grow at the same rate"
+    }
+   ],
+   "answer": 2,
+   "explanation": "The steps grow as O(n log n) and the reads and writes as O(n log n). Each step keeps needing about as much data, so memory speed matters as much as the cores. Each pass reads the whole list again.",
+   "moral": "Every extra pass is another trip to memory.",
+   "difficulty": 3,
+   "serial": 87
+  },
+  {
+   "id": "sf-u-0088",
+   "maxAttempts": 2,
+   "concept": "lenses",
+   "pool": "lenses",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Works out running totals, starting over for each.",
+    "lines": [
+     "def totals(a, n):",
+     "    out = [0.0] * n",
+     "    for i in range(n):",
+     "        t = 0.0",
+     "        for j in range(i + 1):",
+     "            t = t + a[j]",
+     "        out[i] = t",
+     "    return out"
+    ]
+   },
+   "label": "Lenses",
+   "kind": "number",
+   "lens": "data",
+   "prompt": "For a very large n, which grows faster: the arithmetic, or the data it moves?",
+   "choices": [
+    {
+     "label": "The arithmetic"
+    },
+    {
+     "label": "The data it moves"
+    },
+    {
+     "label": "Both grow at the same rate"
+    }
+   ],
+   "answer": 2,
+   "explanation": "The steps grow as O(n²) and the reads and writes as O(n²). Each step keeps needing about as much data, so memory speed matters as much as the cores. Early items are read again for every later total.",
+   "moral": "Starting over moves the same data again and again.",
+   "difficulty": 3,
+   "serial": 88
+  },
+  {
+   "id": "sf-u-0089",
+   "maxAttempts": 2,
+   "concept": "communication",
+   "pool": "communication",
+   "level": 1,
+   "context": {
+    "kind": "program",
+    "text": "A game server sends 30 values of 32 bytes each to another machine. Each message takes 6 microseconds to start, plus 1 microsecond for every 8 bytes. A machine sends one message at a time, and messages between different pairs of machines can travel at once."
+   },
+   "label": "Messages",
+   "kind": "number",
+   "lens": "comm",
+   "prompt": "How long does it take to send them one value per message?",
+   "choices": [
+    {
+     "label": "126 µs"
+    },
+    {
+     "label": "180 µs"
+    },
+    {
+     "label": "300 µs"
+    },
+    {
+     "label": "600 µs"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Each message takes 6 + 32 ÷ 8 = 10 µs, and there are 30: 300 µs.",
+   "moral": "Pack before you post: the trip costs more than the cargo.",
+   "difficulty": 1,
+   "serial": 89
+  },
+  {
+   "id": "sf-u-0090",
+   "maxAttempts": 2,
+   "concept": "communication",
+   "pool": "communication",
+   "level": 1,
+   "context": {
+    "kind": "program",
+    "text": "One of 100 machines has a software update that all the others need. In each round, a machine that has it can send it to one other machine."
+   },
+   "label": "Spread",
+   "kind": "number",
+   "lens": "comm",
+   "prompt": "If every machine that has it sends in each round, how many rounds?",
+   "choices": [
+    {
+     "label": "6 rounds"
+    },
+    {
+     "label": "7 rounds"
+    },
+    {
+     "label": "14 rounds"
+    },
+    {
+     "label": "99 rounds"
+    }
+   ],
+   "answer": 1,
+   "explanation": "The number that have it doubles each round, so 7 rounds reach 128 machines, at least 100.",
+   "moral": "Let everyone who knows help tell the rest.",
+   "difficulty": 1,
+   "serial": 90
+  },
+  {
+   "id": "sf-u-0091",
+   "maxAttempts": 2,
+   "concept": "communication",
+   "pool": "communication",
+   "level": 2,
+   "context": {
+    "kind": "program",
+    "text": "A 60 by 60 grid is shared among 9 machines. In each step, a machine sends the values along its edges to its neighbors. It can be cut into 9 equal strips, or 9 equal squares."
+   },
+   "label": "Edges",
+   "kind": "number",
+   "lens": "comm",
+   "prompt": "Cut into strips, how many values does a machine in the middle send in each step?",
+   "choices": [
+    {
+     "label": "60 values"
+    },
+    {
+     "label": "80 values"
+    },
+    {
+     "label": "120 values"
+    },
+    {
+     "label": "240 values"
+    }
+   ],
+   "answer": 2,
+   "explanation": "It has a neighbor on each of its two long sides, and sends 60 values to each: 120. (Counted cell by cell.)",
+   "moral": "Cut the work so that the edges are short.",
+   "difficulty": 2,
+   "serial": 91
+  },
+  {
+   "id": "sf-u-0092",
+   "maxAttempts": 2,
+   "concept": "communication",
+   "pool": "communication",
+   "level": 2,
+   "context": {
+    "kind": "program",
+    "text": "A vote count: every one of 40 machines sends one message to every other machine."
+   },
+   "label": "Messages",
+   "kind": "number",
+   "lens": "comm",
+   "prompt": "With 80 machines instead, how many messages?",
+   "choices": [
+    {
+     "label": "About twice as many"
+    },
+    {
+     "label": "About four times as many"
+    },
+    {
+     "label": "About eight times as many"
+    },
+    {
+     "label": "The same number"
+    }
+   ],
+   "answer": 1,
+   "explanation": "80 × 79 = 6320, which is 4.05 times 1560.",
+   "moral": "Everyone talking to everyone grows as the square.",
+   "difficulty": 2,
+   "serial": 92
+  },
+  {
+   "id": "sf-u-0093",
+   "maxAttempts": 2,
+   "concept": "communication",
+   "pool": "communication",
+   "level": 3,
+   "context": {
+    "kind": "program",
+    "text": "A traffic model takes 256 seconds on one machine. On m machines the work is shared evenly, but talking to each other adds 4 seconds for every machine."
+   },
+   "label": "Scaling",
+   "kind": "number",
+   "lens": "comm",
+   "prompt": "How long does it take on 16 machines?",
+   "choices": [
+    {
+     "label": "16 seconds"
+    },
+    {
+     "label": "80 seconds"
+    },
+    {
+     "label": "84 seconds"
+    },
+    {
+     "label": "160 seconds"
+    }
+   ],
+   "answer": 1,
+   "explanation": "256 ÷ 16 = 16 seconds of work, plus 16 × 4 = 64 of talking: 80.",
+   "moral": "Past some point, adding machines adds only conversation.",
+   "difficulty": 3,
+   "serial": 93
+  },
+  {
+   "id": "sf-u-0094",
+   "maxAttempts": 2,
+   "concept": "communication",
+   "pool": "communication",
+   "level": 3,
+   "context": {
+    "kind": "program",
+    "text": "In each step a machine computes 500 cells, 50 cells per microsecond, then sends 50 values of 8 bytes to each of two neighbors, one after the other. Each message takes 5 microseconds to start, plus 1 microsecond for every 40 bytes. A machine sends one message at a time, and messages between different pairs of machines can travel at once."
+   },
+   "label": "Cost",
+   "kind": "number",
+   "lens": "comm",
+   "prompt": "About what share of each step is spent on messages?",
+   "choices": [
+    {
+     "label": "25%"
+    },
+    {
+     "label": "38%"
+    },
+    {
+     "label": "75%"
+    },
+    {
+     "label": "90%"
+    }
+   ],
+   "answer": 2,
+   "explanation": "30 ÷ (30 + 10) is about 75%.",
+   "moral": "Measure the talking before blaming the computing.",
+   "difficulty": 3,
+   "serial": 94
+  },
+  {
+   "id": "sf-u-0095",
+   "maxAttempts": 2,
+   "concept": "cache",
+   "pool": "cache",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Adds up a list of n numbers.",
+    "lines": [
+     "def total(a, n):",
+     "    t = 0.0",
+     "    for i in range(n):",
+     "        t = t + a[i]",
+     "    return t"
+    ],
+    "note": "n is 1600. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 16 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+   },
+   "label": "Cache",
+   "kind": "number",
+   "lens": "cache",
+   "prompt": "How many fetches does it make?",
+   "choices": [
+    {
+     "label": "100 fetches"
+    },
+    {
+     "label": "200 fetches"
+    },
+    {
+     "label": "400 fetches"
+    },
+    {
+     "label": "1,600 fetches"
+    }
+   ],
+   "answer": 1,
+   "explanation": "A line serves 8 reads. Run through the simulated cache: 1,600 accesses, 200 fetches.",
+   "moral": "Neighbors travel together. Use them together.",
+   "difficulty": 1,
+   "serial": 95
+  },
+  {
+   "id": "sf-u-0096",
+   "maxAttempts": 2,
+   "concept": "cache",
+   "pool": "cache",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Adds up an n by n table, row by row. Each row is stored together.",
+    "lines": [
+     "def by_rows(a, n):",
+     "    t = 0.0",
+     "    for i in range(n):",
+     "        for j in range(n):",
+     "            t = t + a[i * n + j]",
+     "    return t"
+    ],
+    "note": "n is 48. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 16 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+   },
+   "label": "Cache",
+   "kind": "number",
+   "lens": "cache",
+   "prompt": "How many fetches does it make?",
+   "choices": [
+    {
+     "label": "144 fetches"
+    },
+    {
+     "label": "288 fetches"
+    },
+    {
+     "label": "576 fetches"
+    },
+    {
+     "label": "2,304 fetches"
+    }
+   ],
+   "answer": 1,
+   "explanation": "Along a row, 8 neighbors share a line. Run through the simulated cache: 2,304 accesses, 288 fetches.",
+   "moral": "Walk along the rows you stored.",
+   "difficulty": 2,
+   "serial": 96
+  },
+  {
+   "id": "sf-u-0097",
+   "maxAttempts": 2,
+   "concept": "cache",
+   "pool": "cache",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "The first numbers of all records are kept in a list of their own.",
+    "lines": [
+     "def from_own_list(a, n):",
+     "    t = 0.0",
+     "    for i in range(n):",
+     "        t = t + a[i]",
+     "    return t"
+    ],
+    "note": "n is 400. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 8 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+   },
+   "label": "Cache",
+   "kind": "number",
+   "lens": "cache",
+   "prompt": "How many fetches does it make?",
+   "choices": [
+    {
+     "label": "25 fetches"
+    },
+    {
+     "label": "50 fetches"
+    },
+    {
+     "label": "100 fetches"
+    },
+    {
+     "label": "400 fetches"
+    }
+   ],
+   "answer": 1,
+   "explanation": "Eight wanted numbers share each line. Run through the simulated cache: 400 accesses, 50 fetches.",
+   "moral": "Store together what is used together.",
+   "difficulty": 2,
+   "serial": 97
+  },
+  {
+   "id": "sf-u-0098",
+   "maxAttempts": 2,
+   "concept": "cache",
+   "pool": "cache",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Goes through the whole list four times.",
+    "lines": [
+     "def whole(a, n):",
+     "    t = 0.0",
+     "    for p in range(4):",
+     "        for i in range(n):",
+     "            t = t + a[i]",
+     "    return t"
+    ],
+    "note": "n is 128. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 32 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+   },
+   "label": "Cache",
+   "kind": "number",
+   "lens": "cache",
+   "prompt": "How many fetches does it make?",
+   "choices": [
+    {
+     "label": "16 fetches"
+    },
+    {
+     "label": "32 fetches"
+    },
+    {
+     "label": "64 fetches"
+    },
+    {
+     "label": "128 fetches"
+    }
+   ],
+   "answer": 0,
+   "explanation": "The list is 16 lines and fits, so only the first pass fetches. Run through the simulated cache: 512 accesses, 16 fetches.",
+   "moral": "It fits or it does not: that is the cliff.",
+   "difficulty": 3,
+   "serial": 98
+  },
+  {
+   "id": "sf-u-0099",
+   "maxAttempts": 2,
+   "concept": "cache",
+   "pool": "cache",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Goes through a list forward, then backward.",
+    "lines": [
+     "def there_and_back(a, n):",
+     "    t = 0.0",
+     "    for i in range(n):",
+     "        t = t + a[i]",
+     "    for i in range(n):",
+     "        t = t + a[n - 1 - i]",
+     "    return t"
+    ],
+    "note": "n is 400. Memory arrives in lines of 8 numbers. The cache is empty at the start, holds 16 lines, and when it is full drops the line used longest ago. Each list starts on a new line. A fetch is a line brought in from memory."
+   },
+   "label": "Cache",
+   "kind": "number",
+   "lens": "cache",
+   "prompt": "How many fetches does it make?",
+   "choices": [
+    {
+     "label": "50 fetches"
+    },
+    {
+     "label": "66 fetches"
+    },
+    {
+     "label": "84 fetches"
+    },
+    {
+     "label": "100 fetches"
+    }
+   ],
+   "answer": 2,
+   "explanation": "The last 16 lines are still there for the way back. Run through the simulated cache: 800 accesses, 84 fetches.",
+   "moral": "What you used last is the cheapest to use next.",
+   "difficulty": 3,
+   "serial": 99
   }
  ]
 };
