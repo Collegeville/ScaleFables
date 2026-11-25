@@ -8,5 +8,6 @@
 'use strict';
 const POOLS = [
   require('./data-movement.js'),
+  require('./lenses.js'),
 ];
 module.exports = { POOLS };

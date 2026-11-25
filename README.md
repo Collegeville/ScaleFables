@@ -35,6 +35,7 @@ Each explanation quotes the measurement, for example "n = 64 took 132 steps, n =
 Later material comes in **pools**, one file each in `tools/pools/`. A pool adds whole weeks of daily puzzles after the ones before it, plus Unlimited puzzles at the end of that list, so adding a pool never changes an earlier puzzle (`test/fixtures/bank-v1.json` pins the first edition). Pools so far:
 
 1. **Data movement:** bytes moved for each arithmetic step, whether the arithmetic or the memory is the limit, when more cores stop helping, and versions that move less data. Reads, writes and arithmetic are counted by running each loop with instrumented lists; the rest is worked out exactly from those counts and the machine each puzzle describes (no caches).
+2. **All three lenses:** how the steps, the memory held and the data moved each grow, for the same code, and which grows fastest. All three are measured.
 
 ## Phases
 

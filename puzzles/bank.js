@@ -6346,6 +6346,1530 @@ window.SCALEFABLES_BANK = {
    "date": "2027-01-17",
    "level": "capstone",
    "serial": 56
+  },
+  {
+   "id": "sf-d-0057",
+   "parts": [
+    {
+     "id": "sf-d-0057a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up a list.",
+      "lines": [
+       "def add_up(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i]",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how does the number of steps grow?",
+     "choices": [
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "One step for each item. That is O(n). Measured: n = 64 took 132 steps, n = 1,024 took 2,052 (×16 for ×16 the input)."
+    },
+    {
+     "id": "sf-d-0057b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up a list.",
+      "lines": [
+       "def add_up(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i]",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "curve",
+     "lens": "data",
+     "prompt": "As n grows, how does the number of list items it reads and writes grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Each item is read once. That is O(n). Measured: n = 64 took 64 reads and writes, n = 1,024 took 1,024 (×16 for ×16 the input).",
+     "moral": "One pass, one answer: the three lenses can agree."
+    }
+   ],
+   "difficulty": 1.4,
+   "difficultyInputs": {
+    "level": 1,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "lenses"
+   ],
+   "capstone": false,
+   "pool": "lenses",
+   "date": "2027-01-18",
+   "level": 1,
+   "serial": 57
+  },
+  {
+   "id": "sf-d-0058",
+   "parts": [
+    {
+     "id": "sf-d-0058a",
+     "context": {
+      "kind": "code",
+      "title": "Makes a reversed copy of a list.",
+      "lines": [
+       "def flipped(a, n):",
+       "    out = [0.0] * n",
+       "    for i in range(n):",
+       "        out[i] = a[n - 1 - i]",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how does the number of steps grow?",
+     "choices": [
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "One step for each item. That is O(n). Measured: n = 64 took 132 steps, n = 1,024 took 2,052 (×16 for ×16 the input)."
+    },
+    {
+     "id": "sf-d-0058b",
+     "context": {
+      "kind": "code",
+      "title": "Makes a reversed copy of a list.",
+      "lines": [
+       "def flipped(a, n):",
+       "    out = [0.0] * n",
+       "    for i in range(n):",
+       "        out[i] = a[n - 1 - i]",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Memory",
+     "kind": "curve",
+     "lens": "memory",
+     "prompt": "As n grows, how does the extra memory it holds grow?",
+     "choices": [
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "A second list of n items. That is O(n). Measured: n = 1,000 took 8,028 bytes, n = 16,000 took 128,028 (×16 for ×16 the input).",
+     "moral": "A copy costs time, space and traffic."
+    }
+   ],
+   "difficulty": 2.4,
+   "difficultyInputs": {
+    "level": 2,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "lenses"
+   ],
+   "capstone": false,
+   "pool": "lenses",
+   "date": "2027-01-19",
+   "level": 2,
+   "serial": 58
+  },
+  {
+   "id": "sf-d-0059",
+   "parts": [
+    {
+     "id": "sf-d-0059a",
+     "context": {
+      "kind": "code",
+      "title": "Works on each item for n steps.",
+      "lines": [
+       "def polish(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        x = a[i]",
+       "        y = 1.0",
+       "        for k in range(n):",
+       "            y = y * 0.5 + 0.25",
+       "        t = t + x * y",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "curve",
+     "lens": "data",
+     "prompt": "As n grows, how does the number of list items it reads and writes grow?",
+     "choices": [
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Each item is read once, then worked on without going back to memory. That is O(n). Measured: n = 32 took 32 reads and writes, n = 256 took 256 (×8.0 for ×8 the input)."
+    },
+    {
+     "id": "sf-d-0059b",
+     "context": {
+      "kind": "code",
+      "title": "Works on each item for n steps.",
+      "lines": [
+       "def polish(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        x = a[i]",
+       "        y = 1.0",
+       "        for k in range(n):",
+       "            y = y * 0.5 + 0.25",
+       "        t = t + x * y",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Lenses",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "For a very large n, which grows faster: the arithmetic, or the data it moves?",
+     "choices": [
+      {
+       "label": "The arithmetic"
+      },
+      {
+       "label": "The data it moves"
+      },
+      {
+       "label": "Both grow at the same rate"
+      }
+     ],
+     "answer": 0,
+     "explanation": "The steps grow as O(n²) and the reads and writes as O(n). It works longer and longer on each item it fetches, so fast cores pay off. Each item is read once, then worked on without going back to memory.",
+     "moral": "Plenty of arithmetic on little data is work that cores love."
+    }
+   ],
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "lenses"
+   ],
+   "capstone": false,
+   "pool": "lenses",
+   "date": "2027-01-20",
+   "level": 3,
+   "serial": 59
+  },
+  {
+   "id": "sf-d-0060",
+   "parts": [
+    {
+     "id": "sf-d-0060a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up each row of an n by n table.",
+      "lines": [
+       "def row_sums(a, n):",
+       "    out = [0.0] * n",
+       "    for i in range(n):",
+       "        t = 0.0",
+       "        for j in range(n):",
+       "            t = t + a[i * n + j]",
+       "        out[i] = t",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Memory",
+     "kind": "curve",
+     "lens": "memory",
+     "prompt": "As n grows, how does the extra memory it holds grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      }
+     ],
+     "answer": 3,
+     "explanation": "One sum for each of the n rows. That is O(n). Measured: n = 256 took 6,008 bytes, n = 2,048 took 63,240 (×11 for ×8 the input)."
+    },
+    {
+     "id": "sf-d-0060b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up each row of an n by n table.",
+      "lines": [
+       "def row_sums(a, n):",
+       "    out = [0.0] * n",
+       "    for i in range(n):",
+       "        t = 0.0",
+       "        for j in range(n):",
+       "            t = t + a[i * n + j]",
+       "        out[i] = t",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "curve",
+     "lens": "data",
+     "prompt": "As n grows, how does the number of list items it reads and writes grow?",
+     "choices": [
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "All n × n entries are read. That is O(n²). Measured: n = 32 took 1,056 reads and writes, n = 256 took 65,792 (×62 for ×8 the input).",
+     "moral": "A small answer can take a lot of reading."
+    }
+   ],
+   "difficulty": 4.4,
+   "difficultyInputs": {
+    "level": 4,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "lenses"
+   ],
+   "capstone": false,
+   "pool": "lenses",
+   "date": "2027-01-21",
+   "level": 4,
+   "serial": 60
+  },
+  {
+   "id": "sf-d-0061",
+   "parts": [
+    {
+     "id": "sf-d-0061a",
+     "context": {
+      "kind": "code",
+      "title": "Goes through the list again each time its step doubles.",
+      "lines": [
+       "def passes(a, n):",
+       "    t = 0.0",
+       "    step = 1",
+       "    while step < n:",
+       "        for i in range(n):",
+       "            t = t + a[i]",
+       "        step = step * 2",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how does the number of steps grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "About log n passes of n steps. That is O(n log n). Measured: n = 64 took 791 steps, n = 1,024 took 20,515 (×26 for ×16 the input)."
+    },
+    {
+     "id": "sf-d-0061b",
+     "context": {
+      "kind": "code",
+      "title": "Goes through the list again each time its step doubles.",
+      "lines": [
+       "def passes(a, n):",
+       "    t = 0.0",
+       "    step = 1",
+       "    while step < n:",
+       "        for i in range(n):",
+       "            t = t + a[i]",
+       "        step = step * 2",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "curve",
+     "lens": "data",
+     "prompt": "As n grows, how does the number of list items it reads and writes grow?",
+     "choices": [
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Each pass reads the whole list again. That is O(n log n). Measured: n = 64 took 384 reads and writes, n = 1,024 took 10,240 (×27 for ×16 the input).",
+     "moral": "Every extra pass is another trip to memory."
+    }
+   ],
+   "difficulty": 5.4,
+   "difficultyInputs": {
+    "level": 5,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "lenses"
+   ],
+   "capstone": false,
+   "pool": "lenses",
+   "date": "2027-01-22",
+   "level": 5,
+   "serial": 61
+  },
+  {
+   "id": "sf-d-0062",
+   "parts": [
+    {
+     "id": "sf-d-0062a",
+     "context": {
+      "kind": "code",
+      "title": "Works on each item for n times n steps.",
+      "lines": [
+       "def deep(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        x = a[i]",
+       "        for j in range(n):",
+       "            for k in range(n):",
+       "                x = x * 0.5 + 1.0",
+       "        t = t + x",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how does the number of steps grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "n × n steps for each of n items. That is O(n³). Measured: n = 8 took 1,188 steps, n = 48 took 225,988 (×190 for ×6 the input)."
+    },
+    {
+     "id": "sf-d-0062b",
+     "context": {
+      "kind": "code",
+      "title": "Works on each item for n times n steps.",
+      "lines": [
+       "def deep(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        x = a[i]",
+       "        for j in range(n):",
+       "            for k in range(n):",
+       "                x = x * 0.5 + 1.0",
+       "        t = t + x",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Lenses",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "For a very large n, which grows faster: the arithmetic, or the data it moves?",
+     "choices": [
+      {
+       "label": "The arithmetic"
+      },
+      {
+       "label": "The data it moves"
+      },
+      {
+       "label": "Both grow at the same rate"
+      }
+     ],
+     "answer": 0,
+     "explanation": "The steps grow as O(n³) and the reads and writes as O(n). It works longer and longer on each item it fetches, so fast cores pay off. Each item is read once.",
+     "moral": "When arithmetic outgrows data, faster cores are the answer."
+    }
+   ],
+   "difficulty": 6.4,
+   "difficultyInputs": {
+    "level": 6,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "lenses"
+   ],
+   "capstone": false,
+   "pool": "lenses",
+   "date": "2027-01-23",
+   "level": 6,
+   "serial": 62
+  },
+  {
+   "id": "sf-d-0063",
+   "parts": [
+    {
+     "id": "sf-d-0063a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the products of all pairs.",
+      "lines": [
+       "def all_products(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            t = t + a[i] * a[j]",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how does the number of steps grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "n steps for each of n items. That is O(n²). Measured: n = 32 took 2,116 steps, n = 256 took 131,588 (×62 for ×8 the input)."
+    },
+    {
+     "id": "sf-d-0063b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the products of all pairs.",
+      "lines": [
+       "def all_products(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            t = t + a[i] * a[j]",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Memory",
+     "kind": "curve",
+     "lens": "memory",
+     "prompt": "As n grows, how does the extra memory it holds grow?",
+     "choices": [
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      }
+     ],
+     "answer": 3,
+     "explanation": "One running total. That is O(1). Measured: never more than 2 KB extra, from n = 32 to n = 256."
+    },
+    {
+     "id": "sf-d-0063c",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the products of all pairs.",
+      "lines": [
+       "def all_products(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            t = t + a[i] * a[j]",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "curve",
+     "lens": "data",
+     "prompt": "As n grows, how does the number of list items it reads and writes grow?",
+     "choices": [
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Every one of the n × n steps reads from the list again. That is O(n²). Measured: n = 32 took 2,048 reads and writes, n = 256 took 131,072 (×64 for ×8 the input).",
+     "moral": "Holding little is not the same as moving little."
+    }
+   ],
+   "difficulty": 8.6,
+   "difficultyInputs": {
+    "level": 8,
+    "lenses": 3,
+    "parallel": 0,
+    "questions": 3,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "lenses"
+   ],
+   "capstone": true,
+   "pool": "lenses",
+   "date": "2027-01-24",
+   "level": "capstone",
+   "serial": 63
+  },
+  {
+   "id": "sf-d-0064",
+   "parts": [
+    {
+     "id": "sf-d-0064a",
+     "context": {
+      "kind": "code",
+      "title": "Repeats a formula n times on one number.",
+      "lines": [
+       "def settle(a, n):",
+       "    x = a[0]",
+       "    for i in range(n):",
+       "        x = x * 0.5 + 1.0",
+       "    return x"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how does the number of steps grow?",
+     "choices": [
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "One step for each repeat. That is O(n). Measured: n = 64 took 132 steps, n = 1,024 took 2,052 (×16 for ×16 the input)."
+    },
+    {
+     "id": "sf-d-0064b",
+     "context": {
+      "kind": "code",
+      "title": "Repeats a formula n times on one number.",
+      "lines": [
+       "def settle(a, n):",
+       "    x = a[0]",
+       "    for i in range(n):",
+       "        x = x * 0.5 + 1.0",
+       "    return x"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "curve",
+     "lens": "data",
+     "prompt": "As n grows, how does the number of list items it reads and writes grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      }
+     ],
+     "answer": 3,
+     "explanation": "One item is read at the start; after that nothing moves. That is O(1). Measured: 1 reads and writes, from n = 64 to n = 1,024.",
+     "moral": "A loop can be long and never touch memory."
+    }
+   ],
+   "difficulty": 1.4,
+   "difficultyInputs": {
+    "level": 1,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "lenses"
+   ],
+   "capstone": false,
+   "pool": "lenses",
+   "date": "2027-01-25",
+   "level": 1,
+   "serial": 64
+  },
+  {
+   "id": "sf-d-0065",
+   "parts": [
+    {
+     "id": "sf-d-0065a",
+     "context": {
+      "kind": "code",
+      "title": "Adds the first item to the last.",
+      "lines": [
+       "def ends(a, n):",
+       "    return a[0] + a[n - 1]"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how does the number of steps grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "One step, whatever n is. That is O(1). Measured: 2 steps, from n = 64 to n = 1,024."
+    },
+    {
+     "id": "sf-d-0065b",
+     "context": {
+      "kind": "code",
+      "title": "Adds the first item to the last.",
+      "lines": [
+       "def ends(a, n):",
+       "    return a[0] + a[n - 1]"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "curve",
+     "lens": "data",
+     "prompt": "As n grows, how does the number of list items it reads and writes grow?",
+     "choices": [
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Two reads, whatever n is. That is O(1). Measured: 2 reads and writes, from n = 64 to n = 1,024.",
+     "moral": "Some questions are the same size whatever the data."
+    }
+   ],
+   "difficulty": 2.4,
+   "difficultyInputs": {
+    "level": 2,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "lenses"
+   ],
+   "capstone": false,
+   "pool": "lenses",
+   "date": "2027-01-26",
+   "level": 2,
+   "serial": 65
+  },
+  {
+   "id": "sf-d-0066",
+   "parts": [
+    {
+     "id": "sf-d-0066a",
+     "context": {
+      "kind": "code",
+      "title": "Finds a value in a sorted list.",
+      "lines": [
+       "def find(a, n, want=0.5):",
+       "    lo = 0",
+       "    hi = n",
+       "    while hi - lo > 1:",
+       "        mid = (lo + hi) // 2",
+       "        if a[mid] > want:",
+       "            hi = mid",
+       "        else:",
+       "            lo = mid",
+       "    return lo"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how does the number of steps grow?",
+     "choices": [
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Each step halves what is left. That is O(log n). Measured: n = 64 took 29 steps, n = 1,024 took 45 (×1.6 for ×16 the input)."
+    },
+    {
+     "id": "sf-d-0066b",
+     "context": {
+      "kind": "code",
+      "title": "Finds a value in a sorted list.",
+      "lines": [
+       "def find(a, n, want=0.5):",
+       "    lo = 0",
+       "    hi = n",
+       "    while hi - lo > 1:",
+       "        mid = (lo + hi) // 2",
+       "        if a[mid] > want:",
+       "            hi = mid",
+       "        else:",
+       "            lo = mid",
+       "    return lo"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "curve",
+     "lens": "data",
+     "prompt": "As n grows, how does the number of list items it reads and writes grow?",
+     "choices": [
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "It reads one item each time it halves the list, and never the rest. That is O(log n). Measured: n = 64 took 6 reads and writes, n = 1,024 took 10 (×1.7 for ×16 the input).",
+     "moral": "Data you never touch costs nothing to move."
+    }
+   ],
+   "difficulty": 3.4,
+   "difficultyInputs": {
+    "level": 3,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "lenses"
+   ],
+   "capstone": false,
+   "pool": "lenses",
+   "date": "2027-01-27",
+   "level": 3,
+   "serial": 66
+  },
+  {
+   "id": "sf-d-0067",
+   "parts": [
+    {
+     "id": "sf-d-0067a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up each row of an n by n table.",
+      "lines": [
+       "def row_sums(a, n):",
+       "    out = [0.0] * n",
+       "    for i in range(n):",
+       "        t = 0.0",
+       "        for j in range(n):",
+       "            t = t + a[i * n + j]",
+       "        out[i] = t",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how does the number of steps grow?",
+     "choices": [
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      }
+     ],
+     "answer": 3,
+     "explanation": "n steps for each of n rows. That is O(n²). Measured: n = 32 took 2,180 steps, n = 256 took 132,100 (×61 for ×8 the input)."
+    },
+    {
+     "id": "sf-d-0067b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up each row of an n by n table.",
+      "lines": [
+       "def row_sums(a, n):",
+       "    out = [0.0] * n",
+       "    for i in range(n):",
+       "        t = 0.0",
+       "        for j in range(n):",
+       "            t = t + a[i * n + j]",
+       "        out[i] = t",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Lenses",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "For a very large n, which grows faster: the arithmetic, or the data it moves?",
+     "choices": [
+      {
+       "label": "The arithmetic"
+      },
+      {
+       "label": "The data it moves"
+      },
+      {
+       "label": "Both grow at the same rate"
+      }
+     ],
+     "answer": 2,
+     "explanation": "The steps grow as O(n²) and the reads and writes as O(n²). Each step keeps needing about as much data, so memory speed matters as much as the cores. All n × n entries are read.",
+     "moral": "A small answer can take a lot of reading."
+    }
+   ],
+   "difficulty": 4.4,
+   "difficultyInputs": {
+    "level": 4,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "lenses"
+   ],
+   "capstone": false,
+   "pool": "lenses",
+   "date": "2027-01-28",
+   "level": 4,
+   "serial": 67
+  },
+  {
+   "id": "sf-d-0068",
+   "parts": [
+    {
+     "id": "sf-d-0068a",
+     "context": {
+      "kind": "code",
+      "title": "Works on each item for n times n steps.",
+      "lines": [
+       "def deep(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        x = a[i]",
+       "        for j in range(n):",
+       "            for k in range(n):",
+       "                x = x * 0.5 + 1.0",
+       "        t = t + x",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Memory",
+     "kind": "curve",
+     "lens": "memory",
+     "prompt": "As n grows, how does the extra memory it holds grow?",
+     "choices": [
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Two numbers, whatever n is. That is O(1). Measured: never more than 2 KB extra, from n = 8 to n = 48."
+    },
+    {
+     "id": "sf-d-0068b",
+     "context": {
+      "kind": "code",
+      "title": "Works on each item for n times n steps.",
+      "lines": [
+       "def deep(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        x = a[i]",
+       "        for j in range(n):",
+       "            for k in range(n):",
+       "                x = x * 0.5 + 1.0",
+       "        t = t + x",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "curve",
+     "lens": "data",
+     "prompt": "As n grows, how does the number of list items it reads and writes grow?",
+     "choices": [
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Each item is read once. That is O(n). Measured: n = 8 took 8 reads and writes, n = 48 took 48 (×6.0 for ×6 the input).",
+     "moral": "When arithmetic outgrows data, faster cores are the answer."
+    }
+   ],
+   "difficulty": 5.4,
+   "difficultyInputs": {
+    "level": 5,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "lenses"
+   ],
+   "capstone": false,
+   "pool": "lenses",
+   "date": "2027-01-29",
+   "level": 5,
+   "serial": 68
+  },
+  {
+   "id": "sf-d-0069",
+   "parts": [
+    {
+     "id": "sf-d-0069a",
+     "context": {
+      "kind": "code",
+      "title": "Makes an n by n multiplication table.",
+      "lines": [
+       "def times_table(a, n):",
+       "    out = [0.0] * (n * n)",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            out[i * n + j] = float(i * j)",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how does the number of steps grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "n steps for each of n rows. That is O(n²). Measured: n = 32 took 2,116 steps, n = 256 took 131,588 (×62 for ×8 the input)."
+    },
+    {
+     "id": "sf-d-0069b",
+     "context": {
+      "kind": "code",
+      "title": "Makes an n by n multiplication table.",
+      "lines": [
+       "def times_table(a, n):",
+       "    out = [0.0] * (n * n)",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            out[i * n + j] = float(i * j)",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Lenses",
+     "kind": "number",
+     "lens": "data",
+     "prompt": "For a very large n, which grows faster: the arithmetic, or the data it moves?",
+     "choices": [
+      {
+       "label": "The arithmetic"
+      },
+      {
+       "label": "The data it moves"
+      },
+      {
+       "label": "Both grow at the same rate"
+      }
+     ],
+     "answer": 2,
+     "explanation": "The steps grow as O(n²) and the reads and writes as O(n²). Each step keeps needing about as much data, so memory speed matters as much as the cores. Every entry is written.",
+     "moral": "A table of every pair is n squared three times over."
+    }
+   ],
+   "difficulty": 6.4,
+   "difficultyInputs": {
+    "level": 6,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "lenses"
+   ],
+   "capstone": false,
+   "pool": "lenses",
+   "date": "2027-01-30",
+   "level": 6,
+   "serial": 69
+  },
+  {
+   "id": "sf-d-0070",
+   "parts": [
+    {
+     "id": "sf-d-0070a",
+     "context": {
+      "kind": "code",
+      "title": "Works out running totals, starting over for each.",
+      "lines": [
+       "def totals(a, n):",
+       "    out = [0.0] * n",
+       "    for i in range(n):",
+       "        t = 0.0",
+       "        for j in range(i + 1):",
+       "            t = t + a[j]",
+       "        out[i] = t",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how does the number of steps grow?",
+     "choices": [
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      }
+     ],
+     "answer": 3,
+     "explanation": "On average n ÷ 2 steps for each of n totals. That is O(n²). Measured: n = 32 took 1,188 steps, n = 256 took 66,820 (×56 for ×8 the input)."
+    },
+    {
+     "id": "sf-d-0070b",
+     "context": {
+      "kind": "code",
+      "title": "Works out running totals, starting over for each.",
+      "lines": [
+       "def totals(a, n):",
+       "    out = [0.0] * n",
+       "    for i in range(n):",
+       "        t = 0.0",
+       "        for j in range(i + 1):",
+       "            t = t + a[j]",
+       "        out[i] = t",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Memory",
+     "kind": "curve",
+     "lens": "memory",
+     "prompt": "As n grows, how does the extra memory it holds grow?",
+     "choices": [
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      }
+     ],
+     "answer": 3,
+     "explanation": "One total for each item. That is O(n). Measured: n = 256 took 5,976 bytes, n = 2,048 took 63,264 (×11 for ×8 the input)."
+    },
+    {
+     "id": "sf-d-0070c",
+     "context": {
+      "kind": "code",
+      "title": "Works out running totals, starting over for each.",
+      "lines": [
+       "def totals(a, n):",
+       "    out = [0.0] * n",
+       "    for i in range(n):",
+       "        t = 0.0",
+       "        for j in range(i + 1):",
+       "            t = t + a[j]",
+       "        out[i] = t",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Data",
+     "kind": "curve",
+     "lens": "data",
+     "prompt": "As n grows, how does the number of list items it reads and writes grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Early items are read again for every later total. That is O(n²). Measured: n = 32 took 560 reads and writes, n = 256 took 33,152 (×59 for ×8 the input).",
+     "moral": "Starting over moves the same data again and again."
+    }
+   ],
+   "difficulty": 8.6,
+   "difficultyInputs": {
+    "level": 8,
+    "lenses": 3,
+    "parallel": 0,
+    "questions": 3,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "lenses"
+   ],
+   "capstone": true,
+   "pool": "lenses",
+   "date": "2027-01-31",
+   "level": "capstone",
+   "serial": 70
   }
  ],
  "unlimited": [
@@ -10117,6 +11641,784 @@ window.SCALEFABLES_BANK = {
    "moral": "Cores share the road to memory.",
    "difficulty": 3,
    "serial": 70
+  },
+  {
+   "id": "sf-u-0071",
+   "maxAttempts": 2,
+   "concept": "lenses",
+   "pool": "lenses",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Adds up a list.",
+    "lines": [
+     "def add_up(a, n):",
+     "    t = 0.0",
+     "    for i in range(n):",
+     "        t = t + a[i]",
+     "    return t"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory it holds grow?",
+   "choices": [
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    },
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "1",
+     "label": "O(1)"
+    }
+   ],
+   "answer": 3,
+   "explanation": "One running total. That is O(1). Measured: never more than 2 KB extra, from n = 1,000 to n = 16,000.",
+   "moral": "One pass, one answer: the three lenses can agree.",
+   "difficulty": 1,
+   "serial": 71
+  },
+  {
+   "id": "sf-u-0072",
+   "maxAttempts": 2,
+   "concept": "lenses",
+   "pool": "lenses",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Finds a value in a sorted list.",
+    "lines": [
+     "def find(a, n, want=0.5):",
+     "    lo = 0",
+     "    hi = n",
+     "    while hi - lo > 1:",
+     "        mid = (lo + hi) // 2",
+     "        if a[mid] > want:",
+     "            hi = mid",
+     "        else:",
+     "            lo = mid",
+     "    return lo"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory it holds grow?",
+   "choices": [
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    },
+    {
+     "cls": "1",
+     "label": "O(1)"
+    }
+   ],
+   "answer": 3,
+   "explanation": "A few numbers, whatever n is. That is O(1). Measured: never more than 2 KB extra, from n = 1,000 to n = 16,000.",
+   "moral": "Data you never touch costs nothing to move.",
+   "difficulty": 1,
+   "serial": 72
+  },
+  {
+   "id": "sf-u-0073",
+   "maxAttempts": 2,
+   "concept": "lenses",
+   "pool": "lenses",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Works on each item for n steps.",
+    "lines": [
+     "def polish(a, n):",
+     "    t = 0.0",
+     "    for i in range(n):",
+     "        x = a[i]",
+     "        y = 1.0",
+     "        for k in range(n):",
+     "            y = y * 0.5 + 0.25",
+     "        t = t + x * y",
+     "    return t"
+    ]
+   },
+   "label": "Big-O",
+   "kind": "curve",
+   "lens": "compute",
+   "prompt": "As n grows, how does the number of steps grow?",
+   "choices": [
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "n^2",
+     "label": "O(n²)"
+    },
+    {
+     "cls": "n^3",
+     "label": "O(n³)"
+    }
+   ],
+   "answer": 2,
+   "explanation": "n steps for each of n items. That is O(n²). Measured: n = 32 took 2,212 steps, n = 256 took 132,356 (×60 for ×8 the input).",
+   "moral": "Plenty of arithmetic on little data is work that cores love.",
+   "difficulty": 1,
+   "serial": 73
+  },
+  {
+   "id": "sf-u-0074",
+   "maxAttempts": 2,
+   "concept": "lenses",
+   "pool": "lenses",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Works on each item for n steps.",
+    "lines": [
+     "def polish(a, n):",
+     "    t = 0.0",
+     "    for i in range(n):",
+     "        x = a[i]",
+     "        y = 1.0",
+     "        for k in range(n):",
+     "            y = y * 0.5 + 0.25",
+     "        t = t + x * y",
+     "    return t"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory it holds grow?",
+   "choices": [
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "1",
+     "label": "O(1)"
+    }
+   ],
+   "answer": 3,
+   "explanation": "Three numbers, whatever n is. That is O(1). Measured: never more than 2 KB extra, from n = 32 to n = 256.",
+   "moral": "Plenty of arithmetic on little data is work that cores love.",
+   "difficulty": 1,
+   "serial": 74
+  },
+  {
+   "id": "sf-u-0075",
+   "maxAttempts": 2,
+   "concept": "lenses",
+   "pool": "lenses",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Makes an n by n multiplication table.",
+    "lines": [
+     "def times_table(a, n):",
+     "    out = [0.0] * (n * n)",
+     "    for i in range(n):",
+     "        for j in range(n):",
+     "            out[i * n + j] = float(i * j)",
+     "    return out"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory it holds grow?",
+   "choices": [
+    {
+     "cls": "n^2",
+     "label": "O(n²)"
+    },
+    {
+     "cls": "n^3",
+     "label": "O(n³)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "n",
+     "label": "O(n)"
+    }
+   ],
+   "answer": 0,
+   "explanation": "n × n numbers are kept. That is O(n²). Measured: n = 32 took 30,512 bytes, n = 256 took 2,094,752 (×69 for ×8 the input).",
+   "moral": "A table of every pair is n squared three times over.",
+   "difficulty": 1,
+   "serial": 75
+  },
+  {
+   "id": "sf-u-0076",
+   "maxAttempts": 2,
+   "concept": "lenses",
+   "pool": "lenses",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Repeats a formula n times on one number.",
+    "lines": [
+     "def settle(a, n):",
+     "    x = a[0]",
+     "    for i in range(n):",
+     "        x = x * 0.5 + 1.0",
+     "    return x"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory it holds grow?",
+   "choices": [
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    },
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "1",
+     "label": "O(1)"
+    }
+   ],
+   "answer": 3,
+   "explanation": "One number. That is O(1). Measured: never more than 2 KB extra, from n = 1,000 to n = 16,000.",
+   "moral": "A loop can be long and never touch memory.",
+   "difficulty": 1,
+   "serial": 76
+  },
+  {
+   "id": "sf-u-0077",
+   "maxAttempts": 2,
+   "concept": "lenses",
+   "pool": "lenses",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Adds the first item to the last.",
+    "lines": [
+     "def ends(a, n):",
+     "    return a[0] + a[n - 1]"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory it holds grow?",
+   "choices": [
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    },
+    {
+     "cls": "1",
+     "label": "O(1)"
+    }
+   ],
+   "answer": 3,
+   "explanation": "Nothing is kept. That is O(1). Measured: never more than 2 KB extra, from n = 1,000 to n = 16,000.",
+   "moral": "Some questions are the same size whatever the data.",
+   "difficulty": 1,
+   "serial": 77
+  },
+  {
+   "id": "sf-u-0078",
+   "maxAttempts": 2,
+   "concept": "lenses",
+   "pool": "lenses",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Goes through the list again each time its step doubles.",
+    "lines": [
+     "def passes(a, n):",
+     "    t = 0.0",
+     "    step = 1",
+     "    while step < n:",
+     "        for i in range(n):",
+     "            t = t + a[i]",
+     "        step = step * 2",
+     "    return t"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory it holds grow?",
+   "choices": [
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "1",
+     "label": "O(1)"
+    },
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    }
+   ],
+   "answer": 1,
+   "explanation": "Two numbers, whatever n is. That is O(1). Measured: never more than 2 KB extra, from n = 1,000 to n = 16,000.",
+   "moral": "Every extra pass is another trip to memory.",
+   "difficulty": 1,
+   "serial": 78
+  },
+  {
+   "id": "sf-u-0079",
+   "maxAttempts": 2,
+   "concept": "lenses",
+   "pool": "lenses",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Makes a reversed copy of a list.",
+    "lines": [
+     "def flipped(a, n):",
+     "    out = [0.0] * n",
+     "    for i in range(n):",
+     "        out[i] = a[n - 1 - i]",
+     "    return out"
+    ]
+   },
+   "label": "Data",
+   "kind": "curve",
+   "lens": "data",
+   "prompt": "As n grows, how does the number of list items it reads and writes grow?",
+   "choices": [
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    },
+    {
+     "cls": "1",
+     "label": "O(1)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    }
+   ],
+   "answer": 0,
+   "explanation": "One read and one write for each item. That is O(n). Measured: n = 64 took 128 reads and writes, n = 1,024 took 2,048 (×16 for ×16 the input).",
+   "moral": "A copy costs time, space and traffic.",
+   "difficulty": 2,
+   "serial": 79
+  },
+  {
+   "id": "sf-u-0080",
+   "maxAttempts": 2,
+   "concept": "lenses",
+   "pool": "lenses",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Makes an n by n multiplication table.",
+    "lines": [
+     "def times_table(a, n):",
+     "    out = [0.0] * (n * n)",
+     "    for i in range(n):",
+     "        for j in range(n):",
+     "            out[i * n + j] = float(i * j)",
+     "    return out"
+    ]
+   },
+   "label": "Data",
+   "kind": "curve",
+   "lens": "data",
+   "prompt": "As n grows, how does the number of list items it reads and writes grow?",
+   "choices": [
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "n^2",
+     "label": "O(n²)"
+    },
+    {
+     "cls": "n^3",
+     "label": "O(n³)"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Every entry is written. That is O(n²). Measured: n = 32 took 1,024 reads and writes, n = 256 took 65,536 (×64 for ×8 the input).",
+   "moral": "A table of every pair is n squared three times over.",
+   "difficulty": 2,
+   "serial": 80
+  },
+  {
+   "id": "sf-u-0081",
+   "maxAttempts": 2,
+   "concept": "lenses",
+   "pool": "lenses",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Adds up a list.",
+    "lines": [
+     "def add_up(a, n):",
+     "    t = 0.0",
+     "    for i in range(n):",
+     "        t = t + a[i]",
+     "    return t"
+    ]
+   },
+   "label": "Lenses",
+   "kind": "number",
+   "lens": "data",
+   "prompt": "For a very large n, which grows faster: the arithmetic, or the data it moves?",
+   "choices": [
+    {
+     "label": "The arithmetic"
+    },
+    {
+     "label": "The data it moves"
+    },
+    {
+     "label": "Both grow at the same rate"
+    }
+   ],
+   "answer": 2,
+   "explanation": "The steps grow as O(n) and the reads and writes as O(n). Each step keeps needing about as much data, so memory speed matters as much as the cores. Each item is read once.",
+   "moral": "One pass, one answer: the three lenses can agree.",
+   "difficulty": 3,
+   "serial": 81
+  },
+  {
+   "id": "sf-u-0082",
+   "maxAttempts": 2,
+   "concept": "lenses",
+   "pool": "lenses",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Finds a value in a sorted list.",
+    "lines": [
+     "def find(a, n, want=0.5):",
+     "    lo = 0",
+     "    hi = n",
+     "    while hi - lo > 1:",
+     "        mid = (lo + hi) // 2",
+     "        if a[mid] > want:",
+     "            hi = mid",
+     "        else:",
+     "            lo = mid",
+     "    return lo"
+    ]
+   },
+   "label": "Lenses",
+   "kind": "number",
+   "lens": "data",
+   "prompt": "For a very large n, which grows faster: the arithmetic, or the data it moves?",
+   "choices": [
+    {
+     "label": "The arithmetic"
+    },
+    {
+     "label": "The data it moves"
+    },
+    {
+     "label": "Both grow at the same rate"
+    }
+   ],
+   "answer": 2,
+   "explanation": "The steps grow as O(log n) and the reads and writes as O(log n). Each step keeps needing about as much data, so memory speed matters as much as the cores. It reads one item each time it halves the list, and never the rest.",
+   "moral": "Data you never touch costs nothing to move.",
+   "difficulty": 3,
+   "serial": 82
+  },
+  {
+   "id": "sf-u-0083",
+   "maxAttempts": 2,
+   "concept": "lenses",
+   "pool": "lenses",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Adds up the products of all pairs.",
+    "lines": [
+     "def all_products(a, n):",
+     "    t = 0.0",
+     "    for i in range(n):",
+     "        for j in range(n):",
+     "            t = t + a[i] * a[j]",
+     "    return t"
+    ]
+   },
+   "label": "Lenses",
+   "kind": "number",
+   "lens": "data",
+   "prompt": "For a very large n, which grows faster: the arithmetic, or the data it moves?",
+   "choices": [
+    {
+     "label": "The arithmetic"
+    },
+    {
+     "label": "The data it moves"
+    },
+    {
+     "label": "Both grow at the same rate"
+    }
+   ],
+   "answer": 2,
+   "explanation": "The steps grow as O(n²) and the reads and writes as O(n²). Each step keeps needing about as much data, so memory speed matters as much as the cores. Every one of the n × n steps reads from the list again.",
+   "moral": "Holding little is not the same as moving little.",
+   "difficulty": 3,
+   "serial": 83
+  },
+  {
+   "id": "sf-u-0084",
+   "maxAttempts": 2,
+   "concept": "lenses",
+   "pool": "lenses",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Makes a reversed copy of a list.",
+    "lines": [
+     "def flipped(a, n):",
+     "    out = [0.0] * n",
+     "    for i in range(n):",
+     "        out[i] = a[n - 1 - i]",
+     "    return out"
+    ]
+   },
+   "label": "Lenses",
+   "kind": "number",
+   "lens": "data",
+   "prompt": "For a very large n, which grows faster: the arithmetic, or the data it moves?",
+   "choices": [
+    {
+     "label": "The arithmetic"
+    },
+    {
+     "label": "The data it moves"
+    },
+    {
+     "label": "Both grow at the same rate"
+    }
+   ],
+   "answer": 2,
+   "explanation": "The steps grow as O(n) and the reads and writes as O(n). Each step keeps needing about as much data, so memory speed matters as much as the cores. One read and one write for each item.",
+   "moral": "A copy costs time, space and traffic.",
+   "difficulty": 3,
+   "serial": 84
+  },
+  {
+   "id": "sf-u-0085",
+   "maxAttempts": 2,
+   "concept": "lenses",
+   "pool": "lenses",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Repeats a formula n times on one number.",
+    "lines": [
+     "def settle(a, n):",
+     "    x = a[0]",
+     "    for i in range(n):",
+     "        x = x * 0.5 + 1.0",
+     "    return x"
+    ]
+   },
+   "label": "Lenses",
+   "kind": "number",
+   "lens": "data",
+   "prompt": "For a very large n, which grows faster: the arithmetic, or the data it moves?",
+   "choices": [
+    {
+     "label": "The arithmetic"
+    },
+    {
+     "label": "The data it moves"
+    },
+    {
+     "label": "Both grow at the same rate"
+    }
+   ],
+   "answer": 0,
+   "explanation": "The steps grow as O(n) and the reads and writes as O(1). It works longer and longer on each item it fetches, so fast cores pay off. One item is read at the start; after that nothing moves.",
+   "moral": "A loop can be long and never touch memory.",
+   "difficulty": 3,
+   "serial": 85
+  },
+  {
+   "id": "sf-u-0086",
+   "maxAttempts": 2,
+   "concept": "lenses",
+   "pool": "lenses",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Adds the first item to the last.",
+    "lines": [
+     "def ends(a, n):",
+     "    return a[0] + a[n - 1]"
+    ]
+   },
+   "label": "Lenses",
+   "kind": "number",
+   "lens": "data",
+   "prompt": "For a very large n, which grows faster: the arithmetic, or the data it moves?",
+   "choices": [
+    {
+     "label": "The arithmetic"
+    },
+    {
+     "label": "The data it moves"
+    },
+    {
+     "label": "Both grow at the same rate"
+    }
+   ],
+   "answer": 2,
+   "explanation": "The steps grow as O(1) and the reads and writes as O(1). Each step keeps needing about as much data, so memory speed matters as much as the cores. Two reads, whatever n is.",
+   "moral": "Some questions are the same size whatever the data.",
+   "difficulty": 3,
+   "serial": 86
+  },
+  {
+   "id": "sf-u-0087",
+   "maxAttempts": 2,
+   "concept": "lenses",
+   "pool": "lenses",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Goes through the list again each time its step doubles.",
+    "lines": [
+     "def passes(a, n):",
+     "    t = 0.0",
+     "    step = 1",
+     "    while step < n:",
+     "        for i in range(n):",
+     "            t = t + a[i]",
+     "        step = step * 2",
+     "    return t"
+    ]
+   },
+   "label": "Lenses",
+   "kind": "number",
+   "lens": "data",
+   "prompt": "For a very large n, which grows faster: the arithmetic, or the data it moves?",
+   "choices": [
+    {
+     "label": "The arithmetic"
+    },
+    {
+     "label": "The data it moves"
+    },
+    {
+     "label": "Both grow at the same rate"
+    }
+   ],
+   "answer": 2,
+   "explanation": "The steps grow as O(n log n) and the reads and writes as O(n log n). Each step keeps needing about as much data, so memory speed matters as much as the cores. Each pass reads the whole list again.",
+   "moral": "Every extra pass is another trip to memory.",
+   "difficulty": 3,
+   "serial": 87
+  },
+  {
+   "id": "sf-u-0088",
+   "maxAttempts": 2,
+   "concept": "lenses",
+   "pool": "lenses",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Works out running totals, starting over for each.",
+    "lines": [
+     "def totals(a, n):",
+     "    out = [0.0] * n",
+     "    for i in range(n):",
+     "        t = 0.0",
+     "        for j in range(i + 1):",
+     "            t = t + a[j]",
+     "        out[i] = t",
+     "    return out"
+    ]
+   },
+   "label": "Lenses",
+   "kind": "number",
+   "lens": "data",
+   "prompt": "For a very large n, which grows faster: the arithmetic, or the data it moves?",
+   "choices": [
+    {
+     "label": "The arithmetic"
+    },
+    {
+     "label": "The data it moves"
+    },
+    {
+     "label": "Both grow at the same rate"
+    }
+   ],
+   "answer": 2,
+   "explanation": "The steps grow as O(n²) and the reads and writes as O(n²). Each step keeps needing about as much data, so memory speed matters as much as the cores. Early items are read again for every later total.",
+   "moral": "Starting over moves the same data again and again.",
+   "difficulty": 3,
+   "serial": 88
   }
  ]
 };

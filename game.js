@@ -219,6 +219,7 @@
         speedup: 'Speedup limits',
         workspan: 'Work and span',
         data: 'Data movement',
+        lenses: 'All three lenses',
       },
       help: `
         <h2>How to play</h2>

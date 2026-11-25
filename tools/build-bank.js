@@ -491,6 +491,7 @@ function unlimitedPuzzles(seen) {
 function poolPlan(pool) {
   const tools = {
     rng, seed: `${SEED}:pool:${pool.key}`, weeks: pool.weeks,
+    raw: measureAll, harness,
     // { key, lines, call } -> { key: { reads, writes, steps, result } } for each pass of the loop
     measureAll: (jobs) => measureAll(jobs.map((j) => ({ key: j.key, code: harness(j.lines, j.call), sizes: [32, 96], measure: 'data' }))),
   };

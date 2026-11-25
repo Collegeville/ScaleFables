@@ -89,6 +89,9 @@ class Num:
     def __init__(self, v):
         self.v = v
 
+    def __gt__(self, o):
+        return self.v > (o.v if isinstance(o, Num) else o)
+
     def _step(self, other, f):
         DATA["steps"] += 1
         return Num(f(self.v, other.v if isinstance(other, Num) else other))
@@ -134,7 +137,7 @@ class DataList:
 def count_data(code, n):
     """Reads, writes and arithmetic steps of target, and its result: what it returns, or else the
     last list it was given."""
-    env = {"make_list": DataList, "__name__": "__puzzle__"}
+    env = {"make_list": DataList, "blank": (lambda k: DataList([0.0] * k)), "__name__": "__puzzle__"}
     exec(compile(code, "<puzzle>", "exec"), env)
     args = env["setup"](n)
     for k in DATA:
@@ -180,7 +183,7 @@ def prepare(code, n, order=None, plain=False):
     """Runs the code's definitions and builds its input, outside any measurement. The snippet's
     input is not part of its cost: only what target(*args) does is counted. `plain` uses ordinary
     lists (memory and order checks need no step counting, and counting would slow them down)."""
-    env = {"make_list": list if plain else make_list, "__name__": "__puzzle__", "ORDER": order or (lambda seq: seq)}
+    env = {"make_list": list if plain else make_list, "blank": (lambda k: [0.0] * k), "__name__": "__puzzle__", "ORDER": order or (lambda seq: seq)}
     exec(compile(code, "<puzzle>", "exec"), env)
     return env["target"], env["setup"](n)
 
@@ -251,7 +254,11 @@ def main():
             assert all(v == int(v) for v in per.values()), (job["key"], per)
             out[job["key"]] = {**{k: int(v) for k, v in per.items()}, "result": result}
             continue
-        if job["measure"] == "ops":
+        if job["measure"] == "traffic":
+            # How the list items read and written grow with n.
+            values = [sum(count_data(job["code"], n)[0][k] for k in ("reads", "writes")) for n in sizes]
+            cls, spreads = classify(sizes, values)
+        elif job["measure"] == "ops":
             values = [count_ops(job["code"], n) for n in sizes]
             cls, spreads = classify(sizes, values)
         else:
