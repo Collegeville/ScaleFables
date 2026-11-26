@@ -542,8 +542,25 @@ function build() {
     .sort((a, b) => order.indexOf(a.concept) - order.indexOf(b.concept) || a.level - b.level);
   const numberedUnlimited = Fables.assignSerials([...unlimited, ...poolUnlimiteds]).map((p) => ({ id: `sf-u-${String(p.serial).padStart(4, '0')}`, maxAttempts: 2, ...p }));
   const bank = { game: 'ScaleFables', seed: SEED, generator: 'build-bank.js v2', firstDay: FIRST_MONDAY, daily: numberedDaily, unlimited: numberedUnlimited };
-  Fables.assertBank(bank);
-  return bank;
+  // Puzzle versions: compared with the bank being replaced, a puzzle whose content changed goes up one.
+  // Measured counts in explanations vary a little between Python versions; they are not a change.
+  const content = (p) => Fables.puzzleContent(JSON.parse(JSON.stringify(p, (key, value) => (key === 'explanation' && typeof value === 'string'
+    ? value.replace(/Measured: [^]*?(input\)|n = [\d,]+)\./g, 'Measured: …')
+    : value))));
+  const versioned = Fables.versionPuzzles(bank, committedBank(), { content });
+  Fables.assertBank(versioned);
+  return versioned;
+}
+
+// The bank in puzzles/bank.js now, or null before the first build.
+function committedBank() {
+  try {
+    const sandbox = {};
+    new Function('window', require('node:fs').readFileSync(join(ROOT, 'puzzles', 'bank.js'), 'utf8'))(sandbox);
+    return sandbox.SCALEFABLES_BANK ?? null;
+  } catch {
+    return null;
+  }
 }
 
 module.exports = { build, measureAll, withOrder, harness };
