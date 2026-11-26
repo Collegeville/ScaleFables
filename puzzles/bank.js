@@ -100,7 +100,8 @@ window.SCALEFABLES_BANK = {
    "capstone": false,
    "date": "2026-11-23",
    "level": 1,
-   "serial": 1
+   "serial": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0002",
@@ -202,7 +203,8 @@ window.SCALEFABLES_BANK = {
    "capstone": false,
    "date": "2026-11-24",
    "level": 2,
-   "serial": 2
+   "serial": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0003",
@@ -286,7 +288,8 @@ window.SCALEFABLES_BANK = {
    "capstone": false,
    "date": "2026-11-25",
    "level": 3,
-   "serial": 3
+   "serial": 3,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0004",
@@ -431,7 +434,8 @@ window.SCALEFABLES_BANK = {
    "capstone": false,
    "date": "2026-11-26",
    "level": 4,
-   "serial": 4
+   "serial": 4,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0005",
@@ -641,7 +645,8 @@ window.SCALEFABLES_BANK = {
    "capstone": false,
    "date": "2026-11-27",
    "level": 5,
-   "serial": 5
+   "serial": 5,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0006",
@@ -719,7 +724,8 @@ window.SCALEFABLES_BANK = {
    "capstone": false,
    "date": "2026-11-28",
    "level": 6,
-   "serial": 6
+   "serial": 6,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0007",
@@ -837,7 +843,8 @@ window.SCALEFABLES_BANK = {
    "capstone": true,
    "date": "2026-11-29",
    "level": "capstone",
-   "serial": 7
+   "serial": 7,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0008",
@@ -934,7 +941,8 @@ window.SCALEFABLES_BANK = {
    "capstone": false,
    "date": "2026-11-30",
    "level": 1,
-   "serial": 8
+   "serial": 8,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0009",
@@ -1040,7 +1048,8 @@ window.SCALEFABLES_BANK = {
    "capstone": false,
    "date": "2026-12-01",
    "level": 2,
-   "serial": 9
+   "serial": 9,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0010",
@@ -1124,7 +1133,8 @@ window.SCALEFABLES_BANK = {
    "capstone": false,
    "date": "2026-12-02",
    "level": 3,
-   "serial": 10
+   "serial": 10,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0011",
@@ -1266,7 +1276,8 @@ window.SCALEFABLES_BANK = {
    "capstone": false,
    "date": "2026-12-03",
    "level": 4,
-   "serial": 11
+   "serial": 11,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0012",
@@ -1500,7 +1511,8 @@ window.SCALEFABLES_BANK = {
    "capstone": false,
    "date": "2026-12-04",
    "level": 5,
-   "serial": 12
+   "serial": 12,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0013",
@@ -1582,7 +1594,8 @@ window.SCALEFABLES_BANK = {
    "capstone": false,
    "date": "2026-12-05",
    "level": 6,
-   "serial": 13
+   "serial": 13,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0014",
@@ -1700,7 +1713,8 @@ window.SCALEFABLES_BANK = {
    "capstone": true,
    "date": "2026-12-06",
    "level": "capstone",
-   "serial": 14
+   "serial": 14,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0015",
@@ -1797,7 +1811,8 @@ window.SCALEFABLES_BANK = {
    "capstone": false,
    "date": "2026-12-07",
    "level": 1,
-   "serial": 15
+   "serial": 15,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0016",
@@ -1903,7 +1918,8 @@ window.SCALEFABLES_BANK = {
    "capstone": false,
    "date": "2026-12-08",
    "level": 2,
-   "serial": 16
+   "serial": 16,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0017",
@@ -1991,7 +2007,8 @@ window.SCALEFABLES_BANK = {
    "capstone": false,
    "date": "2026-12-09",
    "level": 3,
-   "serial": 17
+   "serial": 17,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0018",
@@ -2127,7 +2144,8 @@ window.SCALEFABLES_BANK = {
    "capstone": false,
    "date": "2026-12-10",
    "level": 4,
-   "serial": 18
+   "serial": 18,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0019",
@@ -2355,7 +2373,8 @@ window.SCALEFABLES_BANK = {
    "capstone": false,
    "date": "2026-12-11",
    "level": 5,
-   "serial": 19
+   "serial": 19,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0020",
@@ -2437,7 +2456,8 @@ window.SCALEFABLES_BANK = {
    "capstone": false,
    "date": "2026-12-12",
    "level": 6,
-   "serial": 20
+   "serial": 20,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0021",
@@ -2558,7 +2578,8 @@ window.SCALEFABLES_BANK = {
    "capstone": true,
    "date": "2026-12-13",
    "level": "capstone",
-   "serial": 21
+   "serial": 21,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0022",
@@ -2659,7 +2680,8 @@ window.SCALEFABLES_BANK = {
    "capstone": false,
    "date": "2026-12-14",
    "level": 1,
-   "serial": 22
+   "serial": 22,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0023",
@@ -2761,7 +2783,8 @@ window.SCALEFABLES_BANK = {
    "capstone": false,
    "date": "2026-12-15",
    "level": 2,
-   "serial": 23
+   "serial": 23,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0024",
@@ -2843,7 +2866,8 @@ window.SCALEFABLES_BANK = {
    "capstone": false,
    "date": "2026-12-16",
    "level": 3,
-   "serial": 24
+   "serial": 24,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0025",
@@ -2979,7 +3003,8 @@ window.SCALEFABLES_BANK = {
    "capstone": false,
    "date": "2026-12-17",
    "level": 4,
-   "serial": 25
+   "serial": 25,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0026",
@@ -3215,7 +3240,8 @@ window.SCALEFABLES_BANK = {
    "capstone": false,
    "date": "2026-12-18",
    "level": 5,
-   "serial": 26
+   "serial": 26,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0027",
@@ -3297,7 +3323,8 @@ window.SCALEFABLES_BANK = {
    "capstone": false,
    "date": "2026-12-19",
    "level": 6,
-   "serial": 27
+   "serial": 27,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0028",
@@ -3418,7 +3445,8 @@ window.SCALEFABLES_BANK = {
    "capstone": true,
    "date": "2026-12-20",
    "level": "capstone",
-   "serial": 28
+   "serial": 28,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0029",
@@ -3521,7 +3549,8 @@ window.SCALEFABLES_BANK = {
    "pool": "data-movement",
    "date": "2026-12-21",
    "level": 1,
-   "serial": 29
+   "serial": 29,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0030",
@@ -3613,7 +3642,8 @@ window.SCALEFABLES_BANK = {
    "pool": "data-movement",
    "date": "2026-12-22",
    "level": 2,
-   "serial": 30
+   "serial": 30,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0031",
@@ -3708,7 +3738,8 @@ window.SCALEFABLES_BANK = {
    "pool": "data-movement",
    "date": "2026-12-23",
    "level": 3,
-   "serial": 31
+   "serial": 31,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0032",
@@ -3813,7 +3844,8 @@ window.SCALEFABLES_BANK = {
    "pool": "data-movement",
    "date": "2026-12-24",
    "level": 4,
-   "serial": 32
+   "serial": 32,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0033",
@@ -3908,7 +3940,8 @@ window.SCALEFABLES_BANK = {
    "pool": "data-movement",
    "date": "2026-12-25",
    "level": 5,
-   "serial": 33
+   "serial": 33,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0034",
@@ -4018,7 +4051,8 @@ window.SCALEFABLES_BANK = {
    "pool": "data-movement",
    "date": "2026-12-26",
    "level": 6,
-   "serial": 34
+   "serial": 34,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0035",
@@ -4150,7 +4184,8 @@ window.SCALEFABLES_BANK = {
    "pool": "data-movement",
    "date": "2026-12-27",
    "level": "capstone",
-   "serial": 35
+   "serial": 35,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0036",
@@ -4249,7 +4284,8 @@ window.SCALEFABLES_BANK = {
    "pool": "data-movement",
    "date": "2026-12-28",
    "level": 1,
-   "serial": 36
+   "serial": 36,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0037",
@@ -4345,7 +4381,8 @@ window.SCALEFABLES_BANK = {
    "pool": "data-movement",
    "date": "2026-12-29",
    "level": 2,
-   "serial": 37
+   "serial": 37,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0038",
@@ -4440,7 +4477,8 @@ window.SCALEFABLES_BANK = {
    "pool": "data-movement",
    "date": "2026-12-30",
    "level": 3,
-   "serial": 38
+   "serial": 38,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0039",
@@ -4547,7 +4585,8 @@ window.SCALEFABLES_BANK = {
    "pool": "data-movement",
    "date": "2026-12-31",
    "level": 4,
-   "serial": 39
+   "serial": 39,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0040",
@@ -4644,7 +4683,8 @@ window.SCALEFABLES_BANK = {
    "pool": "data-movement",
    "date": "2027-01-01",
    "level": 5,
-   "serial": 40
+   "serial": 40,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0041",
@@ -4764,7 +4804,8 @@ window.SCALEFABLES_BANK = {
    "pool": "data-movement",
    "date": "2027-01-02",
    "level": 6,
-   "serial": 41
+   "serial": 41,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0042",
@@ -4890,7 +4931,8 @@ window.SCALEFABLES_BANK = {
    "pool": "data-movement",
    "date": "2027-01-03",
    "level": "capstone",
-   "serial": 42
+   "serial": 42,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0043",
@@ -4989,7 +5031,8 @@ window.SCALEFABLES_BANK = {
    "pool": "data-movement",
    "date": "2027-01-04",
    "level": 1,
-   "serial": 43
+   "serial": 43,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0044",
@@ -5081,7 +5124,8 @@ window.SCALEFABLES_BANK = {
    "pool": "data-movement",
    "date": "2027-01-05",
    "level": 2,
-   "serial": 44
+   "serial": 44,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0045",
@@ -5180,7 +5224,8 @@ window.SCALEFABLES_BANK = {
    "pool": "data-movement",
    "date": "2027-01-06",
    "level": 3,
-   "serial": 45
+   "serial": 45,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0046",
@@ -5289,7 +5334,8 @@ window.SCALEFABLES_BANK = {
    "pool": "data-movement",
    "date": "2027-01-07",
    "level": 4,
-   "serial": 46
+   "serial": 46,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0047",
@@ -5390,7 +5436,8 @@ window.SCALEFABLES_BANK = {
    "pool": "data-movement",
    "date": "2027-01-08",
    "level": 5,
-   "serial": 47
+   "serial": 47,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0048",
@@ -5498,7 +5545,8 @@ window.SCALEFABLES_BANK = {
    "pool": "data-movement",
    "date": "2027-01-09",
    "level": 6,
-   "serial": 48
+   "serial": 48,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0049",
@@ -5624,7 +5672,8 @@ window.SCALEFABLES_BANK = {
    "pool": "data-movement",
    "date": "2027-01-10",
    "level": "capstone",
-   "serial": 49
+   "serial": 49,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0050",
@@ -5727,7 +5776,8 @@ window.SCALEFABLES_BANK = {
    "pool": "data-movement",
    "date": "2027-01-11",
    "level": 1,
-   "serial": 50
+   "serial": 50,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0051",
@@ -5819,7 +5869,8 @@ window.SCALEFABLES_BANK = {
    "pool": "data-movement",
    "date": "2027-01-12",
    "level": 2,
-   "serial": 51
+   "serial": 51,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0052",
@@ -5914,7 +5965,8 @@ window.SCALEFABLES_BANK = {
    "pool": "data-movement",
    "date": "2027-01-13",
    "level": 3,
-   "serial": 52
+   "serial": 52,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0053",
@@ -6022,7 +6074,8 @@ window.SCALEFABLES_BANK = {
    "pool": "data-movement",
    "date": "2027-01-14",
    "level": 4,
-   "serial": 53
+   "serial": 53,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0054",
@@ -6113,7 +6166,8 @@ window.SCALEFABLES_BANK = {
    "pool": "data-movement",
    "date": "2027-01-15",
    "level": 5,
-   "serial": 54
+   "serial": 54,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0055",
@@ -6219,7 +6273,8 @@ window.SCALEFABLES_BANK = {
    "pool": "data-movement",
    "date": "2027-01-16",
    "level": 6,
-   "serial": 55
+   "serial": 55,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0056",
@@ -6345,7 +6400,8 @@ window.SCALEFABLES_BANK = {
    "pool": "data-movement",
    "date": "2027-01-17",
    "level": "capstone",
-   "serial": 56
+   "serial": 56,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0057",
@@ -6446,7 +6502,8 @@ window.SCALEFABLES_BANK = {
    "pool": "lenses",
    "date": "2027-01-18",
    "level": 1,
-   "serial": 57
+   "serial": 57,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0058",
@@ -6547,7 +6604,8 @@ window.SCALEFABLES_BANK = {
    "pool": "lenses",
    "date": "2027-01-19",
    "level": 2,
-   "serial": 58
+   "serial": 58,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0059",
@@ -6649,7 +6707,8 @@ window.SCALEFABLES_BANK = {
    "pool": "lenses",
    "date": "2027-01-20",
    "level": 3,
-   "serial": 59
+   "serial": 59,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0060",
@@ -6756,7 +6815,8 @@ window.SCALEFABLES_BANK = {
    "pool": "lenses",
    "date": "2027-01-21",
    "level": 4,
-   "serial": 60
+   "serial": 60,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0061",
@@ -6863,7 +6923,8 @@ window.SCALEFABLES_BANK = {
    "pool": "lenses",
    "date": "2027-01-22",
    "level": 5,
-   "serial": 61
+   "serial": 61,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0062",
@@ -6965,7 +7026,8 @@ window.SCALEFABLES_BANK = {
    "pool": "lenses",
    "date": "2027-01-23",
    "level": 6,
-   "serial": 62
+   "serial": 62,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0063",
@@ -7108,7 +7170,8 @@ window.SCALEFABLES_BANK = {
    "pool": "lenses",
    "date": "2027-01-24",
    "level": "capstone",
-   "serial": 63
+   "serial": 63,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0064",
@@ -7209,7 +7272,8 @@ window.SCALEFABLES_BANK = {
    "pool": "lenses",
    "date": "2027-01-25",
    "level": 1,
-   "serial": 64
+   "serial": 64,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0065",
@@ -7304,7 +7368,8 @@ window.SCALEFABLES_BANK = {
    "pool": "lenses",
    "date": "2027-01-26",
    "level": 2,
-   "serial": 65
+   "serial": 65,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0066",
@@ -7415,7 +7480,8 @@ window.SCALEFABLES_BANK = {
    "pool": "lenses",
    "date": "2027-01-27",
    "level": 3,
-   "serial": 66
+   "serial": 66,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0067",
@@ -7515,7 +7581,8 @@ window.SCALEFABLES_BANK = {
    "pool": "lenses",
    "date": "2027-01-28",
    "level": 4,
-   "serial": 67
+   "serial": 67,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0068",
@@ -7624,7 +7691,8 @@ window.SCALEFABLES_BANK = {
    "pool": "lenses",
    "date": "2027-01-29",
    "level": 5,
-   "serial": 68
+   "serial": 68,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0069",
@@ -7720,7 +7788,8 @@ window.SCALEFABLES_BANK = {
    "pool": "lenses",
    "date": "2027-01-30",
    "level": 6,
-   "serial": 69
+   "serial": 69,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0070",
@@ -7869,7 +7938,8 @@ window.SCALEFABLES_BANK = {
    "pool": "lenses",
    "date": "2027-01-31",
    "level": "capstone",
-   "serial": 70
+   "serial": 70,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0071",
@@ -7948,7 +8018,8 @@ window.SCALEFABLES_BANK = {
    "pool": "communication",
    "date": "2027-02-01",
    "level": 1,
-   "serial": 71
+   "serial": 71,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0072",
@@ -8027,7 +8098,8 @@ window.SCALEFABLES_BANK = {
    "pool": "communication",
    "date": "2027-02-02",
    "level": 2,
-   "serial": 72
+   "serial": 72,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0073",
@@ -8103,7 +8175,8 @@ window.SCALEFABLES_BANK = {
    "pool": "communication",
    "date": "2027-02-03",
    "level": 3,
-   "serial": 73
+   "serial": 73,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0074",
@@ -8182,7 +8255,8 @@ window.SCALEFABLES_BANK = {
    "pool": "communication",
    "date": "2027-02-04",
    "level": 4,
-   "serial": 74
+   "serial": 74,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0075",
@@ -8261,7 +8335,8 @@ window.SCALEFABLES_BANK = {
    "pool": "communication",
    "date": "2027-02-05",
    "level": 5,
-   "serial": 75
+   "serial": 75,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0076",
@@ -8337,7 +8412,8 @@ window.SCALEFABLES_BANK = {
    "pool": "communication",
    "date": "2027-02-06",
    "level": 6,
-   "serial": 76
+   "serial": 76,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0077",
@@ -8441,7 +8517,8 @@ window.SCALEFABLES_BANK = {
    "pool": "communication",
    "date": "2027-02-07",
    "level": "capstone",
-   "serial": 77
+   "serial": 77,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0078",
@@ -8520,7 +8597,8 @@ window.SCALEFABLES_BANK = {
    "pool": "communication",
    "date": "2027-02-08",
    "level": 1,
-   "serial": 78
+   "serial": 78,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0079",
@@ -8599,7 +8677,8 @@ window.SCALEFABLES_BANK = {
    "pool": "communication",
    "date": "2027-02-09",
    "level": 2,
-   "serial": 79
+   "serial": 79,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0080",
@@ -8675,7 +8754,8 @@ window.SCALEFABLES_BANK = {
    "pool": "communication",
    "date": "2027-02-10",
    "level": 3,
-   "serial": 80
+   "serial": 80,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0081",
@@ -8754,7 +8834,8 @@ window.SCALEFABLES_BANK = {
    "pool": "communication",
    "date": "2027-02-11",
    "level": 4,
-   "serial": 81
+   "serial": 81,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0082",
@@ -8833,7 +8914,8 @@ window.SCALEFABLES_BANK = {
    "pool": "communication",
    "date": "2027-02-12",
    "level": 5,
-   "serial": 82
+   "serial": 82,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0083",
@@ -8909,7 +8991,8 @@ window.SCALEFABLES_BANK = {
    "pool": "communication",
    "date": "2027-02-13",
    "level": 6,
-   "serial": 83
+   "serial": 83,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0084",
@@ -9013,7 +9096,8 @@ window.SCALEFABLES_BANK = {
    "pool": "communication",
    "date": "2027-02-14",
    "level": "capstone",
-   "serial": 84
+   "serial": 84,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0085",
@@ -9108,7 +9192,8 @@ window.SCALEFABLES_BANK = {
    "pool": "cache",
    "date": "2027-02-15",
    "level": 1,
-   "serial": 85
+   "serial": 85,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0086",
@@ -9203,7 +9288,8 @@ window.SCALEFABLES_BANK = {
    "pool": "cache",
    "date": "2027-02-16",
    "level": 2,
-   "serial": 86
+   "serial": 86,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0087",
@@ -9300,7 +9386,8 @@ window.SCALEFABLES_BANK = {
    "pool": "cache",
    "date": "2027-02-17",
    "level": 3,
-   "serial": 87
+   "serial": 87,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0088",
@@ -9422,7 +9509,8 @@ window.SCALEFABLES_BANK = {
    "pool": "cache",
    "date": "2027-02-18",
    "level": 4,
-   "serial": 88
+   "serial": 88,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0089",
@@ -9534,7 +9622,8 @@ window.SCALEFABLES_BANK = {
    "pool": "cache",
    "date": "2027-02-19",
    "level": 5,
-   "serial": 89
+   "serial": 89,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0090",
@@ -9648,7 +9737,8 @@ window.SCALEFABLES_BANK = {
    "pool": "cache",
    "date": "2027-02-20",
    "level": 6,
-   "serial": 90
+   "serial": 90,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0091",
@@ -9779,7 +9869,8 @@ window.SCALEFABLES_BANK = {
    "pool": "cache",
    "date": "2027-02-21",
    "level": "capstone",
-   "serial": 91
+   "serial": 91,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0092",
@@ -9874,7 +9965,8 @@ window.SCALEFABLES_BANK = {
    "pool": "cache",
    "date": "2027-02-22",
    "level": 1,
-   "serial": 92
+   "serial": 92,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0093",
@@ -9982,7 +10074,8 @@ window.SCALEFABLES_BANK = {
    "pool": "cache",
    "date": "2027-02-23",
    "level": 2,
-   "serial": 93
+   "serial": 93,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0094",
@@ -10081,7 +10174,8 @@ window.SCALEFABLES_BANK = {
    "pool": "cache",
    "date": "2027-02-24",
    "level": 3,
-   "serial": 94
+   "serial": 94,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0095",
@@ -10172,7 +10266,8 @@ window.SCALEFABLES_BANK = {
    "pool": "cache",
    "date": "2027-02-25",
    "level": 4,
-   "serial": 95
+   "serial": 95,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0096",
@@ -10280,7 +10375,8 @@ window.SCALEFABLES_BANK = {
    "pool": "cache",
    "date": "2027-02-26",
    "level": 5,
-   "serial": 96
+   "serial": 96,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0097",
@@ -10373,7 +10469,8 @@ window.SCALEFABLES_BANK = {
    "pool": "cache",
    "date": "2027-02-27",
    "level": 6,
-   "serial": 97
+   "serial": 97,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0098",
@@ -10534,7 +10631,8 @@ window.SCALEFABLES_BANK = {
    "pool": "cache",
    "date": "2027-02-28",
    "level": "capstone",
-   "serial": 98
+   "serial": 98,
+   "puzzleVersion": 1
   }
  ],
  "unlimited": [
@@ -10580,7 +10678,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "One pass over the list: twice the numbers, twice the steps. That is O(n), linear. Measured: n = 64 took 196 steps, n = 1,024 took 3,076 (×16 for ×16 the input).",
    "moral": "One pass over the data is the baseline everything else is measured against.",
    "difficulty": 1,
-   "serial": 1
+   "serial": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0002",
@@ -10626,7 +10725,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "For each of the n items the inner loop runs n times: n × n steps. That is O(n²), quadratic. Measured: n = 32 took 3,204 steps, n = 512 took 788,484 (×246 for ×16 the input).",
    "moral": "A loop inside a loop over the same data is n squared until proven otherwise.",
    "difficulty": 1,
-   "serial": 2
+   "serial": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0003",
@@ -10667,7 +10767,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Two lookups by position, however long the list: constant time. That is O(1), constant. Measured: n = 64 took 2 steps, n = 1,024 took 2 (×1.0 for ×16 the input).",
    "moral": "Looking something up by position costs the same for ten items or ten million.",
    "difficulty": 1,
-   "serial": 3
+   "serial": 3,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0004",
@@ -10711,7 +10812,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "One step per year. That is O(n), linear. Measured: n = 64 took 132 steps, n = 1,024 took 2,052 (×16 for ×16 the input).",
    "moral": "If every step needs the last result, the work cannot be shared out.",
    "difficulty": 1,
-   "serial": 4
+   "serial": 4,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0005",
@@ -10755,7 +10857,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Only one running total is kept, however long the list. That is O(1). Measured: it never needed more than 56 extra bytes, from n = 1,000 to n = 16,000.",
    "moral": "One pass over the data is the baseline everything else is measured against.",
    "difficulty": 1,
-   "serial": 5
+   "serial": 5,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0006",
@@ -10801,7 +10904,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Only a counter is kept. That is O(1). Measured: it never needed more than 56 extra bytes, from n = 256 to n = 4,096.",
    "moral": "A loop inside a loop over the same data is n squared until proven otherwise.",
    "difficulty": 1,
-   "serial": 6
+   "serial": 6,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0007",
@@ -10842,7 +10946,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Nothing grows. That is O(1). Measured: it never needed more than 28 extra bytes, from n = 1,000 to n = 16,000.",
    "moral": "Looking something up by position costs the same for ten items or ten million.",
    "difficulty": 1,
-   "serial": 7
+   "serial": 7,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0008",
@@ -10886,7 +10991,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Only the balance is kept. That is O(1). Measured: it never needed more than 28 extra bytes, from n = 1,000 to n = 16,000.",
    "moral": "If every step needs the last result, the work cannot be shared out.",
    "difficulty": 1,
-   "serial": 8
+   "serial": 8,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0009",
@@ -10931,7 +11037,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Each step halves n, so doubling n adds just one step: logarithmic. That is O(log n), logarithmic. Measured: n = 64 took 22 steps, n = 1,024 took 34 (×1.5 for ×16 the input).",
    "moral": "Halving the problem each step is how a million items take only twenty steps.",
    "difficulty": 2,
-   "serial": 9
+   "serial": 9,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0010",
@@ -10976,7 +11083,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "The inner loop runs 0, 1, 2, … n−1 times: about n²/2 steps, which still grows as n². That is O(n²), quadratic. Measured: n = 32 took 1,060 steps, n = 512 took 262,660 (×248 for ×16 the input).",
    "moral": "Halving the work of a quadratic loop still leaves it quadratic.",
    "difficulty": 2,
-   "serial": 10
+   "serial": 10,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0011",
@@ -11020,7 +11128,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "One pass: linear. That is O(n), linear. Measured: n = 64 took 194 steps, n = 1,024 took 3,074 (×16 for ×16 the input).",
    "moral": "A loop where each step needs the last one is a chain, and chains do not split.",
    "difficulty": 2,
-   "serial": 11
+   "serial": 11,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0012",
@@ -11064,7 +11173,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "One step per number. That is O(n), linear. Measured: n = 64 took 132 steps, n = 1,024 took 2,052 (×16 for ×16 the input).",
    "moral": "Order-dependent mixing is a chain, however simple each step looks.",
    "difficulty": 2,
-   "serial": 12
+   "serial": 12,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0013",
@@ -11109,7 +11219,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "A couple of numbers, whatever n is. That is O(1). Measured: it never needed more than 56 extra bytes, from n = 1,000 to n = 16,000.",
    "moral": "Halving the problem each step is how a million items take only twenty steps.",
    "difficulty": 2,
-   "serial": 13
+   "serial": 13,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0014",
@@ -11153,7 +11264,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "It builds a new list as long as the input. That is O(n). Measured: n = 1,000 took 35,328 bytes at most, n = 16,000 took 575,328 (×16 for ×16 the input).",
    "moral": "A loop where each step needs the last one is a chain, and chains do not split.",
    "difficulty": 2,
-   "serial": 14
+   "serial": 14,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0015",
@@ -11197,7 +11309,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Only h is kept. That is O(1). Measured: it never needed more than 56 extra bytes, from n = 1,000 to n = 16,000.",
    "moral": "Order-dependent mixing is a chain, however simple each step looks.",
    "difficulty": 2,
-   "serial": 15
+   "serial": 15,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0016",
@@ -11262,7 +11375,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Slowest to fastest: halving_steps O(n log n), then blank_table O(n²), then three_way O(n³). Each growth was measured by running the code at several sizes.",
    "moral": "Compare the shapes of growth, not how long the code looks.",
    "difficulty": 2,
-   "serial": 16
+   "serial": 16,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0017",
@@ -11318,7 +11432,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Slowest to fastest: first_plus_last O(1), then sum_squares O(n), then same_pairs O(n²). Each growth was measured by running the code at several sizes.",
    "moral": "Compare the shapes of growth, not how long the code looks.",
    "difficulty": 2,
-   "serial": 17
+   "serial": 17,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0018",
@@ -11379,7 +11494,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Slowest to fastest: levels O(log n), then mix_values O(n), then zero_matrix O(n²). Each growth was measured by running the code at several sizes.",
    "moral": "Compare the shapes of growth, not how long the code looks.",
    "difficulty": 2,
-   "serial": 18
+   "serial": 18,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0019",
@@ -11439,7 +11555,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Slowest to fastest: checksum O(n), then drain O(n²), then count_triples O(n³). Each growth was measured by running the code at several sizes.",
    "moral": "Compare the shapes of growth, not how long the code looks.",
    "difficulty": 2,
-   "serial": 19
+   "serial": 19,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0020",
@@ -11499,7 +11616,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Slowest to fastest: running_totals O(n), then total_by_slicing O(n²), then triples O(n³). Each growth was measured by running the code at several sizes.",
    "moral": "Compare the shapes of growth, not how long the code looks.",
    "difficulty": 2,
-   "serial": 20
+   "serial": 20,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0021",
@@ -11546,7 +11664,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "n items, each doing about log n halvings: n log n. That is O(n log n), n log n. Measured: n = 64 took 1,412 steps, n = 1,024 took 34,820 (×25 for ×16 the input).",
    "moral": "Multiply the loops: n outer trips times log n inner steps.",
    "difficulty": 3,
-   "serial": 21
+   "serial": 21,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0022",
@@ -11592,7 +11711,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Three nested loops over n items: n × n × n steps. That is O(n³), cubic. Measured: n = 8 took 1,756 steps, n = 48 took 338,836 (×193 for ×6 the input).",
    "moral": "Each extra nested loop over the data multiplies the cost by n again.",
    "difficulty": 3,
-   "serial": 22
+   "serial": 22,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0023",
@@ -11639,7 +11759,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Two counters. That is O(1). Measured: it never needed more than 84 extra bytes, from n = 1,000 to n = 16,000.",
    "moral": "Multiply the loops: n outer trips times log n inner steps.",
    "difficulty": 3,
-   "serial": 23
+   "serial": 23,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0024",
@@ -11685,7 +11806,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Only a counter. That is O(1). Measured: it never needed more than 56 extra bytes, from n = 8 to n = 48.",
    "moral": "Each extra nested loop over the data multiplies the cost by n again.",
    "difficulty": 3,
-   "serial": 24
+   "serial": 24,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0025",
@@ -11740,7 +11862,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Slowest to fastest: edge_sum O(1), then steps_to_one O(log n), then reversed_list O(n²). Each growth was measured by running the code at several sizes.",
    "moral": "Compare the shapes of growth, not how long the code looks.",
    "difficulty": 3,
-   "serial": 25
+   "serial": 25,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0026",
@@ -11799,7 +11922,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Slowest to fastest: halvings O(log n), then squares O(n), then unique_pairs O(n²). Each growth was measured by running the code at several sizes.",
    "moral": "Compare the shapes of growth, not how long the code looks.",
    "difficulty": 3,
-   "serial": 26
+   "serial": 26,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0027",
@@ -11859,7 +11983,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Slowest to fastest: ends O(1), then levels_total O(n log n), then make_grid O(n²). Each growth was measured by running the code at several sizes.",
    "moral": "Compare the shapes of growth, not how long the code looks.",
    "difficulty": 3,
-   "serial": 27
+   "serial": 27,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0028",
@@ -11920,7 +12045,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Slowest to fastest: grow_balance O(n), then total_depth O(n log n), then handshakes O(n²). Each growth was measured by running the code at several sizes.",
    "moral": "Compare the shapes of growth, not how long the code looks.",
    "difficulty": 3,
-   "serial": 28
+   "serial": 28,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0029",
@@ -11967,7 +12093,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "\"x not in seen\" searches the whole list each time, so n items each search up to n: n². That is O(n²), quadratic. Measured: n = 32 took 661 steps, n = 512 took 133,381 (×202 for ×16 the input).",
    "moral": "\"in\" on a list is a loop in disguise.",
    "difficulty": 2,
-   "serial": 29
+   "serial": 29,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0030",
@@ -12011,7 +12138,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "insert(0, x) shifts every item already in the list one place, so the shifts add up to n². That is O(n²), quadratic. Measured: n = 32 took 597 steps, n = 512 took 132,357 (×222 for ×16 the input).",
    "moral": "Adding at the front of a list moves everything behind it.",
    "difficulty": 2,
-   "serial": 30
+   "serial": 30,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0031",
@@ -12040,7 +12168,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "\"x not in seen\" searches the whole list each time, so n items each search up to n: n². Fix: Keep seen as a set: seen = set() and seen.add(x). Checking a set takes the same time however big it is. Measured, the fix grows as O(n) instead of O(n²).",
    "moral": "\"in\" on a list is a loop in disguise.",
    "difficulty": 2,
-   "serial": 31
+   "serial": 31,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0032",
@@ -12066,7 +12195,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "insert(0, x) shifts every item already in the list one place, so the shifts add up to n². Fix: Append to the end, then reverse once at the end. Measured, the fix grows as O(n) instead of O(n²).",
    "moral": "Adding at the front of a list moves everything behind it.",
    "difficulty": 2,
-   "serial": 32
+   "serial": 32,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0033",
@@ -12092,7 +12222,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "insert(0, x) shifts every item already in the list one place, so the shifts add up to n². Fix: Append to the end, then reverse once at the end. Measured, the fix grows as O(n) instead of O(n²).",
    "moral": "Adding at the front of a list moves everything behind it.",
    "difficulty": 2,
-   "serial": 33
+   "serial": 33,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0034",
@@ -12136,7 +12267,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "max(values) walks the whole list, and it runs again for every value: n². That is O(n²), quadratic. Measured: n = 32 took 1,124 steps, n = 512 took 263,684 (×235 for ×16 the input).",
    "moral": "A builtin inside a loop still costs what it costs, every time.",
    "difficulty": 3,
-   "serial": 34
+   "serial": 34,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0035",
@@ -12181,7 +12313,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "items[1:] copies everything after the first item, every time round: n + (n−1) + … = n². That is O(n²), quadratic. Measured: n = 32 took 596 steps, n = 512 took 132,356 (×222 for ×16 the input).",
    "moral": "A slice is a copy, and copies cost as much as what they copy.",
    "difficulty": 3,
-   "serial": 35
+   "serial": 35,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0036",
@@ -12226,7 +12359,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "pop(0) shifts every remaining item forward: n + (n−1) + … = n². That is O(n²), quadratic. Measured: n = 32 took 628 steps, n = 512 took 132,868 (×212 for ×16 the input).",
    "moral": "The front of a list is the expensive end.",
    "difficulty": 3,
-   "serial": 36
+   "serial": 36,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0037",
@@ -12252,7 +12386,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "max(values) walks the whole list, and it runs again for every value: n². Fix: Work out max(values) once, before the loop. Measured, the fix grows as O(n) instead of O(n²).",
    "moral": "A builtin inside a loop still costs what it costs, every time.",
    "difficulty": 3,
-   "serial": 37
+   "serial": 37,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0038",
@@ -12279,7 +12414,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "items[1:] copies everything after the first item, every time round: n + (n−1) + … = n². Fix: Loop over the items directly instead of copying the rest of the list each time. Measured, the fix grows as O(n) instead of O(n²).",
    "moral": "A slice is a copy, and copies cost as much as what they copy.",
    "difficulty": 3,
-   "serial": 38
+   "serial": 38,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0039",
@@ -12306,7 +12442,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "pop(0) shifts every remaining item forward: n + (n−1) + … = n². Fix: Take from the end with pop(), or use collections.deque, which takes from the front in constant time. Measured, the fix grows as O(n) instead of O(n²).",
    "moral": "The front of a list is the expensive end.",
    "difficulty": 3,
-   "serial": 39
+   "serial": 39,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0040",
@@ -12350,7 +12487,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Each total re-adds everything before it: 1 + 2 + … + n = n². That is O(n²), quadratic. Measured: n = 32 took 1,124 steps, n = 512 took 263,684 (×235 for ×16 the input).",
    "moral": "If you just worked something out, do not work it out again.",
    "difficulty": 2,
-   "serial": 40
+   "serial": 40,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0041",
@@ -12393,7 +12531,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Each call makes two more, and the same values are worked out over and over: the calls double with each step of n. That is O(2ⁿ), exponential. Measured: n = 12 took 931 steps, n = 20 took 43,783 (×47 for ×1.667 the input).",
    "moral": "Solving the same small problem twice, many times over, is exponential.",
    "difficulty": 3,
-   "serial": 41
+   "serial": 41,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0042",
@@ -12434,7 +12573,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Each year starts from the balance the year before ended with, so the years form a chain: extra processors have nothing to do. Checked by running the loop's iterations in a shuffled order: the result changed, so each iteration depends on the one before.",
    "moral": "If every step needs the last result, the work cannot be shared out.",
    "difficulty": 1,
-   "serial": 42
+   "serial": 42,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0043",
@@ -12475,7 +12615,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Each new h is built from the previous h, so the order matters and the loop is a chain. Checked by running the loop's iterations in a shuffled order: the result changed, so each iteration depends on the one before.",
    "moral": "Order-dependent mixing is a chain, however simple each step looks.",
    "difficulty": 2,
-   "serial": 43
+   "serial": 43,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0044",
@@ -12512,7 +12653,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Even if the loop took no time at all, the 20% that cannot be split remains, so the job can never run more than 100 ÷ 20 = 5× faster (Amdahl's law). With 16 processors it reaches only 4.0×.",
    "moral": "The part that cannot be split sets the ceiling on speedup.",
    "difficulty": 2,
-   "serial": 44
+   "serial": 44,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0045",
@@ -12549,7 +12691,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Even if the loop took no time at all, the 10% that cannot be split remains, so the job can never run more than 100 ÷ 10 = 10× faster (Amdahl's law). With 16 processors it reaches only 6.4×.",
    "moral": "The part that cannot be split sets the ceiling on speedup.",
    "difficulty": 2,
-   "serial": 45
+   "serial": 45,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0046",
@@ -12586,7 +12729,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Even if the loop took no time at all, the 20% that cannot be split remains, so the job can never run more than 100 ÷ 20 = 5× faster (Amdahl's law). With 16 processors it reaches only 4.0×.",
    "moral": "The part that cannot be split sets the ceiling on speedup.",
    "difficulty": 2,
-   "serial": 46
+   "serial": 46,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0047",
@@ -12619,7 +12763,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Speedup with p processors is 1 ÷ (0.1 + 0.90 ÷ p): 3.1× at 4, 6.4× at 16, 8.8× at 64, creeping toward 10×.",
    "moral": "The part that cannot be split sets the ceiling on speedup.",
    "difficulty": 3,
-   "serial": 47
+   "serial": 47,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0048",
@@ -12652,7 +12797,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Speedup with p processors is 1 ÷ (0.25 + 0.75 ÷ p): 2.3× at 4, 3.4× at 16, 3.8× at 64, creeping toward 4×.",
    "moral": "The part that cannot be split sets the ceiling on speedup.",
    "difficulty": 3,
-   "serial": 48
+   "serial": 48,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0049",
@@ -12685,7 +12831,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Speedup with p processors is 1 ÷ (0.25 + 0.75 ÷ p): 2.3× at 4, 3.4× at 16, 3.8× at 64, creeping toward 4×.",
    "moral": "The part that cannot be split sets the ceiling on speedup.",
    "difficulty": 3,
-   "serial": 49
+   "serial": 49,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0050",
@@ -12785,7 +12932,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Tasks that do not wait on each other can run at once, so the job takes as long as its longest chain: B → D → E → F, 19 units. Halving D cuts that to 16. Speeding up a task off the longest chain changes nothing.",
    "moral": "A job is only as fast as its longest chain of waiting.",
    "difficulty": 1,
-   "serial": 50
+   "serial": 50,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0051",
@@ -12874,7 +13022,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "On one processor the job takes all its work: 23 units. With unlimited processors it still takes its longest chain: 12. The best speedup is 23 ÷ 12 ≈ 1.9×, however many processors you add.",
    "moral": "A job is only as fast as its longest chain of waiting.",
    "difficulty": 1,
-   "serial": 51
+   "serial": 51,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0052",
@@ -12973,7 +13122,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Tasks that do not wait on each other can run at once, so the job takes as long as its longest chain: C → D → E → F, 11 units. Halving F cuts that to 8.5. Speeding up a task off the longest chain changes nothing.",
    "moral": "A job is only as fast as its longest chain of waiting.",
    "difficulty": 1,
-   "serial": 52
+   "serial": 52,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0053",
@@ -13066,7 +13216,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "On one processor the job takes all its work: 21 units. With unlimited processors it still takes its longest chain: 14. The best speedup is 21 ÷ 14 ≈ 1.5×, however many processors you add.",
    "moral": "A job is only as fast as its longest chain of waiting.",
    "difficulty": 1,
-   "serial": 53
+   "serial": 53,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0054",
@@ -13166,7 +13317,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "On one processor the job takes all its work: 14 units. With unlimited processors it still takes its longest chain: 8. The best speedup is 14 ÷ 8 ≈ 1.8×, however many processors you add.",
    "moral": "A job is only as fast as its longest chain of waiting.",
    "difficulty": 2,
-   "serial": 54
+   "serial": 54,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0055",
@@ -13278,7 +13430,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Tasks that do not wait on each other can run at once, so the job takes as long as its longest chain: A → D → G, 14 units. Halving G cuts that to 11.5. Speeding up a task off the longest chain changes nothing.",
    "moral": "A job is only as fast as its longest chain of waiting.",
    "difficulty": 2,
-   "serial": 55
+   "serial": 55,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0056",
@@ -13385,7 +13538,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "On one processor the job takes all its work: 21 units. With unlimited processors it still takes its longest chain: 18. The best speedup is 21 ÷ 18 ≈ 1.2×, however many processors you add.",
    "moral": "A job is only as fast as its longest chain of waiting.",
    "difficulty": 2,
-   "serial": 56
+   "serial": 56,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0057",
@@ -13500,7 +13654,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Tasks that do not wait on each other can run at once, so the job takes as long as its longest chain: A → C → E → F, 16 units. Halving A cuts that to 14. Speeding up a task off the longest chain changes nothing.",
    "moral": "A job is only as fast as its longest chain of waiting.",
    "difficulty": 2,
-   "serial": 57
+   "serial": 57,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0058",
@@ -13623,7 +13778,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Tasks that do not wait on each other can run at once, so the job takes as long as its longest chain: A → E → G, 12 units. Halving G cuts that to 11.5. Speeding up a task off the longest chain changes nothing.",
    "moral": "A job is only as fast as its longest chain of waiting.",
    "difficulty": 3,
-   "serial": 58
+   "serial": 58,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0059",
@@ -13733,7 +13889,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "On one processor the job takes all its work: 30 units. With unlimited processors it still takes its longest chain: 21. The best speedup is 30 ÷ 21 ≈ 1.4×, however many processors you add.",
    "moral": "A job is only as fast as its longest chain of waiting.",
    "difficulty": 3,
-   "serial": 59
+   "serial": 59,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0060",
@@ -13861,7 +14018,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Tasks that do not wait on each other can run at once, so the job takes as long as its longest chain: A → C → D → F → H, 15 units. Halving C cuts that to 12.5. Speeding up a task off the longest chain changes nothing.",
    "moral": "A job is only as fast as its longest chain of waiting.",
    "difficulty": 3,
-   "serial": 60
+   "serial": 60,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0061",
@@ -13905,7 +14063,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Counted by running it: each pass reads 2 and writes 1 list items, 24 bytes, and does 2 arithmetic steps.",
    "moral": "Count the bytes as carefully as the arithmetic.",
    "difficulty": 1,
-   "serial": 61
+   "serial": 61,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0062",
@@ -13950,7 +14109,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Counted by running it: each pass reads 1 and writes 1 list items, 16 bytes, and does 6 arithmetic steps.",
    "moral": "Count the bytes as carefully as the arithmetic.",
    "difficulty": 1,
-   "serial": 62
+   "serial": 62,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0063",
@@ -13997,7 +14157,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Counted by running it: each pass reads 1 and writes 0 list items, 8 bytes, and does 2 arithmetic steps.",
    "moral": "Count the bytes as carefully as the arithmetic.",
    "difficulty": 1,
-   "serial": 63
+   "serial": 63,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0064",
@@ -14044,7 +14205,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Counted by running it: each pass reads 1 and writes 0 list items, 8 bytes, and does 7 arithmetic steps.",
    "moral": "Count the bytes as carefully as the arithmetic.",
    "difficulty": 1,
-   "serial": 64
+   "serial": 64,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0065",
@@ -14088,7 +14250,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Counted by running it: each pass reads 2 and writes 1 list items, 24 bytes, and does 3 arithmetic steps.",
    "moral": "Count the bytes as carefully as the arithmetic.",
    "difficulty": 1,
-   "serial": 65
+   "serial": 65,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0066",
@@ -14132,7 +14295,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Counted by running it: each pass reads 2 and writes 1 list items, 24 bytes, and does 1 arithmetic step.",
    "moral": "Count the bytes as carefully as the arithmetic.",
    "difficulty": 1,
-   "serial": 66
+   "serial": 66,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0067",
@@ -14176,7 +14340,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Counted by running it: each pass reads 1 and writes 1 list items, 16 bytes, and does 1 arithmetic step. That is 16 ÷ 1 = 16 bytes for each step.",
    "moral": "A fast processor spends its life waiting if each step needs new data.",
    "difficulty": 2,
-   "serial": 67
+   "serial": 67,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0068",
@@ -14220,7 +14385,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Counted by running it: each pass reads 2 and writes 1 list items, 24 bytes, and does 1 arithmetic step. That is 24 ÷ 1 = 24 bytes for each step.",
    "moral": "A fast processor spends its life waiting if each step needs new data.",
    "difficulty": 2,
-   "serial": 68
+   "serial": 68,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0069",
@@ -14262,7 +14428,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Counted by running it: each pass reads 1 and writes 0 list items, 8 bytes, and does 1 arithmetic step. One core uses 6 × 8 = 48 billion bytes a second. Memory moves 288, enough for 288 ÷ 48 = 6. After that, every core waits for data.",
    "moral": "Cores share the road to memory.",
    "difficulty": 3,
-   "serial": 69
+   "serial": 69,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0070",
@@ -14305,7 +14472,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Counted by running it: each pass reads 1 and writes 0 list items, 8 bytes, and does 7 arithmetic steps. One core uses 1 × 1.14 = 1.14 billion bytes a second. Memory moves 8, enough for 8 ÷ 1.14 = 7. After that, every core waits for data.",
    "moral": "Cores share the road to memory.",
    "difficulty": 3,
-   "serial": 70
+   "serial": 70,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0071",
@@ -14350,7 +14518,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "One running total. That is O(1). Measured: never more than 2 KB extra, from n = 1,000 to n = 16,000.",
    "moral": "One pass, one answer: the three lenses can agree.",
    "difficulty": 1,
-   "serial": 71
+   "serial": 71,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0072",
@@ -14400,7 +14569,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "A few numbers, whatever n is. That is O(1). Measured: never more than 2 KB extra, from n = 1,000 to n = 16,000.",
    "moral": "Data you never touch costs nothing to move.",
    "difficulty": 1,
-   "serial": 72
+   "serial": 72,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0073",
@@ -14449,7 +14619,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "n steps for each of n items. That is O(n²). Measured: n = 32 took 2,212 steps, n = 256 took 132,356 (×60 for ×8 the input).",
    "moral": "Plenty of arithmetic on little data is work that cores love.",
    "difficulty": 1,
-   "serial": 73
+   "serial": 73,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0074",
@@ -14498,7 +14669,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Three numbers, whatever n is. That is O(1). Measured: never more than 2 KB extra, from n = 32 to n = 256.",
    "moral": "Plenty of arithmetic on little data is work that cores love.",
    "difficulty": 1,
-   "serial": 74
+   "serial": 74,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0075",
@@ -14544,7 +14716,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "n × n numbers are kept. That is O(n²). Measured: n = 32 took 30,512 bytes, n = 256 took 2,094,752 (×69 for ×8 the input).",
    "moral": "A table of every pair is n squared three times over.",
    "difficulty": 1,
-   "serial": 75
+   "serial": 75,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0076",
@@ -14589,7 +14762,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "One number. That is O(1). Measured: never more than 2 KB extra, from n = 1,000 to n = 16,000.",
    "moral": "A loop can be long and never touch memory.",
    "difficulty": 1,
-   "serial": 76
+   "serial": 76,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0077",
@@ -14631,7 +14805,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Nothing is kept. That is O(1). Measured: never more than 2 KB extra, from n = 1,000 to n = 16,000.",
    "moral": "Some questions are the same size whatever the data.",
    "difficulty": 1,
-   "serial": 77
+   "serial": 77,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0078",
@@ -14679,7 +14854,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Two numbers, whatever n is. That is O(1). Measured: never more than 2 KB extra, from n = 1,000 to n = 16,000.",
    "moral": "Every extra pass is another trip to memory.",
    "difficulty": 1,
-   "serial": 78
+   "serial": 78,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0079",
@@ -14724,7 +14900,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "One read and one write for each item. That is O(n). Measured: n = 64 took 128 reads and writes, n = 1,024 took 2,048 (×16 for ×16 the input).",
    "moral": "A copy costs time, space and traffic.",
    "difficulty": 2,
-   "serial": 79
+   "serial": 79,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0080",
@@ -14770,7 +14947,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Every entry is written. That is O(n²). Measured: n = 32 took 1,024 reads and writes, n = 256 took 65,536 (×64 for ×8 the input).",
    "moral": "A table of every pair is n squared three times over.",
    "difficulty": 2,
-   "serial": 80
+   "serial": 80,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0081",
@@ -14808,7 +14986,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "The steps grow as O(n) and the reads and writes as O(n). Each step keeps needing about as much data, so memory speed matters as much as the cores. Each item is read once.",
    "moral": "One pass, one answer: the three lenses can agree.",
    "difficulty": 3,
-   "serial": 81
+   "serial": 81,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0082",
@@ -14851,7 +15030,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "The steps grow as O(log n) and the reads and writes as O(log n). Each step keeps needing about as much data, so memory speed matters as much as the cores. It reads one item each time it halves the list, and never the rest.",
    "moral": "Data you never touch costs nothing to move.",
    "difficulty": 3,
-   "serial": 82
+   "serial": 82,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0083",
@@ -14890,7 +15070,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "The steps grow as O(n²) and the reads and writes as O(n²). Each step keeps needing about as much data, so memory speed matters as much as the cores. Every one of the n × n steps reads from the list again.",
    "moral": "Holding little is not the same as moving little.",
    "difficulty": 3,
-   "serial": 83
+   "serial": 83,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0084",
@@ -14928,7 +15109,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "The steps grow as O(n) and the reads and writes as O(n). Each step keeps needing about as much data, so memory speed matters as much as the cores. One read and one write for each item.",
    "moral": "A copy costs time, space and traffic.",
    "difficulty": 3,
-   "serial": 84
+   "serial": 84,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0085",
@@ -14966,7 +15148,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "The steps grow as O(n) and the reads and writes as O(1). It works longer and longer on each item it fetches, so fast cores pay off. One item is read at the start; after that nothing moves.",
    "moral": "A loop can be long and never touch memory.",
    "difficulty": 3,
-   "serial": 85
+   "serial": 85,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0086",
@@ -15001,7 +15184,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "The steps grow as O(1) and the reads and writes as O(1). Each step keeps needing about as much data, so memory speed matters as much as the cores. Two reads, whatever n is.",
    "moral": "Some questions are the same size whatever the data.",
    "difficulty": 3,
-   "serial": 86
+   "serial": 86,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0087",
@@ -15042,7 +15226,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "The steps grow as O(n log n) and the reads and writes as O(n log n). Each step keeps needing about as much data, so memory speed matters as much as the cores. Each pass reads the whole list again.",
    "moral": "Every extra pass is another trip to memory.",
    "difficulty": 3,
-   "serial": 87
+   "serial": 87,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0088",
@@ -15083,7 +15268,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "The steps grow as O(n²) and the reads and writes as O(n²). Each step keeps needing about as much data, so memory speed matters as much as the cores. Early items are read again for every later total.",
    "moral": "Starting over moves the same data again and again.",
    "difficulty": 3,
-   "serial": 88
+   "serial": 88,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0089",
@@ -15117,7 +15303,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Each message takes 6 + 32 ÷ 8 = 10 µs, and there are 30: 300 µs.",
    "moral": "Pack before you post: the trip costs more than the cargo.",
    "difficulty": 1,
-   "serial": 89
+   "serial": 89,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0090",
@@ -15151,7 +15338,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "The number that have it doubles each round, so 7 rounds reach 128 machines, at least 100.",
    "moral": "Let everyone who knows help tell the rest.",
    "difficulty": 1,
-   "serial": 90
+   "serial": 90,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0091",
@@ -15185,7 +15373,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "It has a neighbor on each of its two long sides, and sends 60 values to each: 120. (Counted cell by cell.)",
    "moral": "Cut the work so that the edges are short.",
    "difficulty": 2,
-   "serial": 91
+   "serial": 91,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0092",
@@ -15219,7 +15408,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "80 × 79 = 6320, which is 4.05 times 1560.",
    "moral": "Everyone talking to everyone grows as the square.",
    "difficulty": 2,
-   "serial": 92
+   "serial": 92,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0093",
@@ -15253,7 +15443,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "256 ÷ 16 = 16 seconds of work, plus 16 × 4 = 64 of talking: 80.",
    "moral": "Past some point, adding machines adds only conversation.",
    "difficulty": 3,
-   "serial": 93
+   "serial": 93,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0094",
@@ -15287,7 +15478,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "30 ÷ (30 + 10) is about 75%.",
    "moral": "Measure the talking before blaming the computing.",
    "difficulty": 3,
-   "serial": 94
+   "serial": 94,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0095",
@@ -15329,7 +15521,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "A line serves 8 reads. Run through the simulated cache: 1,600 accesses, 200 fetches.",
    "moral": "Neighbors travel together. Use them together.",
    "difficulty": 1,
-   "serial": 95
+   "serial": 95,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0096",
@@ -15372,7 +15565,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Along a row, 8 neighbors share a line. Run through the simulated cache: 2,304 accesses, 288 fetches.",
    "moral": "Walk along the rows you stored.",
    "difficulty": 2,
-   "serial": 96
+   "serial": 96,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0097",
@@ -15414,7 +15608,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "Eight wanted numbers share each line. Run through the simulated cache: 400 accesses, 50 fetches.",
    "moral": "Store together what is used together.",
    "difficulty": 2,
-   "serial": 97
+   "serial": 97,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0098",
@@ -15457,7 +15652,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "The list is 16 lines and fits, so only the first pass fetches. Run through the simulated cache: 512 accesses, 16 fetches.",
    "moral": "It fits or it does not: that is the cliff.",
    "difficulty": 3,
-   "serial": 98
+   "serial": 98,
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0099",
@@ -15501,7 +15697,8 @@ window.SCALEFABLES_BANK = {
    "explanation": "The last 16 lines are still there for the way back. Run through the simulated cache: 800 accesses, 84 fetches.",
    "moral": "What you used last is the cheapest to use next.",
    "difficulty": 3,
-   "serial": 99
+   "serial": 99,
+   "puzzleVersion": 1
   }
  ]
 };
