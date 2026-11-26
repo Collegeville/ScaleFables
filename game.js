@@ -234,6 +234,20 @@
         </ul>
         <p>Every answer is tap only, and you get two tries. Every growth rate was measured by running the code at several sizes, so the answers are checked, not asserted.</p>
         <p>ScaleFables is part of the Fables family of games, which keep people sharp at the skills AI now does quickly, so they can still judge its work.</p>`,
+      about: `
+        <h2>Why these puzzles</h2>
+        <p>ScaleFables is a daily puzzle about how software grows. Each day brings a piece of code, a diagram of tasks or a short description of a program, with questions about its steps, its memory, the data it moves, and what more processors would do.</p>
+        <h2>Why now</h2>
+        <p>AI can produce code that works on a small example and collapses on real data. Whether a program scales doesn't show in a single run. It takes an instinct for growth rates, hidden costs and the limits of parallel hardware, which lets you ask the right questions about any code, whoever or whatever wrote it.</p>
+        <p>Small inputs flatter every program.</p>
+        <h2>What you'll learn</h2>
+        <ol>
+          <li><strong>Growth rates:</strong> how the steps grow as the input grows, and why a loop inside a loop is n squared until proven otherwise.</li>
+          <li><strong>Hidden costs:</strong> the line that looks cheap but repeats work on every pass.</li>
+          <li><strong>Memory and data movement:</strong> what a program holds, and how much data it moves for each step of arithmetic.</li>
+          <li><strong>Parallel limits:</strong> work that depends on other work, the longest chain of waiting, and the part that can't be split (Amdahl's law).</li>
+          <li><strong>Real machines:</strong> caches, memory speed, and the cost of messages between machines.</li>
+        </ol>`,
     },
 
     bank: window.SCALEFABLES_BANK,
