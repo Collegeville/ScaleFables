@@ -10633,6 +10633,3316 @@ window.SCALEFABLES_BANK = {
    "level": "capstone",
    "serial": 98,
    "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0099",
+   "parts": [
+    {
+     "id": "sf-d-0099a",
+     "context": {
+      "kind": "code",
+      "title": "Finds the smallest and the largest value. Two versions give the same answer:",
+      "lines": [
+       "def extremes_a(a, n):",
+       "    return min(a), max(a)",
+       "",
+       "def extremes_b(a, n):",
+       "    lo = a[0]",
+       "    hi = a[0]",
+       "    for x in a:",
+       "        if x < lo:",
+       "            lo = x",
+       "        if x > hi:",
+       "            hi = x",
+       "    return lo, hi"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how do the steps of version A grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Two passes over the list. That is O(n). Measured: n = 64 took 130 steps, n = 1,024 took 2,050 (×16 for ×16 the input)."
+    },
+    {
+     "id": "sf-d-0099b",
+     "context": {
+      "kind": "code",
+      "title": "Finds the smallest and the largest value. Two versions give the same answer:",
+      "lines": [
+       "def extremes_a(a, n):",
+       "    return min(a), max(a)",
+       "",
+       "def extremes_b(a, n):",
+       "    lo = a[0]",
+       "    hi = a[0]",
+       "    for x in a:",
+       "        if x < lo:",
+       "            lo = x",
+       "        if x > hi:",
+       "            hi = x",
+       "    return lo, hi"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Versus",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "For a very large n, which version takes fewer steps?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      },
+      {
+       "label": "About the same"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Both grow as O(n), so neither pulls away; only a constant factor separates them. Measured at n = 256: version A took 514 steps and version B took 1,284.",
+     "moral": "Two passes or one: the same growth, so measure before you rewrite."
+    }
+   ],
+   "difficulty": 1.3,
+   "difficultyInputs": {
+    "level": 1,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "two-ways"
+   ],
+   "capstone": false,
+   "pool": "two-ways",
+   "date": "2027-03-01",
+   "level": 1,
+   "serial": 99,
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-d-0100",
+   "parts": [
+    {
+     "id": "sf-d-0100a",
+     "context": {
+      "kind": "code",
+      "title": "Raises 1.0001 to the power n. Two versions give the same answer:",
+      "lines": [
+       "def power_a(a, n):",
+       "    r = 1.0",
+       "    for i in range(n):",
+       "        r = r * 1.0001",
+       "    return r",
+       "",
+       "def power_b(a, n):",
+       "    r = 1.0",
+       "    x = 1.0001",
+       "    k = n",
+       "    while k > 0:",
+       "        if k % 2 == 1:",
+       "            r = r * x",
+       "        x = x * x",
+       "        k = k // 2",
+       "    return r"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how do the steps of version B grow?",
+     "choices": [
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Squaring doubles the power each time, so k halves each pass. That is O(log n). Measured: n = 64 took 35 steps, n = 1,024 took 51 (×1.5 for ×16 the input)."
+    },
+    {
+     "id": "sf-d-0100b",
+     "context": {
+      "kind": "code",
+      "title": "Raises 1.0001 to the power n. Two versions give the same answer:",
+      "lines": [
+       "def power_a(a, n):",
+       "    r = 1.0",
+       "    for i in range(n):",
+       "        r = r * 1.0001",
+       "    return r",
+       "",
+       "def power_b(a, n):",
+       "    r = 1.0",
+       "    x = 1.0001",
+       "    k = n",
+       "    while k > 0:",
+       "        if k % 2 == 1:",
+       "            r = r * x",
+       "        x = x * x",
+       "        k = k // 2",
+       "    return r"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Versus",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "For a very large n, which version takes fewer steps?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      },
+      {
+       "label": "About the same"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Version B grows as O(log n) and version A as O(n), so for large n version B wins, by more and more. Measured at n = 256: version A took 516 steps and version B took 43.",
+     "moral": "Halving the problem each pass beats chipping at it, once the problem is big enough."
+    }
+   ],
+   "difficulty": 2.3,
+   "difficultyInputs": {
+    "level": 2,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "two-ways"
+   ],
+   "capstone": false,
+   "pool": "two-ways",
+   "date": "2027-03-02",
+   "level": 2,
+   "serial": 100,
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-d-0101",
+   "parts": [
+    {
+     "id": "sf-d-0101a",
+     "context": {
+      "kind": "code",
+      "title": "Says whether a list holds the same value twice. Two versions give the same answer:",
+      "lines": [
+       "def has_repeat_a(a, n):",
+       "    for i in range(n):",
+       "        for j in range(i + 1, n):",
+       "            if a[i] == a[j]:",
+       "                return True",
+       "    return False",
+       "",
+       "def has_repeat_b(a, n):",
+       "    seen = set()",
+       "    for x in a:",
+       "        if x in seen:",
+       "            return True",
+       "        seen.add(x)",
+       "    return False"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how do the steps of version A grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      }
+     ],
+     "answer": 2,
+     "explanation": "It compares every pair of items. That is O(n²). Measured: n = 32 took 1,059 steps, n = 256 took 65,795 (×62 for ×8 the input)."
+    },
+    {
+     "id": "sf-d-0101b",
+     "context": {
+      "kind": "code",
+      "title": "Says whether a list holds the same value twice. Two versions give the same answer:",
+      "lines": [
+       "def has_repeat_a(a, n):",
+       "    for i in range(n):",
+       "        for j in range(i + 1, n):",
+       "            if a[i] == a[j]:",
+       "                return True",
+       "    return False",
+       "",
+       "def has_repeat_b(a, n):",
+       "    seen = set()",
+       "    for x in a:",
+       "        if x in seen:",
+       "            return True",
+       "        seen.add(x)",
+       "    return False"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Memory",
+     "kind": "curve",
+     "lens": "memory",
+     "prompt": "As n grows, how does the extra memory version B holds grow?",
+     "choices": [
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "A set that grows to hold every item. That is O(n). Measured: n = 1,000 took 40,960 bytes, n = 16,000 took 655,360 (×16 for ×16 the input).",
+     "moral": "A set trades memory for time, and usually wins."
+    }
+   ],
+   "difficulty": 3.4,
+   "difficultyInputs": {
+    "level": 3,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "two-ways"
+   ],
+   "capstone": false,
+   "pool": "two-ways",
+   "date": "2027-03-03",
+   "level": 3,
+   "serial": 101,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0102",
+   "parts": [
+    {
+     "id": "sf-d-0102a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up a list, serving its items first in, first out. Two versions give the same answer:",
+      "lines": [
+       "def serve_a(a, n):",
+       "    q = a[:]",
+       "    t = 0",
+       "    while q:",
+       "        t = t + q.pop(0)",
+       "    return t",
+       "",
+       "def serve_b(a, n):",
+       "    t = 0",
+       "    front = 0",
+       "    while front < n:",
+       "        t = t + a[front]",
+       "        front = front + 1",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Versus",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "For a very large n, which version takes fewer steps?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      },
+      {
+       "label": "About the same"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Version B grows as O(n) and version A as O(n²), so for large n version B wins, by more and more. Measured at n = 256: version A took 33,669 steps and version B took 773."
+    },
+    {
+     "id": "sf-d-0102b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up a list, serving its items first in, first out. Two versions give the same answer:",
+      "lines": [
+       "def serve_a(a, n):",
+       "    q = a[:]",
+       "    t = 0",
+       "    while q:",
+       "        t = t + q.pop(0)",
+       "    return t",
+       "",
+       "def serve_b(a, n):",
+       "    t = 0",
+       "    front = 0",
+       "    while front < n:",
+       "        t = t + a[front]",
+       "        front = front + 1",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Memory",
+     "kind": "curve",
+     "lens": "memory",
+     "prompt": "As n grows, how does the extra memory version A holds grow?",
+     "choices": [
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "A copy of the list. That is O(n). Measured: n = 64 took 560 bytes, n = 512 took 4,144 (×7.4 for ×8 the input).",
+     "moral": "Move a marker, not the data."
+    }
+   ],
+   "difficulty": 4.4,
+   "difficultyInputs": {
+    "level": 4,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "two-ways"
+   ],
+   "capstone": false,
+   "pool": "two-ways",
+   "date": "2027-03-04",
+   "level": 4,
+   "serial": 102,
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-d-0103",
+   "parts": [
+    {
+     "id": "sf-d-0103a",
+     "context": {
+      "kind": "code",
+      "title": "Finds where n // 2 sits in a sorted list. Two versions give the same answer:",
+      "lines": [
+       "def locate_a(a, n):",
+       "    want = n // 2",
+       "    for i in range(n):",
+       "        if a[i] >= want:",
+       "            return i",
+       "    return n",
+       "",
+       "def locate_b(a, n):",
+       "    want = n // 2",
+       "    lo, hi = 0, n",
+       "    while lo < hi:",
+       "        mid = (lo + hi) // 2",
+       "        if a[mid] < want:",
+       "            lo = mid + 1",
+       "        else:",
+       "            hi = mid",
+       "    return lo"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how do the steps of version B grow?",
+     "choices": [
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Each step halves what is left. That is O(log n). Measured: n = 64 took 29 steps, n = 1,024 took 45 (×1.6 for ×16 the input)."
+    },
+    {
+     "id": "sf-d-0103b",
+     "context": {
+      "kind": "code",
+      "title": "Finds where n // 2 sits in a sorted list. Two versions give the same answer:",
+      "lines": [
+       "def locate_a(a, n):",
+       "    want = n // 2",
+       "    for i in range(n):",
+       "        if a[i] >= want:",
+       "            return i",
+       "    return n",
+       "",
+       "def locate_b(a, n):",
+       "    want = n // 2",
+       "    lo, hi = 0, n",
+       "    while lo < hi:",
+       "        mid = (lo + hi) // 2",
+       "        if a[mid] < want:",
+       "            lo = mid + 1",
+       "        else:",
+       "            hi = mid",
+       "    return lo"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Small n",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "At n = 4, which version takes fewer steps?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Measured at n = 4: version A took 9 steps and version B took 13. Growth is not the whole story: version A has fewer steps to start with, so it wins while n is small, even though it loses for large n.",
+     "moral": "Sorted data is a promise; binary search collects on it."
+    }
+   ],
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "two-ways"
+   ],
+   "capstone": false,
+   "pool": "two-ways",
+   "date": "2027-03-05",
+   "level": 5,
+   "serial": 103,
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-d-0104",
+   "parts": [
+    {
+     "id": "sf-d-0104a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the squares of the items. Two versions give the same answer:",
+      "lines": [
+       "def square_sum_a(a, n):",
+       "    sq = make_list()",
+       "    for x in a:",
+       "        sq.append(x * x)",
+       "    return sum(sq)",
+       "",
+       "def square_sum_b(a, n):",
+       "    t = 0",
+       "    for x in a:",
+       "        t = t + x * x",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Versus",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "For a very large n, which version takes fewer steps?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      },
+      {
+       "label": "About the same"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Both grow as O(n), so neither pulls away; only a constant factor separates them. Measured at n = 256: version A took 1,028 steps and version B took 772."
+    },
+    {
+     "id": "sf-d-0104b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the squares of the items. Two versions give the same answer:",
+      "lines": [
+       "def square_sum_a(a, n):",
+       "    sq = make_list()",
+       "    for x in a:",
+       "        sq.append(x * x)",
+       "    return sum(sq)",
+       "",
+       "def square_sum_b(a, n):",
+       "    t = 0",
+       "    for x in a:",
+       "        t = t + x * x",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Memory",
+     "kind": "curve",
+     "lens": "memory",
+     "prompt": "As n grows, how does the extra memory version A holds grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "A list of n squares. That is O(n). Measured: n = 1,000 took 36,292 bytes, n = 16,000 took 584,068 (×16 for ×16 the input).",
+     "moral": "Same speed, different memory: a list you only add up need not exist."
+    }
+   ],
+   "difficulty": 6.4,
+   "difficultyInputs": {
+    "level": 6,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "two-ways"
+   ],
+   "capstone": false,
+   "pool": "two-ways",
+   "date": "2027-03-06",
+   "level": 6,
+   "serial": 104,
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-d-0105",
+   "parts": [
+    {
+     "id": "sf-d-0105a",
+     "context": {
+      "kind": "code",
+      "title": "Counts how many of 0, 1, ..., n - 1 are in a sorted list. Two versions give the same answer:",
+      "lines": [
+       "def found_a(a, n):",
+       "    c = 0",
+       "    for i in range(n):",
+       "        if i in a:",
+       "            c += 1",
+       "    return c",
+       "",
+       "def found_b(a, n):",
+       "    c = 0",
+       "    for i in range(n):",
+       "        lo, hi = 0, n",
+       "        while hi - lo > 1:",
+       "            mid = (lo + hi) // 2",
+       "            if a[mid] > i:",
+       "                hi = mid",
+       "            else:",
+       "                lo = mid",
+       "        if a[lo] == i:",
+       "            c += 1",
+       "    return c"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how do the steps of version B grow?",
+     "choices": [
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Each search halves the list until one item is left: log n steps, n times. That is O(n log n). Measured: n = 64 took 1,860 steps, n = 1,024 took 46,084 (×25 for ×16 the input)."
+    },
+    {
+     "id": "sf-d-0105b",
+     "context": {
+      "kind": "code",
+      "title": "Counts how many of 0, 1, ..., n - 1 are in a sorted list. Two versions give the same answer:",
+      "lines": [
+       "def found_a(a, n):",
+       "    c = 0",
+       "    for i in range(n):",
+       "        if i in a:",
+       "            c += 1",
+       "    return c",
+       "",
+       "def found_b(a, n):",
+       "    c = 0",
+       "    for i in range(n):",
+       "        lo, hi = 0, n",
+       "        while hi - lo > 1:",
+       "            mid = (lo + hi) // 2",
+       "            if a[mid] > i:",
+       "                hi = mid",
+       "            else:",
+       "                lo = mid",
+       "        if a[lo] == i:",
+       "            c += 1",
+       "    return c"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Versus",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "For a very large n, which version takes fewer steps?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      },
+      {
+       "label": "About the same"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Version B grows as O(n log n) and version A as O(n²), so for large n version B wins, by more and more. Measured at n = 256: version A took 33,668 steps and version B took 9,476."
+    },
+    {
+     "id": "sf-d-0105c",
+     "context": {
+      "kind": "code",
+      "title": "Counts how many of 0, 1, ..., n - 1 are in a sorted list. Two versions give the same answer:",
+      "lines": [
+       "def found_a(a, n):",
+       "    c = 0",
+       "    for i in range(n):",
+       "        if i in a:",
+       "            c += 1",
+       "    return c",
+       "",
+       "def found_b(a, n):",
+       "    c = 0",
+       "    for i in range(n):",
+       "        lo, hi = 0, n",
+       "        while hi - lo > 1:",
+       "            mid = (lo + hi) // 2",
+       "            if a[mid] > i:",
+       "                hi = mid",
+       "            else:",
+       "                lo = mid",
+       "        if a[lo] == i:",
+       "            c += 1",
+       "    return c"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Small n",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "At n = 4, which version takes fewer steps?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Measured at n = 4: version A took 26 steps and version B took 56. Growth is not the whole story: version A has fewer steps to start with, so it wins while n is small, even though it loses for large n.",
+     "moral": "The cleverer method can lose on small inputs and still win where it matters."
+    }
+   ],
+   "difficulty": 8.4,
+   "difficultyInputs": {
+    "level": 8,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 3,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "two-ways"
+   ],
+   "capstone": true,
+   "pool": "two-ways",
+   "date": "2027-03-07",
+   "level": "capstone",
+   "serial": 105,
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-d-0106",
+   "parts": [
+    {
+     "id": "sf-d-0106a",
+     "context": {
+      "kind": "code",
+      "title": "Says whether a list is in order. Two versions give the same answer:",
+      "lines": [
+       "def in_order_a(a, n):",
+       "    for i in range(n):",
+       "        for j in range(i + 1, n):",
+       "            if a[i] > a[j]:",
+       "                return False",
+       "    return True",
+       "",
+       "def in_order_b(a, n):",
+       "    for i in range(n - 1):",
+       "        if a[i] > a[i + 1]:",
+       "            return False",
+       "    return True"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how do the steps of version B grow?",
+     "choices": [
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "If each neighbor is in order, the whole list is. That is O(n). Measured: n = 64 took 129 steps, n = 1,024 took 2,049 (×16 for ×16 the input)."
+    },
+    {
+     "id": "sf-d-0106b",
+     "context": {
+      "kind": "code",
+      "title": "Says whether a list is in order. Two versions give the same answer:",
+      "lines": [
+       "def in_order_a(a, n):",
+       "    for i in range(n):",
+       "        for j in range(i + 1, n):",
+       "            if a[i] > a[j]:",
+       "                return False",
+       "    return True",
+       "",
+       "def in_order_b(a, n):",
+       "    for i in range(n - 1):",
+       "        if a[i] > a[i + 1]:",
+       "            return False",
+       "    return True"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Versus",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "For a very large n, which version takes fewer steps?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      },
+      {
+       "label": "About the same"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Version B grows as O(n) and version A as O(n²), so for large n version B wins, by more and more. Measured at n = 256: version A took 65,795 steps and version B took 513.",
+     "moral": "Checking neighbors is enough when order passes along."
+    }
+   ],
+   "difficulty": 1.3,
+   "difficultyInputs": {
+    "level": 1,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "two-ways"
+   ],
+   "capstone": false,
+   "pool": "two-ways",
+   "date": "2027-03-08",
+   "level": 1,
+   "serial": 106,
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-d-0107",
+   "parts": [
+    {
+     "id": "sf-d-0107a",
+     "context": {
+      "kind": "code",
+      "title": "Makes a reversed copy of a list. Two versions give the same answer:",
+      "lines": [
+       "def reversed_a(a, n):",
+       "    out = make_list()",
+       "    for x in a:",
+       "        out.insert(0, x)",
+       "    return out",
+       "",
+       "def reversed_b(a, n):",
+       "    out = make_list()",
+       "    for i in range(n):",
+       "        out.append(a[n - 1 - i])",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how do the steps of version A grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Each insert at the front moves every item already there. That is O(n²). Measured: n = 32 took 597 steps, n = 256 took 33,413 (×56 for ×8 the input)."
+    },
+    {
+     "id": "sf-d-0107b",
+     "context": {
+      "kind": "code",
+      "title": "Makes a reversed copy of a list. Two versions give the same answer:",
+      "lines": [
+       "def reversed_a(a, n):",
+       "    out = make_list()",
+       "    for x in a:",
+       "        out.insert(0, x)",
+       "    return out",
+       "",
+       "def reversed_b(a, n):",
+       "    out = make_list()",
+       "    for i in range(n):",
+       "        out.append(a[n - 1 - i])",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Versus",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "For a very large n, which version takes fewer steps?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      },
+      {
+       "label": "About the same"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Version B grows as O(n) and version A as O(n²), so for large n version B wins, by more and more. Measured at n = 256: version A took 33,413 steps and version B took 516.",
+     "moral": "The front of a list is the expensive end."
+    }
+   ],
+   "difficulty": 2.3,
+   "difficultyInputs": {
+    "level": 2,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "two-ways"
+   ],
+   "capstone": false,
+   "pool": "two-ways",
+   "date": "2027-03-09",
+   "level": 2,
+   "serial": 107,
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-d-0108",
+   "parts": [
+    {
+     "id": "sf-d-0108a",
+     "context": {
+      "kind": "code",
+      "title": "Counts how often each value appears in a list. Two versions give the same answer:",
+      "lines": [
+       "def tally_a(a, n):",
+       "    counts = {}",
+       "    for x in a:",
+       "        counts[x] = a.count(x)",
+       "    return counts",
+       "",
+       "def tally_b(a, n):",
+       "    counts = {}",
+       "    for x in a:",
+       "        counts[x] = counts.get(x, 0) + 1",
+       "    return counts"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how do the steps of version A grow?",
+     "choices": [
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "“count” walks the whole list, once for every item. That is O(n²). Measured: n = 32 took 1,124 steps, n = 256 took 66,308 (×59 for ×8 the input)."
+    },
+    {
+     "id": "sf-d-0108b",
+     "context": {
+      "kind": "code",
+      "title": "Counts how often each value appears in a list. Two versions give the same answer:",
+      "lines": [
+       "def tally_a(a, n):",
+       "    counts = {}",
+       "    for x in a:",
+       "        counts[x] = a.count(x)",
+       "    return counts",
+       "",
+       "def tally_b(a, n):",
+       "    counts = {}",
+       "    for x in a:",
+       "        counts[x] = counts.get(x, 0) + 1",
+       "    return counts"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Memory",
+     "kind": "curve",
+     "lens": "memory",
+     "prompt": "As n grows, how does the extra memory version B holds grow?",
+     "choices": [
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      }
+     ],
+     "answer": 3,
+     "explanation": "A count for each value. That is O(n). Measured: n = 1,000 took 55,352 bytes, n = 16,000 took 884,792 (×16 for ×16 the input).",
+     "moral": "A built-in that walks the list is still a walk."
+    }
+   ],
+   "difficulty": 3.4,
+   "difficultyInputs": {
+    "level": 3,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "two-ways"
+   ],
+   "capstone": false,
+   "pool": "two-ways",
+   "date": "2027-03-10",
+   "level": 3,
+   "serial": 108,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0109",
+   "parts": [
+    {
+     "id": "sf-d-0109a",
+     "context": {
+      "kind": "code",
+      "title": "Says whether two different items add up to -1. Two versions give the same answer:",
+      "lines": [
+       "def pair_sum_a(a, n):",
+       "    for i in range(n):",
+       "        for j in range(i + 1, n):",
+       "            if a[i] + a[j] == -1:",
+       "                return True",
+       "    return False",
+       "",
+       "def pair_sum_b(a, n):",
+       "    seen = set()",
+       "    for x in a:",
+       "        if -1 - x in seen:",
+       "            return True",
+       "        seen.add(x)",
+       "    return False"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Versus",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "For a very large n, which version takes fewer steps?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      },
+      {
+       "label": "About the same"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Version B grows as O(n) and version A as O(n²), so for large n version B wins, by more and more. Measured at n = 256: version A took 65,795 steps and version B took 1,028."
+    },
+    {
+     "id": "sf-d-0109b",
+     "context": {
+      "kind": "code",
+      "title": "Says whether two different items add up to -1. Two versions give the same answer:",
+      "lines": [
+       "def pair_sum_a(a, n):",
+       "    for i in range(n):",
+       "        for j in range(i + 1, n):",
+       "            if a[i] + a[j] == -1:",
+       "                return True",
+       "    return False",
+       "",
+       "def pair_sum_b(a, n):",
+       "    seen = set()",
+       "    for x in a:",
+       "        if -1 - x in seen:",
+       "            return True",
+       "        seen.add(x)",
+       "    return False"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Memory",
+     "kind": "curve",
+     "lens": "memory",
+     "prompt": "As n grows, how does the extra memory version B holds grow?",
+     "choices": [
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "A set of every item seen. That is O(n). Measured: n = 1,000 took 40,960 bytes, n = 16,000 took 655,360 (×16 for ×16 the input).",
+     "moral": "Ask “have I seen my partner?” instead of trying every pair."
+    }
+   ],
+   "difficulty": 4.4,
+   "difficultyInputs": {
+    "level": 4,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "two-ways"
+   ],
+   "capstone": false,
+   "pool": "two-ways",
+   "date": "2027-03-11",
+   "level": 4,
+   "serial": 109,
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-d-0110",
+   "parts": [
+    {
+     "id": "sf-d-0110a",
+     "context": {
+      "kind": "code",
+      "title": "Raises 1.0001 to the power n. Two versions give the same answer:",
+      "lines": [
+       "def power_a(a, n):",
+       "    r = 1.0",
+       "    for i in range(n):",
+       "        r = r * 1.0001",
+       "    return r",
+       "",
+       "def power_b(a, n):",
+       "    r = 1.0",
+       "    x = 1.0001",
+       "    k = n",
+       "    while k > 0:",
+       "        if k % 2 == 1:",
+       "            r = r * x",
+       "        x = x * x",
+       "        k = k // 2",
+       "    return r"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how do the steps of version A grow?",
+     "choices": [
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "One multiplication for each power. That is O(n). Measured: n = 64 took 132 steps, n = 1,024 took 2,052 (×16 for ×16 the input)."
+    },
+    {
+     "id": "sf-d-0110b",
+     "context": {
+      "kind": "code",
+      "title": "Raises 1.0001 to the power n. Two versions give the same answer:",
+      "lines": [
+       "def power_a(a, n):",
+       "    r = 1.0",
+       "    for i in range(n):",
+       "        r = r * 1.0001",
+       "    return r",
+       "",
+       "def power_b(a, n):",
+       "    r = 1.0",
+       "    x = 1.0001",
+       "    k = n",
+       "    while k > 0:",
+       "        if k % 2 == 1:",
+       "            r = r * x",
+       "        x = x * x",
+       "        k = k // 2",
+       "    return r"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Small n",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "At n = 4, which version takes fewer steps?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Measured at n = 4: version A took 12 steps and version B took 19. Growth is not the whole story: version A has fewer steps to start with, so it wins while n is small, even though it loses for large n.",
+     "moral": "Halving the problem each pass beats chipping at it, once the problem is big enough."
+    }
+   ],
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "two-ways"
+   ],
+   "capstone": false,
+   "pool": "two-ways",
+   "date": "2027-03-12",
+   "level": 5,
+   "serial": 110,
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-d-0111",
+   "parts": [
+    {
+     "id": "sf-d-0111a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the first k items, for every k from 1 to n. Two versions give the same answer:",
+      "lines": [
+       "def first_sums_a(a, n):",
+       "    out = make_list()",
+       "    for k in range(1, n + 1):",
+       "        out.append(sum(a[:k]))",
+       "    return out",
+       "",
+       "def first_sums_b(a, n):",
+       "    out = make_list()",
+       "    t = 0",
+       "    for x in a:",
+       "        t = t + x",
+       "        out.append(t)",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how do the steps of version A grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Each sum copies and adds up k items again. That is O(n²). Measured: n = 32 took 1,124 steps, n = 256 took 66,308 (×59 for ×8 the input)."
+    },
+    {
+     "id": "sf-d-0111b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the first k items, for every k from 1 to n. Two versions give the same answer:",
+      "lines": [
+       "def first_sums_a(a, n):",
+       "    out = make_list()",
+       "    for k in range(1, n + 1):",
+       "        out.append(sum(a[:k]))",
+       "    return out",
+       "",
+       "def first_sums_b(a, n):",
+       "    out = make_list()",
+       "    t = 0",
+       "    for x in a:",
+       "        t = t + x",
+       "        out.append(t)",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Memory",
+     "kind": "curve",
+     "lens": "memory",
+     "prompt": "As n grows, how does the extra memory version B holds grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "n totals. That is O(n). Measured: n = 1,000 took 36,124 bytes, n = 16,000 took 583,900 (×16 for ×16 the input).",
+     "moral": "Keep the answer you already have."
+    }
+   ],
+   "difficulty": 6.4,
+   "difficultyInputs": {
+    "level": 6,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "two-ways"
+   ],
+   "capstone": false,
+   "pool": "two-ways",
+   "date": "2027-03-13",
+   "level": 6,
+   "serial": 111,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0112",
+   "parts": [
+    {
+     "id": "sf-d-0112a",
+     "context": {
+      "kind": "code",
+      "title": "Counts how many of the list's items, taken from the end, are in the list. Two versions give the same answer:",
+      "lines": [
+       "def count_in_a(a, n):",
+       "    c = 0",
+       "    for i in range(n):",
+       "        if a[n - 1 - i] in a:",
+       "            c += 1",
+       "    return c",
+       "",
+       "def count_in_b(a, n):",
+       "    s = set(a)",
+       "    c = 0",
+       "    for i in range(n):",
+       "        if a[n - 1 - i] in s:",
+       "            c += 1",
+       "    return c"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how do the steps of version A grow?",
+     "choices": [
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "“in” on a list walks the list from the front, once for each of n items. That is O(n²). Measured: n = 32 took 628 steps, n = 256 took 33,668 (×54 for ×8 the input)."
+    },
+    {
+     "id": "sf-d-0112b",
+     "context": {
+      "kind": "code",
+      "title": "Counts how many of the list's items, taken from the end, are in the list. Two versions give the same answer:",
+      "lines": [
+       "def count_in_a(a, n):",
+       "    c = 0",
+       "    for i in range(n):",
+       "        if a[n - 1 - i] in a:",
+       "            c += 1",
+       "    return c",
+       "",
+       "def count_in_b(a, n):",
+       "    s = set(a)",
+       "    c = 0",
+       "    for i in range(n):",
+       "        if a[n - 1 - i] in s:",
+       "            c += 1",
+       "    return c"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Versus",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "For a very large n, which version takes fewer steps?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      },
+      {
+       "label": "About the same"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Version B grows as O(n) and version A as O(n²), so for large n version B wins, by more and more. Measured at n = 256: version A took 33,668 steps and version B took 1,029."
+    },
+    {
+     "id": "sf-d-0112c",
+     "context": {
+      "kind": "code",
+      "title": "Counts how many of the list's items, taken from the end, are in the list. Two versions give the same answer:",
+      "lines": [
+       "def count_in_a(a, n):",
+       "    c = 0",
+       "    for i in range(n):",
+       "        if a[n - 1 - i] in a:",
+       "            c += 1",
+       "    return c",
+       "",
+       "def count_in_b(a, n):",
+       "    s = set(a)",
+       "    c = 0",
+       "    for i in range(n):",
+       "        if a[n - 1 - i] in s:",
+       "            c += 1",
+       "    return c"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Memory",
+     "kind": "curve",
+     "lens": "memory",
+     "prompt": "As n grows, how does the extra memory version B holds grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      }
+     ],
+     "answer": 2,
+     "explanation": "A set of all n items. That is O(n). Measured: n = 1,000 took 40,912 bytes, n = 16,000 took 655,312 (×16 for ×16 the input).",
+     "moral": "Searching a list inside a loop is a loop inside a loop."
+    }
+   ],
+   "difficulty": 8.5,
+   "difficultyInputs": {
+    "level": 8,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 3,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "two-ways"
+   ],
+   "capstone": true,
+   "pool": "two-ways",
+   "date": "2027-03-14",
+   "level": "capstone",
+   "serial": 112,
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-d-0113",
+   "parts": [
+    {
+     "id": "sf-d-0113a",
+     "context": {
+      "kind": "code",
+      "title": "Finds where n // 2 sits in a sorted list. Two versions give the same answer:",
+      "lines": [
+       "def locate_a(a, n):",
+       "    want = n // 2",
+       "    for i in range(n):",
+       "        if a[i] >= want:",
+       "            return i",
+       "    return n",
+       "",
+       "def locate_b(a, n):",
+       "    want = n // 2",
+       "    lo, hi = 0, n",
+       "    while lo < hi:",
+       "        mid = (lo + hi) // 2",
+       "        if a[mid] < want:",
+       "            lo = mid + 1",
+       "        else:",
+       "            hi = mid",
+       "    return lo"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how do the steps of version A grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      }
+     ],
+     "answer": 3,
+     "explanation": "It walks halfway through the list. That is O(n). Measured: n = 64 took 69 steps, n = 1,024 took 1,029 (×15 for ×16 the input)."
+    },
+    {
+     "id": "sf-d-0113b",
+     "context": {
+      "kind": "code",
+      "title": "Finds where n // 2 sits in a sorted list. Two versions give the same answer:",
+      "lines": [
+       "def locate_a(a, n):",
+       "    want = n // 2",
+       "    for i in range(n):",
+       "        if a[i] >= want:",
+       "            return i",
+       "    return n",
+       "",
+       "def locate_b(a, n):",
+       "    want = n // 2",
+       "    lo, hi = 0, n",
+       "    while lo < hi:",
+       "        mid = (lo + hi) // 2",
+       "        if a[mid] < want:",
+       "            lo = mid + 1",
+       "        else:",
+       "            hi = mid",
+       "    return lo"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Versus",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "For a very large n, which version takes fewer steps?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      },
+      {
+       "label": "About the same"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Version B grows as O(log n) and version A as O(n), so for large n version B wins, by more and more. Measured at n = 256: version A took 261 steps and version B took 37.",
+     "moral": "Sorted data is a promise; binary search collects on it."
+    }
+   ],
+   "difficulty": 1.3,
+   "difficultyInputs": {
+    "level": 1,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "two-ways"
+   ],
+   "capstone": false,
+   "pool": "two-ways",
+   "date": "2027-03-15",
+   "level": 1,
+   "serial": 113,
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-d-0114",
+   "parts": [
+    {
+     "id": "sf-d-0114a",
+     "context": {
+      "kind": "code",
+      "title": "Moves the first half of a list to the end. Two versions give the same answer:",
+      "lines": [
+       "def rotate_a(a, n):",
+       "    q = a[:]",
+       "    for i in range(n // 2):",
+       "        q.append(q.pop(0))",
+       "    return q",
+       "",
+       "def rotate_b(a, n):",
+       "    k = n // 2",
+       "    return a[k:] + a[:k]"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how do the steps of version B grow?",
+     "choices": [
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Two slices copy each item once. That is O(n). Measured: n = 64 took 131 steps, n = 1,024 took 2,051 (×16 for ×16 the input)."
+    },
+    {
+     "id": "sf-d-0114b",
+     "context": {
+      "kind": "code",
+      "title": "Moves the first half of a list to the end. Two versions give the same answer:",
+      "lines": [
+       "def rotate_a(a, n):",
+       "    q = a[:]",
+       "    for i in range(n // 2):",
+       "        q.append(q.pop(0))",
+       "    return q",
+       "",
+       "def rotate_b(a, n):",
+       "    k = n // 2",
+       "    return a[k:] + a[:k]"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Versus",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "For a very large n, which version takes fewer steps?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      },
+      {
+       "label": "About the same"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Version B grows as O(n) and version A as O(n²), so for large n version B wins, by more and more. Measured at n = 256: version A took 33,284 steps and version B took 515.",
+     "moral": "Rearranging one item at a time costs a whole list each time."
+    }
+   ],
+   "difficulty": 2.3,
+   "difficultyInputs": {
+    "level": 2,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "two-ways"
+   ],
+   "capstone": false,
+   "pool": "two-ways",
+   "date": "2027-03-16",
+   "level": 2,
+   "serial": 114,
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-d-0115",
+   "parts": [
+    {
+     "id": "sf-d-0115a",
+     "context": {
+      "kind": "code",
+      "title": "Finds the smallest and the largest value. Two versions give the same answer:",
+      "lines": [
+       "def extremes_a(a, n):",
+       "    return min(a), max(a)",
+       "",
+       "def extremes_b(a, n):",
+       "    lo = a[0]",
+       "    hi = a[0]",
+       "    for x in a:",
+       "        if x < lo:",
+       "            lo = x",
+       "        if x > hi:",
+       "            hi = x",
+       "    return lo, hi"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how do the steps of version B grow?",
+     "choices": [
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "One pass, with two checks per item. That is O(n). Measured: n = 64 took 324 steps, n = 1,024 took 5,124 (×16 for ×16 the input)."
+    },
+    {
+     "id": "sf-d-0115b",
+     "context": {
+      "kind": "code",
+      "title": "Finds the smallest and the largest value. Two versions give the same answer:",
+      "lines": [
+       "def extremes_a(a, n):",
+       "    return min(a), max(a)",
+       "",
+       "def extremes_b(a, n):",
+       "    lo = a[0]",
+       "    hi = a[0]",
+       "    for x in a:",
+       "        if x < lo:",
+       "            lo = x",
+       "        if x > hi:",
+       "            hi = x",
+       "    return lo, hi"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Small n",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "At n = 4, which version takes fewer steps?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Measured at n = 4: version A took 10 steps and version B took 24. Both grow at the same rate, so the one with fewer steps per item stays ahead at every size.",
+     "moral": "Two passes or one: the same growth, so measure before you rewrite."
+    }
+   ],
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "two-ways"
+   ],
+   "capstone": false,
+   "pool": "two-ways",
+   "date": "2027-03-17",
+   "level": 3,
+   "serial": 115,
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-d-0116",
+   "parts": [
+    {
+     "id": "sf-d-0116a",
+     "context": {
+      "kind": "code",
+      "title": "Says whether a list holds the same value twice. Two versions give the same answer:",
+      "lines": [
+       "def has_repeat_a(a, n):",
+       "    for i in range(n):",
+       "        for j in range(i + 1, n):",
+       "            if a[i] == a[j]:",
+       "                return True",
+       "    return False",
+       "",
+       "def has_repeat_b(a, n):",
+       "    seen = set()",
+       "    for x in a:",
+       "        if x in seen:",
+       "            return True",
+       "        seen.add(x)",
+       "    return False"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Versus",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "For a very large n, which version takes fewer steps?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      },
+      {
+       "label": "About the same"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Version B grows as O(n) and version A as O(n²), so for large n version B wins, by more and more. Measured at n = 256: version A took 65,795 steps and version B took 1,028."
+    },
+    {
+     "id": "sf-d-0116b",
+     "context": {
+      "kind": "code",
+      "title": "Says whether a list holds the same value twice. Two versions give the same answer:",
+      "lines": [
+       "def has_repeat_a(a, n):",
+       "    for i in range(n):",
+       "        for j in range(i + 1, n):",
+       "            if a[i] == a[j]:",
+       "                return True",
+       "    return False",
+       "",
+       "def has_repeat_b(a, n):",
+       "    seen = set()",
+       "    for x in a:",
+       "        if x in seen:",
+       "            return True",
+       "        seen.add(x)",
+       "    return False"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Small n",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "At n = 4, which version takes fewer steps?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Measured at n = 4: version A took 23 steps and version B took 20. Version B wins here too, as it does for large n.",
+     "moral": "A set trades memory for time, and usually wins."
+    }
+   ],
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "two-ways"
+   ],
+   "capstone": false,
+   "pool": "two-ways",
+   "date": "2027-03-18",
+   "level": 4,
+   "serial": 116,
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-d-0117",
+   "parts": [
+    {
+     "id": "sf-d-0117a",
+     "context": {
+      "kind": "code",
+      "title": "Counts how many of 0, 1, ..., n - 1 are in a sorted list. Two versions give the same answer:",
+      "lines": [
+       "def found_a(a, n):",
+       "    c = 0",
+       "    for i in range(n):",
+       "        if i in a:",
+       "            c += 1",
+       "    return c",
+       "",
+       "def found_b(a, n):",
+       "    c = 0",
+       "    for i in range(n):",
+       "        lo, hi = 0, n",
+       "        while hi - lo > 1:",
+       "            mid = (lo + hi) // 2",
+       "            if a[mid] > i:",
+       "                hi = mid",
+       "            else:",
+       "                lo = mid",
+       "        if a[lo] == i:",
+       "            c += 1",
+       "    return c"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how do the steps of version A grow?",
+     "choices": [
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Each search walks the list from the front. That is O(n²). Measured: n = 32 took 628 steps, n = 256 took 33,668 (×54 for ×8 the input)."
+    },
+    {
+     "id": "sf-d-0117b",
+     "context": {
+      "kind": "code",
+      "title": "Counts how many of 0, 1, ..., n - 1 are in a sorted list. Two versions give the same answer:",
+      "lines": [
+       "def found_a(a, n):",
+       "    c = 0",
+       "    for i in range(n):",
+       "        if i in a:",
+       "            c += 1",
+       "    return c",
+       "",
+       "def found_b(a, n):",
+       "    c = 0",
+       "    for i in range(n):",
+       "        lo, hi = 0, n",
+       "        while hi - lo > 1:",
+       "            mid = (lo + hi) // 2",
+       "            if a[mid] > i:",
+       "                hi = mid",
+       "            else:",
+       "                lo = mid",
+       "        if a[lo] == i:",
+       "            c += 1",
+       "    return c"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Memory",
+     "kind": "curve",
+     "lens": "memory",
+     "prompt": "As n grows, how does the extra memory version B holds grow?",
+     "choices": [
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "A few numbers, whatever n is. That is O(1). Measured: never more than 2 KB extra, from n = 1,000 to n = 16,000.",
+     "moral": "The cleverer method can lose on small inputs and still win where it matters."
+    }
+   ],
+   "difficulty": 5.4,
+   "difficultyInputs": {
+    "level": 5,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "two-ways"
+   ],
+   "capstone": false,
+   "pool": "two-ways",
+   "date": "2027-03-19",
+   "level": 5,
+   "serial": 117,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0118",
+   "parts": [
+    {
+     "id": "sf-d-0118a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up a list, serving its items first in, first out. Two versions give the same answer:",
+      "lines": [
+       "def serve_a(a, n):",
+       "    q = a[:]",
+       "    t = 0",
+       "    while q:",
+       "        t = t + q.pop(0)",
+       "    return t",
+       "",
+       "def serve_b(a, n):",
+       "    t = 0",
+       "    front = 0",
+       "    while front < n:",
+       "        t = t + a[front]",
+       "        front = front + 1",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how do the steps of version A grow?",
+     "choices": [
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Each pop(0) moves every item left behind it. That is O(n²). Measured: n = 32 took 629 steps, n = 256 took 33,669 (×54 for ×8 the input)."
+    },
+    {
+     "id": "sf-d-0118b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up a list, serving its items first in, first out. Two versions give the same answer:",
+      "lines": [
+       "def serve_a(a, n):",
+       "    q = a[:]",
+       "    t = 0",
+       "    while q:",
+       "        t = t + q.pop(0)",
+       "    return t",
+       "",
+       "def serve_b(a, n):",
+       "    t = 0",
+       "    front = 0",
+       "    while front < n:",
+       "        t = t + a[front]",
+       "        front = front + 1",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Memory",
+     "kind": "curve",
+     "lens": "memory",
+     "prompt": "As n grows, how does the extra memory version B holds grow?",
+     "choices": [
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Two numbers. That is O(1). Measured: never more than 2 KB extra, from n = 1,000 to n = 16,000.",
+     "moral": "Move a marker, not the data."
+    }
+   ],
+   "difficulty": 6.4,
+   "difficultyInputs": {
+    "level": 6,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "two-ways"
+   ],
+   "capstone": false,
+   "pool": "two-ways",
+   "date": "2027-03-20",
+   "level": 6,
+   "serial": 118,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0119",
+   "parts": [
+    {
+     "id": "sf-d-0119a",
+     "context": {
+      "kind": "code",
+      "title": "Counts how often each value appears in a list. Two versions give the same answer:",
+      "lines": [
+       "def tally_a(a, n):",
+       "    counts = {}",
+       "    for x in a:",
+       "        counts[x] = a.count(x)",
+       "    return counts",
+       "",
+       "def tally_b(a, n):",
+       "    counts = {}",
+       "    for x in a:",
+       "        counts[x] = counts.get(x, 0) + 1",
+       "    return counts"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how do the steps of version B grow?",
+     "choices": [
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 2,
+     "explanation": "One pass, adding one to a count as it goes. That is O(n). Measured: n = 64 took 196 steps, n = 1,024 took 3,076 (×16 for ×16 the input)."
+    },
+    {
+     "id": "sf-d-0119b",
+     "context": {
+      "kind": "code",
+      "title": "Counts how often each value appears in a list. Two versions give the same answer:",
+      "lines": [
+       "def tally_a(a, n):",
+       "    counts = {}",
+       "    for x in a:",
+       "        counts[x] = a.count(x)",
+       "    return counts",
+       "",
+       "def tally_b(a, n):",
+       "    counts = {}",
+       "    for x in a:",
+       "        counts[x] = counts.get(x, 0) + 1",
+       "    return counts"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Versus",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "For a very large n, which version takes fewer steps?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      },
+      {
+       "label": "About the same"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Version B grows as O(n) and version A as O(n²), so for large n version B wins, by more and more. Measured at n = 256: version A took 66,308 steps and version B took 772."
+    },
+    {
+     "id": "sf-d-0119c",
+     "context": {
+      "kind": "code",
+      "title": "Counts how often each value appears in a list. Two versions give the same answer:",
+      "lines": [
+       "def tally_a(a, n):",
+       "    counts = {}",
+       "    for x in a:",
+       "        counts[x] = a.count(x)",
+       "    return counts",
+       "",
+       "def tally_b(a, n):",
+       "    counts = {}",
+       "    for x in a:",
+       "        counts[x] = counts.get(x, 0) + 1",
+       "    return counts"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Small n",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "At n = 4, which version takes fewer steps?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Measured at n = 4: version A took 32 steps and version B took 16. Version B wins here too, as it does for large n.",
+     "moral": "A built-in that walks the list is still a walk."
+    }
+   ],
+   "difficulty": 8.4,
+   "difficultyInputs": {
+    "level": 8,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 3,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "two-ways"
+   ],
+   "capstone": true,
+   "pool": "two-ways",
+   "date": "2027-03-21",
+   "level": "capstone",
+   "serial": 119,
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-d-0120",
+   "parts": [
+    {
+     "id": "sf-d-0120a",
+     "context": {
+      "kind": "code",
+      "title": "Says whether a list is in order. Two versions give the same answer:",
+      "lines": [
+       "def in_order_a(a, n):",
+       "    for i in range(n):",
+       "        for j in range(i + 1, n):",
+       "            if a[i] > a[j]:",
+       "                return False",
+       "    return True",
+       "",
+       "def in_order_b(a, n):",
+       "    for i in range(n - 1):",
+       "        if a[i] > a[i + 1]:",
+       "            return False",
+       "    return True"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how do the steps of version A grow?",
+     "choices": [
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      }
+     ],
+     "answer": 3,
+     "explanation": "It checks every pair. That is O(n²). Measured: n = 32 took 1,059 steps, n = 256 took 65,795 (×62 for ×8 the input)."
+    },
+    {
+     "id": "sf-d-0120b",
+     "context": {
+      "kind": "code",
+      "title": "Says whether a list is in order. Two versions give the same answer:",
+      "lines": [
+       "def in_order_a(a, n):",
+       "    for i in range(n):",
+       "        for j in range(i + 1, n):",
+       "            if a[i] > a[j]:",
+       "                return False",
+       "    return True",
+       "",
+       "def in_order_b(a, n):",
+       "    for i in range(n - 1):",
+       "        if a[i] > a[i + 1]:",
+       "            return False",
+       "    return True"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Small n",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "At n = 4, which version takes fewer steps?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Measured at n = 4: version A took 23 steps and version B took 9. Version B wins here too, as it does for large n.",
+     "moral": "Checking neighbors is enough when order passes along."
+    }
+   ],
+   "difficulty": 1.3,
+   "difficultyInputs": {
+    "level": 1,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "two-ways"
+   ],
+   "capstone": false,
+   "pool": "two-ways",
+   "date": "2027-03-22",
+   "level": 1,
+   "serial": 120,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0121",
+   "parts": [
+    {
+     "id": "sf-d-0121a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the squares of the items. Two versions give the same answer:",
+      "lines": [
+       "def square_sum_a(a, n):",
+       "    sq = make_list()",
+       "    for x in a:",
+       "        sq.append(x * x)",
+       "    return sum(sq)",
+       "",
+       "def square_sum_b(a, n):",
+       "    t = 0",
+       "    for x in a:",
+       "        t = t + x * x",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how do the steps of version A grow?",
+     "choices": [
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      }
+     ],
+     "answer": 2,
+     "explanation": "One pass to build the squares, one to add them. That is O(n). Measured: n = 64 took 260 steps, n = 1,024 took 4,100 (×16 for ×16 the input)."
+    },
+    {
+     "id": "sf-d-0121b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the squares of the items. Two versions give the same answer:",
+      "lines": [
+       "def square_sum_a(a, n):",
+       "    sq = make_list()",
+       "    for x in a:",
+       "        sq.append(x * x)",
+       "    return sum(sq)",
+       "",
+       "def square_sum_b(a, n):",
+       "    t = 0",
+       "    for x in a:",
+       "        t = t + x * x",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Memory",
+     "kind": "curve",
+     "lens": "memory",
+     "prompt": "As n grows, how does the extra memory version B holds grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      }
+     ],
+     "answer": 3,
+     "explanation": "One running total. That is O(1). Measured: never more than 2 KB extra, from n = 1,000 to n = 16,000.",
+     "moral": "Same speed, different memory: a list you only add up need not exist."
+    }
+   ],
+   "difficulty": 2.4,
+   "difficultyInputs": {
+    "level": 2,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "two-ways"
+   ],
+   "capstone": false,
+   "pool": "two-ways",
+   "date": "2027-03-23",
+   "level": 2,
+   "serial": 121,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0122",
+   "parts": [
+    {
+     "id": "sf-d-0122a",
+     "context": {
+      "kind": "code",
+      "title": "Says whether two different items add up to -1. Two versions give the same answer:",
+      "lines": [
+       "def pair_sum_a(a, n):",
+       "    for i in range(n):",
+       "        for j in range(i + 1, n):",
+       "            if a[i] + a[j] == -1:",
+       "                return True",
+       "    return False",
+       "",
+       "def pair_sum_b(a, n):",
+       "    seen = set()",
+       "    for x in a:",
+       "        if -1 - x in seen:",
+       "            return True",
+       "        seen.add(x)",
+       "    return False"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how do the steps of version A grow?",
+     "choices": [
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      }
+     ],
+     "answer": 3,
+     "explanation": "It tries every pair. That is O(n²). Measured: n = 32 took 1,059 steps, n = 256 took 65,795 (×62 for ×8 the input)."
+    },
+    {
+     "id": "sf-d-0122b",
+     "context": {
+      "kind": "code",
+      "title": "Says whether two different items add up to -1. Two versions give the same answer:",
+      "lines": [
+       "def pair_sum_a(a, n):",
+       "    for i in range(n):",
+       "        for j in range(i + 1, n):",
+       "            if a[i] + a[j] == -1:",
+       "                return True",
+       "    return False",
+       "",
+       "def pair_sum_b(a, n):",
+       "    seen = set()",
+       "    for x in a:",
+       "        if -1 - x in seen:",
+       "            return True",
+       "        seen.add(x)",
+       "    return False"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Small n",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "At n = 4, which version takes fewer steps?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Measured at n = 4: version A took 23 steps and version B took 20. Version B wins here too, as it does for large n.",
+     "moral": "Ask “have I seen my partner?” instead of trying every pair."
+    }
+   ],
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "two-ways"
+   ],
+   "capstone": false,
+   "pool": "two-ways",
+   "date": "2027-03-24",
+   "level": 3,
+   "serial": 122,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0123",
+   "parts": [
+    {
+     "id": "sf-d-0123a",
+     "context": {
+      "kind": "code",
+      "title": "Makes a reversed copy of a list. Two versions give the same answer:",
+      "lines": [
+       "def reversed_a(a, n):",
+       "    out = make_list()",
+       "    for x in a:",
+       "        out.insert(0, x)",
+       "    return out",
+       "",
+       "def reversed_b(a, n):",
+       "    out = make_list()",
+       "    for i in range(n):",
+       "        out.append(a[n - 1 - i])",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how do the steps of version B grow?",
+     "choices": [
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Adding at the end moves nothing. That is O(n). Measured: n = 64 took 132 steps, n = 1,024 took 2,052 (×16 for ×16 the input)."
+    },
+    {
+     "id": "sf-d-0123b",
+     "context": {
+      "kind": "code",
+      "title": "Makes a reversed copy of a list. Two versions give the same answer:",
+      "lines": [
+       "def reversed_a(a, n):",
+       "    out = make_list()",
+       "    for x in a:",
+       "        out.insert(0, x)",
+       "    return out",
+       "",
+       "def reversed_b(a, n):",
+       "    out = make_list()",
+       "    for i in range(n):",
+       "        out.append(a[n - 1 - i])",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Memory",
+     "kind": "curve",
+     "lens": "memory",
+     "prompt": "As n grows, how does the extra memory version A holds grow?",
+     "choices": [
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "The new list of n items. That is O(n). Measured: n = 64 took 480 bytes, n = 512 took 4,128 (×8.6 for ×8 the input).",
+     "moral": "The front of a list is the expensive end."
+    }
+   ],
+   "difficulty": 4.4,
+   "difficultyInputs": {
+    "level": 4,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "two-ways"
+   ],
+   "capstone": false,
+   "pool": "two-ways",
+   "date": "2027-03-25",
+   "level": 4,
+   "serial": 123,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0124",
+   "parts": [
+    {
+     "id": "sf-d-0124a",
+     "context": {
+      "kind": "code",
+      "title": "Counts how many of the list's items, taken from the end, are in the list. Two versions give the same answer:",
+      "lines": [
+       "def count_in_a(a, n):",
+       "    c = 0",
+       "    for i in range(n):",
+       "        if a[n - 1 - i] in a:",
+       "            c += 1",
+       "    return c",
+       "",
+       "def count_in_b(a, n):",
+       "    s = set(a)",
+       "    c = 0",
+       "    for i in range(n):",
+       "        if a[n - 1 - i] in s:",
+       "            c += 1",
+       "    return c"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how do the steps of version B grow?",
+     "choices": [
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "The set is built once in n steps; after that each check is one step. That is O(n). Measured: n = 64 took 261 steps, n = 1,024 took 4,101 (×16 for ×16 the input)."
+    },
+    {
+     "id": "sf-d-0124b",
+     "context": {
+      "kind": "code",
+      "title": "Counts how many of the list's items, taken from the end, are in the list. Two versions give the same answer:",
+      "lines": [
+       "def count_in_a(a, n):",
+       "    c = 0",
+       "    for i in range(n):",
+       "        if a[n - 1 - i] in a:",
+       "            c += 1",
+       "    return c",
+       "",
+       "def count_in_b(a, n):",
+       "    s = set(a)",
+       "    c = 0",
+       "    for i in range(n):",
+       "        if a[n - 1 - i] in s:",
+       "            c += 1",
+       "    return c"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Small n",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "At n = 4, which version takes fewer steps?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Measured at n = 4: version A took 26 steps and version B took 21. Version B wins here too, as it does for large n.",
+     "moral": "Searching a list inside a loop is a loop inside a loop."
+    }
+   ],
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "two-ways"
+   ],
+   "capstone": false,
+   "pool": "two-ways",
+   "date": "2027-03-26",
+   "level": 5,
+   "serial": 124,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0125",
+   "parts": [
+    {
+     "id": "sf-d-0125a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the first k items, for every k from 1 to n. Two versions give the same answer:",
+      "lines": [
+       "def first_sums_a(a, n):",
+       "    out = make_list()",
+       "    for k in range(1, n + 1):",
+       "        out.append(sum(a[:k]))",
+       "    return out",
+       "",
+       "def first_sums_b(a, n):",
+       "    out = make_list()",
+       "    t = 0",
+       "    for x in a:",
+       "        t = t + x",
+       "        out.append(t)",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Versus",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "For a very large n, which version takes fewer steps?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      },
+      {
+       "label": "About the same"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Version B grows as O(n) and version A as O(n²), so for large n version B wins, by more and more. Measured at n = 256: version A took 66,308 steps and version B took 1,029."
+    },
+    {
+     "id": "sf-d-0125b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the first k items, for every k from 1 to n. Two versions give the same answer:",
+      "lines": [
+       "def first_sums_a(a, n):",
+       "    out = make_list()",
+       "    for k in range(1, n + 1):",
+       "        out.append(sum(a[:k]))",
+       "    return out",
+       "",
+       "def first_sums_b(a, n):",
+       "    out = make_list()",
+       "    t = 0",
+       "    for x in a:",
+       "        t = t + x",
+       "        out.append(t)",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Small n",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "At n = 4, which version takes fewer steps?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Measured at n = 4: version A took 32 steps and version B took 21. Version B wins here too, as it does for large n.",
+     "moral": "Keep the answer you already have."
+    }
+   ],
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "two-ways"
+   ],
+   "capstone": false,
+   "pool": "two-ways",
+   "date": "2027-03-27",
+   "level": 6,
+   "serial": 125,
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-d-0126",
+   "parts": [
+    {
+     "id": "sf-d-0126a",
+     "context": {
+      "kind": "code",
+      "title": "Moves the first half of a list to the end. Two versions give the same answer:",
+      "lines": [
+       "def rotate_a(a, n):",
+       "    q = a[:]",
+       "    for i in range(n // 2):",
+       "        q.append(q.pop(0))",
+       "    return q",
+       "",
+       "def rotate_b(a, n):",
+       "    k = n // 2",
+       "    return a[k:] + a[:k]"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how do the steps of version A grow?",
+     "choices": [
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Each pop(0) moves every other item, n ÷ 2 times. That is O(n²). Measured: n = 32 took 580 steps, n = 256 took 33,284 (×57 for ×8 the input)."
+    },
+    {
+     "id": "sf-d-0126b",
+     "context": {
+      "kind": "code",
+      "title": "Moves the first half of a list to the end. Two versions give the same answer:",
+      "lines": [
+       "def rotate_a(a, n):",
+       "    q = a[:]",
+       "    for i in range(n // 2):",
+       "        q.append(q.pop(0))",
+       "    return q",
+       "",
+       "def rotate_b(a, n):",
+       "    k = n // 2",
+       "    return a[k:] + a[:k]"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Small n",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "At n = 4, which version takes fewer steps?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Measured at n = 4: version A took 20 steps and version B took 11. Version B wins here too, as it does for large n."
+    },
+    {
+     "id": "sf-d-0126c",
+     "context": {
+      "kind": "code",
+      "title": "Moves the first half of a list to the end. Two versions give the same answer:",
+      "lines": [
+       "def rotate_a(a, n):",
+       "    q = a[:]",
+       "    for i in range(n // 2):",
+       "        q.append(q.pop(0))",
+       "    return q",
+       "",
+       "def rotate_b(a, n):",
+       "    k = n // 2",
+       "    return a[k:] + a[:k]"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Memory",
+     "kind": "curve",
+     "lens": "memory",
+     "prompt": "As n grows, how does the extra memory version A holds grow?",
+     "choices": [
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "A copy of the list. That is O(n). Measured: n = 64 took 504 bytes, n = 512 took 4,088 (×8.1 for ×8 the input).",
+     "moral": "Rearranging one item at a time costs a whole list each time."
+    }
+   ],
+   "difficulty": 8.5,
+   "difficultyInputs": {
+    "level": 8,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 3,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "two-ways"
+   ],
+   "capstone": true,
+   "pool": "two-ways",
+   "date": "2027-03-28",
+   "level": "capstone",
+   "serial": 126,
+   "puzzleVersion": 2
   }
  ],
  "unlimited": [
@@ -15699,6 +19009,1282 @@ window.SCALEFABLES_BANK = {
    "difficulty": 3,
    "serial": 99,
    "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0100",
+   "maxAttempts": 2,
+   "concept": "two-ways",
+   "pool": "two-ways",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Says whether a list holds the same value twice. Two versions give the same answer:",
+    "lines": [
+     "def has_repeat_a(a, n):",
+     "    for i in range(n):",
+     "        for j in range(i + 1, n):",
+     "            if a[i] == a[j]:",
+     "                return True",
+     "    return False",
+     "",
+     "def has_repeat_b(a, n):",
+     "    seen = set()",
+     "    for x in a:",
+     "        if x in seen:",
+     "            return True",
+     "        seen.add(x)",
+     "    return False"
+    ]
+   },
+   "label": "Big-O",
+   "kind": "curve",
+   "lens": "compute",
+   "prompt": "As n grows, how do the steps of version B grow?",
+   "choices": [
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "1",
+     "label": "O(1)"
+    },
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    }
+   ],
+   "answer": 0,
+   "explanation": "It looks at each item once; checking a set takes one step however big it is. That is O(n). Measured: n = 64 took 260 steps, n = 1,024 took 4,100 (×16 for ×16 the input).",
+   "moral": "A set trades memory for time, and usually wins.",
+   "difficulty": 1,
+   "serial": 100,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0101",
+   "maxAttempts": 2,
+   "concept": "two-ways",
+   "pool": "two-ways",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Adds up a list, serving its items first in, first out. Two versions give the same answer:",
+    "lines": [
+     "def serve_a(a, n):",
+     "    q = a[:]",
+     "    t = 0",
+     "    while q:",
+     "        t = t + q.pop(0)",
+     "    return t",
+     "",
+     "def serve_b(a, n):",
+     "    t = 0",
+     "    front = 0",
+     "    while front < n:",
+     "        t = t + a[front]",
+     "        front = front + 1",
+     "    return t"
+    ]
+   },
+   "label": "Big-O",
+   "kind": "curve",
+   "lens": "compute",
+   "prompt": "As n grows, how do the steps of version B grow?",
+   "choices": [
+    {
+     "cls": "1",
+     "label": "O(1)"
+    },
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "n",
+     "label": "O(n)"
+    }
+   ],
+   "answer": 3,
+   "explanation": "A number that marks the front moves instead of the items. That is O(n). Measured: n = 64 took 197 steps, n = 1,024 took 3,077 (×16 for ×16 the input).",
+   "moral": "Move a marker, not the data.",
+   "difficulty": 1,
+   "serial": 101,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0102",
+   "maxAttempts": 2,
+   "concept": "two-ways",
+   "pool": "two-ways",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Adds up the first k items, for every k from 1 to n. Two versions give the same answer:",
+    "lines": [
+     "def first_sums_a(a, n):",
+     "    out = make_list()",
+     "    for k in range(1, n + 1):",
+     "        out.append(sum(a[:k]))",
+     "    return out",
+     "",
+     "def first_sums_b(a, n):",
+     "    out = make_list()",
+     "    t = 0",
+     "    for x in a:",
+     "        t = t + x",
+     "        out.append(t)",
+     "    return out"
+    ]
+   },
+   "label": "Big-O",
+   "kind": "curve",
+   "lens": "compute",
+   "prompt": "As n grows, how do the steps of version B grow?",
+   "choices": [
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    },
+    {
+     "cls": "1",
+     "label": "O(1)"
+    }
+   ],
+   "answer": 1,
+   "explanation": "Each total is the last one plus one item. That is O(n). Measured: n = 64 took 261 steps, n = 1,024 took 4,101 (×16 for ×16 the input).",
+   "moral": "Keep the answer you already have.",
+   "difficulty": 1,
+   "serial": 102,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0103",
+   "maxAttempts": 2,
+   "concept": "two-ways",
+   "pool": "two-ways",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Adds up the squares of the items. Two versions give the same answer:",
+    "lines": [
+     "def square_sum_a(a, n):",
+     "    sq = make_list()",
+     "    for x in a:",
+     "        sq.append(x * x)",
+     "    return sum(sq)",
+     "",
+     "def square_sum_b(a, n):",
+     "    t = 0",
+     "    for x in a:",
+     "        t = t + x * x",
+     "    return t"
+    ]
+   },
+   "label": "Big-O",
+   "kind": "curve",
+   "lens": "compute",
+   "prompt": "As n grows, how do the steps of version B grow?",
+   "choices": [
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    },
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "1",
+     "label": "O(1)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    }
+   ],
+   "answer": 1,
+   "explanation": "One pass. That is O(n). Measured: n = 64 took 196 steps, n = 1,024 took 3,076 (×16 for ×16 the input).",
+   "moral": "Same speed, different memory: a list you only add up need not exist.",
+   "difficulty": 1,
+   "serial": 103,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0104",
+   "maxAttempts": 2,
+   "concept": "two-ways",
+   "pool": "two-ways",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Says whether two different items add up to -1. Two versions give the same answer:",
+    "lines": [
+     "def pair_sum_a(a, n):",
+     "    for i in range(n):",
+     "        for j in range(i + 1, n):",
+     "            if a[i] + a[j] == -1:",
+     "                return True",
+     "    return False",
+     "",
+     "def pair_sum_b(a, n):",
+     "    seen = set()",
+     "    for x in a:",
+     "        if -1 - x in seen:",
+     "            return True",
+     "        seen.add(x)",
+     "    return False"
+    ]
+   },
+   "label": "Big-O",
+   "kind": "curve",
+   "lens": "compute",
+   "prompt": "As n grows, how do the steps of version B grow?",
+   "choices": [
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    },
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "1",
+     "label": "O(1)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    }
+   ],
+   "answer": 1,
+   "explanation": "For each item it asks the set whether its partner came earlier. That is O(n). Measured: n = 64 took 260 steps, n = 1,024 took 4,100 (×16 for ×16 the input).",
+   "moral": "Ask “have I seen my partner?” instead of trying every pair.",
+   "difficulty": 1,
+   "serial": 104,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0105",
+   "maxAttempts": 2,
+   "concept": "two-ways",
+   "pool": "two-ways",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Says whether a list holds the same value twice. Two versions give the same answer:",
+    "lines": [
+     "def has_repeat_a(a, n):",
+     "    for i in range(n):",
+     "        for j in range(i + 1, n):",
+     "            if a[i] == a[j]:",
+     "                return True",
+     "    return False",
+     "",
+     "def has_repeat_b(a, n):",
+     "    seen = set()",
+     "    for x in a:",
+     "        if x in seen:",
+     "            return True",
+     "        seen.add(x)",
+     "    return False"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory version A holds grow?",
+   "choices": [
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "1",
+     "label": "O(1)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    }
+   ],
+   "answer": 1,
+   "explanation": "Two loop counters. That is O(1). Measured: never more than 2 KB extra, from n = 64 to n = 512.",
+   "moral": "A set trades memory for time, and usually wins.",
+   "difficulty": 2,
+   "serial": 105,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0106",
+   "maxAttempts": 2,
+   "concept": "two-ways",
+   "pool": "two-ways",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Counts how many of the list's items, taken from the end, are in the list. Two versions give the same answer:",
+    "lines": [
+     "def count_in_a(a, n):",
+     "    c = 0",
+     "    for i in range(n):",
+     "        if a[n - 1 - i] in a:",
+     "            c += 1",
+     "    return c",
+     "",
+     "def count_in_b(a, n):",
+     "    s = set(a)",
+     "    c = 0",
+     "    for i in range(n):",
+     "        if a[n - 1 - i] in s:",
+     "            c += 1",
+     "    return c"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory version A holds grow?",
+   "choices": [
+    {
+     "cls": "1",
+     "label": "O(1)"
+    },
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    }
+   ],
+   "answer": 0,
+   "explanation": "One count. That is O(1). Measured: never more than 2 KB extra, from n = 64 to n = 512.",
+   "moral": "Searching a list inside a loop is a loop inside a loop.",
+   "difficulty": 2,
+   "serial": 106,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0107",
+   "maxAttempts": 2,
+   "concept": "two-ways",
+   "pool": "two-ways",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Counts how many of 0, 1, ..., n - 1 are in a sorted list. Two versions give the same answer:",
+    "lines": [
+     "def found_a(a, n):",
+     "    c = 0",
+     "    for i in range(n):",
+     "        if i in a:",
+     "            c += 1",
+     "    return c",
+     "",
+     "def found_b(a, n):",
+     "    c = 0",
+     "    for i in range(n):",
+     "        lo, hi = 0, n",
+     "        while hi - lo > 1:",
+     "            mid = (lo + hi) // 2",
+     "            if a[mid] > i:",
+     "                hi = mid",
+     "            else:",
+     "                lo = mid",
+     "        if a[lo] == i:",
+     "            c += 1",
+     "    return c"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory version A holds grow?",
+   "choices": [
+    {
+     "cls": "1",
+     "label": "O(1)"
+    },
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "n",
+     "label": "O(n)"
+    }
+   ],
+   "answer": 0,
+   "explanation": "One count. That is O(1). Measured: never more than 2 KB extra, from n = 64 to n = 512.",
+   "moral": "The cleverer method can lose on small inputs and still win where it matters.",
+   "difficulty": 2,
+   "serial": 107,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0108",
+   "maxAttempts": 2,
+   "concept": "two-ways",
+   "pool": "two-ways",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Raises 1.0001 to the power n. Two versions give the same answer:",
+    "lines": [
+     "def power_a(a, n):",
+     "    r = 1.0",
+     "    for i in range(n):",
+     "        r = r * 1.0001",
+     "    return r",
+     "",
+     "def power_b(a, n):",
+     "    r = 1.0",
+     "    x = 1.0001",
+     "    k = n",
+     "    while k > 0:",
+     "        if k % 2 == 1:",
+     "            r = r * x",
+     "        x = x * x",
+     "        k = k // 2",
+     "    return r"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory version A holds grow?",
+   "choices": [
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    },
+    {
+     "cls": "1",
+     "label": "O(1)"
+    }
+   ],
+   "answer": 3,
+   "explanation": "One number. That is O(1). Measured: never more than 2 KB extra, from n = 1,000 to n = 16,000.",
+   "moral": "Halving the problem each pass beats chipping at it, once the problem is big enough.",
+   "difficulty": 2,
+   "serial": 108,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0109",
+   "maxAttempts": 2,
+   "concept": "two-ways",
+   "pool": "two-ways",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Raises 1.0001 to the power n. Two versions give the same answer:",
+    "lines": [
+     "def power_a(a, n):",
+     "    r = 1.0",
+     "    for i in range(n):",
+     "        r = r * 1.0001",
+     "    return r",
+     "",
+     "def power_b(a, n):",
+     "    r = 1.0",
+     "    x = 1.0001",
+     "    k = n",
+     "    while k > 0:",
+     "        if k % 2 == 1:",
+     "            r = r * x",
+     "        x = x * x",
+     "        k = k // 2",
+     "    return r"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory version B holds grow?",
+   "choices": [
+    {
+     "cls": "1",
+     "label": "O(1)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    },
+    {
+     "cls": "n",
+     "label": "O(n)"
+    }
+   ],
+   "answer": 0,
+   "explanation": "Three numbers. That is O(1). Measured: never more than 2 KB extra, from n = 1,000 to n = 16,000.",
+   "moral": "Halving the problem each pass beats chipping at it, once the problem is big enough.",
+   "difficulty": 2,
+   "serial": 109,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0110",
+   "maxAttempts": 2,
+   "concept": "two-ways",
+   "pool": "two-ways",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Counts how often each value appears in a list. Two versions give the same answer:",
+    "lines": [
+     "def tally_a(a, n):",
+     "    counts = {}",
+     "    for x in a:",
+     "        counts[x] = a.count(x)",
+     "    return counts",
+     "",
+     "def tally_b(a, n):",
+     "    counts = {}",
+     "    for x in a:",
+     "        counts[x] = counts.get(x, 0) + 1",
+     "    return counts"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory version A holds grow?",
+   "choices": [
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "1",
+     "label": "O(1)"
+    },
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    }
+   ],
+   "answer": 0,
+   "explanation": "A count for each value. That is O(n). Measured: n = 64 took 3,320 bytes, n = 512 took 27,704 (×8.3 for ×8 the input).",
+   "moral": "A built-in that walks the list is still a walk.",
+   "difficulty": 2,
+   "serial": 110,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0111",
+   "maxAttempts": 2,
+   "concept": "two-ways",
+   "pool": "two-ways",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Makes a reversed copy of a list. Two versions give the same answer:",
+    "lines": [
+     "def reversed_a(a, n):",
+     "    out = make_list()",
+     "    for x in a:",
+     "        out.insert(0, x)",
+     "    return out",
+     "",
+     "def reversed_b(a, n):",
+     "    out = make_list()",
+     "    for i in range(n):",
+     "        out.append(a[n - 1 - i])",
+     "    return out"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory version B holds grow?",
+   "choices": [
+    {
+     "cls": "1",
+     "label": "O(1)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    }
+   ],
+   "answer": 2,
+   "explanation": "The new list of n items. That is O(n). Measured: n = 1,000 took 8,808 bytes, n = 16,000 took 136,612 (×16 for ×16 the input).",
+   "moral": "The front of a list is the expensive end.",
+   "difficulty": 2,
+   "serial": 111,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0112",
+   "maxAttempts": 2,
+   "concept": "two-ways",
+   "pool": "two-ways",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Finds the smallest and the largest value. Two versions give the same answer:",
+    "lines": [
+     "def extremes_a(a, n):",
+     "    return min(a), max(a)",
+     "",
+     "def extremes_b(a, n):",
+     "    lo = a[0]",
+     "    hi = a[0]",
+     "    for x in a:",
+     "        if x < lo:",
+     "            lo = x",
+     "        if x > hi:",
+     "            hi = x",
+     "    return lo, hi"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory version A holds grow?",
+   "choices": [
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    },
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "1",
+     "label": "O(1)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Nothing kept. That is O(1). Measured: never more than 2 KB extra, from n = 1,000 to n = 16,000.",
+   "moral": "Two passes or one: the same growth, so measure before you rewrite.",
+   "difficulty": 2,
+   "serial": 112,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0113",
+   "maxAttempts": 2,
+   "concept": "two-ways",
+   "pool": "two-ways",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Finds the smallest and the largest value. Two versions give the same answer:",
+    "lines": [
+     "def extremes_a(a, n):",
+     "    return min(a), max(a)",
+     "",
+     "def extremes_b(a, n):",
+     "    lo = a[0]",
+     "    hi = a[0]",
+     "    for x in a:",
+     "        if x < lo:",
+     "            lo = x",
+     "        if x > hi:",
+     "            hi = x",
+     "    return lo, hi"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory version B holds grow?",
+   "choices": [
+    {
+     "cls": "1",
+     "label": "O(1)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    }
+   ],
+   "answer": 0,
+   "explanation": "Two numbers. That is O(1). Measured: never more than 2 KB extra, from n = 1,000 to n = 16,000.",
+   "moral": "Two passes or one: the same growth, so measure before you rewrite.",
+   "difficulty": 2,
+   "serial": 113,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0114",
+   "maxAttempts": 2,
+   "concept": "two-ways",
+   "pool": "two-ways",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Adds up the first k items, for every k from 1 to n. Two versions give the same answer:",
+    "lines": [
+     "def first_sums_a(a, n):",
+     "    out = make_list()",
+     "    for k in range(1, n + 1):",
+     "        out.append(sum(a[:k]))",
+     "    return out",
+     "",
+     "def first_sums_b(a, n):",
+     "    out = make_list()",
+     "    t = 0",
+     "    for x in a:",
+     "        t = t + x",
+     "        out.append(t)",
+     "    return out"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory version A holds grow?",
+   "choices": [
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "1",
+     "label": "O(1)"
+    },
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    }
+   ],
+   "answer": 0,
+   "explanation": "n totals, and a copy of up to n items. That is O(n). Measured: n = 64 took 2,136 bytes, n = 512 took 21,940 (×10 for ×8 the input).",
+   "moral": "Keep the answer you already have.",
+   "difficulty": 2,
+   "serial": 114,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0115",
+   "maxAttempts": 2,
+   "concept": "two-ways",
+   "pool": "two-ways",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Finds where n // 2 sits in a sorted list. Two versions give the same answer:",
+    "lines": [
+     "def locate_a(a, n):",
+     "    want = n // 2",
+     "    for i in range(n):",
+     "        if a[i] >= want:",
+     "            return i",
+     "    return n",
+     "",
+     "def locate_b(a, n):",
+     "    want = n // 2",
+     "    lo, hi = 0, n",
+     "    while lo < hi:",
+     "        mid = (lo + hi) // 2",
+     "        if a[mid] < want:",
+     "            lo = mid + 1",
+     "        else:",
+     "            hi = mid",
+     "    return lo"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory version A holds grow?",
+   "choices": [
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    },
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "1",
+     "label": "O(1)"
+    }
+   ],
+   "answer": 3,
+   "explanation": "Two numbers. That is O(1). Measured: never more than 2 KB extra, from n = 1,000 to n = 16,000.",
+   "moral": "Sorted data is a promise; binary search collects on it.",
+   "difficulty": 2,
+   "serial": 115,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0116",
+   "maxAttempts": 2,
+   "concept": "two-ways",
+   "pool": "two-ways",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Finds where n // 2 sits in a sorted list. Two versions give the same answer:",
+    "lines": [
+     "def locate_a(a, n):",
+     "    want = n // 2",
+     "    for i in range(n):",
+     "        if a[i] >= want:",
+     "            return i",
+     "    return n",
+     "",
+     "def locate_b(a, n):",
+     "    want = n // 2",
+     "    lo, hi = 0, n",
+     "    while lo < hi:",
+     "        mid = (lo + hi) // 2",
+     "        if a[mid] < want:",
+     "            lo = mid + 1",
+     "        else:",
+     "            hi = mid",
+     "    return lo"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory version B holds grow?",
+   "choices": [
+    {
+     "cls": "1",
+     "label": "O(1)"
+    },
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    }
+   ],
+   "answer": 0,
+   "explanation": "A few numbers. That is O(1). Measured: never more than 2 KB extra, from n = 1,000 to n = 16,000.",
+   "moral": "Sorted data is a promise; binary search collects on it.",
+   "difficulty": 2,
+   "serial": 116,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0117",
+   "maxAttempts": 2,
+   "concept": "two-ways",
+   "pool": "two-ways",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Says whether a list is in order. Two versions give the same answer:",
+    "lines": [
+     "def in_order_a(a, n):",
+     "    for i in range(n):",
+     "        for j in range(i + 1, n):",
+     "            if a[i] > a[j]:",
+     "                return False",
+     "    return True",
+     "",
+     "def in_order_b(a, n):",
+     "    for i in range(n - 1):",
+     "        if a[i] > a[i + 1]:",
+     "            return False",
+     "    return True"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory version A holds grow?",
+   "choices": [
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "1",
+     "label": "O(1)"
+    },
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    },
+    {
+     "cls": "n",
+     "label": "O(n)"
+    }
+   ],
+   "answer": 1,
+   "explanation": "Two counters. That is O(1). Measured: never more than 2 KB extra, from n = 64 to n = 512.",
+   "moral": "Checking neighbors is enough when order passes along.",
+   "difficulty": 2,
+   "serial": 117,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0118",
+   "maxAttempts": 2,
+   "concept": "two-ways",
+   "pool": "two-ways",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Says whether a list is in order. Two versions give the same answer:",
+    "lines": [
+     "def in_order_a(a, n):",
+     "    for i in range(n):",
+     "        for j in range(i + 1, n):",
+     "            if a[i] > a[j]:",
+     "                return False",
+     "    return True",
+     "",
+     "def in_order_b(a, n):",
+     "    for i in range(n - 1):",
+     "        if a[i] > a[i + 1]:",
+     "            return False",
+     "    return True"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory version B holds grow?",
+   "choices": [
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "1",
+     "label": "O(1)"
+    },
+    {
+     "cls": "n",
+     "label": "O(n)"
+    }
+   ],
+   "answer": 2,
+   "explanation": "One counter. That is O(1). Measured: never more than 2 KB extra, from n = 1,000 to n = 16,000.",
+   "moral": "Checking neighbors is enough when order passes along.",
+   "difficulty": 2,
+   "serial": 118,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0119",
+   "maxAttempts": 2,
+   "concept": "two-ways",
+   "pool": "two-ways",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Says whether two different items add up to -1. Two versions give the same answer:",
+    "lines": [
+     "def pair_sum_a(a, n):",
+     "    for i in range(n):",
+     "        for j in range(i + 1, n):",
+     "            if a[i] + a[j] == -1:",
+     "                return True",
+     "    return False",
+     "",
+     "def pair_sum_b(a, n):",
+     "    seen = set()",
+     "    for x in a:",
+     "        if -1 - x in seen:",
+     "            return True",
+     "        seen.add(x)",
+     "    return False"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory version A holds grow?",
+   "choices": [
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "1",
+     "label": "O(1)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    }
+   ],
+   "answer": 1,
+   "explanation": "Two counters. That is O(1). Measured: never more than 2 KB extra, from n = 64 to n = 512.",
+   "moral": "Ask “have I seen my partner?” instead of trying every pair.",
+   "difficulty": 2,
+   "serial": 119,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0120",
+   "maxAttempts": 2,
+   "concept": "two-ways",
+   "pool": "two-ways",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Moves the first half of a list to the end. Two versions give the same answer:",
+    "lines": [
+     "def rotate_a(a, n):",
+     "    q = a[:]",
+     "    for i in range(n // 2):",
+     "        q.append(q.pop(0))",
+     "    return q",
+     "",
+     "def rotate_b(a, n):",
+     "    k = n // 2",
+     "    return a[k:] + a[:k]"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory version B holds grow?",
+   "choices": [
+    {
+     "cls": "1",
+     "label": "O(1)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    },
+    {
+     "cls": "n",
+     "label": "O(n)"
+    }
+   ],
+   "answer": 3,
+   "explanation": "The new list. That is O(n). Measured: n = 1,000 took 16,012 bytes, n = 16,000 took 256,012 (×16 for ×16 the input).",
+   "moral": "Rearranging one item at a time costs a whole list each time.",
+   "difficulty": 2,
+   "serial": 120,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0121",
+   "maxAttempts": 2,
+   "concept": "two-ways",
+   "pool": "two-ways",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Makes a reversed copy of a list. Two versions give the same answer:",
+    "lines": [
+     "def reversed_a(a, n):",
+     "    out = make_list()",
+     "    for x in a:",
+     "        out.insert(0, x)",
+     "    return out",
+     "",
+     "def reversed_b(a, n):",
+     "    out = make_list()",
+     "    for i in range(n):",
+     "        out.append(a[n - 1 - i])",
+     "    return out"
+    ]
+   },
+   "label": "Small n",
+   "kind": "number",
+   "lens": "compute",
+   "prompt": "At n = 4, which version takes fewer steps?",
+   "choices": [
+    {
+     "label": "Version A"
+    },
+    {
+     "label": "Version B"
+    }
+   ],
+   "answer": 1,
+   "explanation": "Measured at n = 4: version A took 23 steps and version B took 12. Version B wins here too, as it does for large n.",
+   "moral": "The front of a list is the expensive end.",
+   "difficulty": 3,
+   "serial": 121,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0122",
+   "maxAttempts": 2,
+   "concept": "two-ways",
+   "pool": "two-ways",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Adds up a list, serving its items first in, first out. Two versions give the same answer:",
+    "lines": [
+     "def serve_a(a, n):",
+     "    q = a[:]",
+     "    t = 0",
+     "    while q:",
+     "        t = t + q.pop(0)",
+     "    return t",
+     "",
+     "def serve_b(a, n):",
+     "    t = 0",
+     "    front = 0",
+     "    while front < n:",
+     "        t = t + a[front]",
+     "        front = front + 1",
+     "    return t"
+    ]
+   },
+   "label": "Small n",
+   "kind": "number",
+   "lens": "compute",
+   "prompt": "At n = 4, which version takes fewer steps?",
+   "choices": [
+    {
+     "label": "Version A"
+    },
+    {
+     "label": "Version B"
+    }
+   ],
+   "answer": 1,
+   "explanation": "Measured at n = 4: version A took 27 steps and version B took 17. Version B wins here too, as it does for large n.",
+   "moral": "Move a marker, not the data.",
+   "difficulty": 3,
+   "serial": 122,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0123",
+   "maxAttempts": 2,
+   "concept": "two-ways",
+   "pool": "two-ways",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Adds up the squares of the items. Two versions give the same answer:",
+    "lines": [
+     "def square_sum_a(a, n):",
+     "    sq = make_list()",
+     "    for x in a:",
+     "        sq.append(x * x)",
+     "    return sum(sq)",
+     "",
+     "def square_sum_b(a, n):",
+     "    t = 0",
+     "    for x in a:",
+     "        t = t + x * x",
+     "    return t"
+    ]
+   },
+   "label": "Small n",
+   "kind": "number",
+   "lens": "compute",
+   "prompt": "At n = 4, which version takes fewer steps?",
+   "choices": [
+    {
+     "label": "Version A"
+    },
+    {
+     "label": "Version B"
+    }
+   ],
+   "answer": 1,
+   "explanation": "Measured at n = 4: version A took 20 steps and version B took 16. Both grow at the same rate, so the one with fewer steps per item stays ahead at every size.",
+   "moral": "Same speed, different memory: a list you only add up need not exist.",
+   "difficulty": 3,
+   "serial": 123,
+   "puzzleVersion": 2
   }
  ]
 };

@@ -223,6 +223,7 @@
         lenses: 'All three lenses',
         communication: 'Between machines',
         cache: 'Cache effects',
+        'two-ways': 'Two ways to do it',
       },
       help: `
         <h2>How to play</h2>
