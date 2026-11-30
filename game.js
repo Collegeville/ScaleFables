@@ -251,6 +251,8 @@
     },
 
     bank: window.SCALEFABLES_BANK,
+    // Skills in Stats: a daily puzzle's kind is its day's concept, named like Unlimited's.
+    conceptOf: (p, day) => p.concept ?? day?.concepts?.[0] ?? null,
 
     render(puzzle, area, play) {
       area.append(...contextFor(puzzle, play), el('p', { class: 'sf-prompt' }, puzzle.prompt), ...[choicesFor(puzzle, play)].filter(Boolean));
