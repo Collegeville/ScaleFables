@@ -2,7 +2,7 @@
 
 How does it grow, and how does it speed up? A daily puzzle that builds the instinct to ask the right scaling questions about any piece of code, whoever or whatever wrote it. Part of the Fables family, built on [FablesCore](https://github.com/Collegeville/FablesCore).
 
-> **Spoiler warning:** this repo holds the answers to every puzzle, including ones that haven't been published yet. If you'd like to play fair, [play ScaleFables](https://collegeville.github.io/ScaleFables/) and leave the puzzle files alone until you've played.
+> **Spoiler notice:** the puzzles and their answers are open content, and you're welcome to browse them. Reading ahead will spoil your own fun, so play first: [play ScaleFables](https://collegeville.github.io/ScaleFables/).
 
 ## How it plays
 
