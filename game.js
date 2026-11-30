@@ -210,6 +210,7 @@
       year: 2026,
       maxAttempts: 2,
       url: 'https://collegeville.github.io/ScaleFables/',
+      feedbackUrl: 'https://github.com/Collegeville/ScaleFables/issues/new?title=Puzzle%20{id}%20({serial})', // problem reports, from every puzzle
       version: window.SCALEFABLES_BANK.version, // stamped by the publish; none when opened from disk
       conceptLabels: {
         growth: 'Growth rates (Big-O)',
