@@ -2,6 +2,8 @@
 
 How does it grow, and how does it speed up? A daily puzzle that builds the instinct to ask the right scaling questions about any piece of code, whoever or whatever wrote it. Part of the Fables family, built on [FablesCore](https://github.com/Collegeville/FablesCore).
 
+> **Spoiler warning:** this repo holds the answers to every puzzle, including ones that haven't been published yet. If you'd like to play fair, [play ScaleFables](https://collegeville.github.io/ScaleFables/) and leave the puzzle files alone until you've played.
+
 ## How it plays
 
 Each day brings one piece of Python, a diagram of tasks, or a short description of a program, with two or three linked questions answered in turn (the core's a, b, c parts):
