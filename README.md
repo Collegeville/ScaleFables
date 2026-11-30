@@ -40,6 +40,7 @@ Later material comes in **pools**, one file each in `tools/pools/`. A pool adds 
 2. **All three lenses:** how the steps, the memory held and the data moved each grow, for the same code, and which grows fastest. All three are measured.
 3. **Communication:** grouping messages, spreading news, short edges, everyone talking to everyone, and where adding machines stops helping. Each exchange is carried out message by message under the costs the puzzle states.
 4. **Cache effects:** lines, fitting in the cache, rows and columns, chunks, and loop order. Every count comes from running the code through a simulated cache.
+5. **Two ways to do it:** two versions of the same job (a set or a list, binary search or a scan, a marker or pop(0)). How each one's steps and memory grow, which wins for large n, and which wins at n = 4, where the slower-growing version can lose. Both versions are measured at every size.
 
 ## Phases
 

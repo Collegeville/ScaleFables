@@ -11,5 +11,6 @@ const POOLS = [
   require('./lenses.js'),
   require('./communication.js'),
   require('./cache.js'),
+  require('./two-ways.js'),
 ];
 module.exports = { POOLS };
