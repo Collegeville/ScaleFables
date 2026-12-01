@@ -224,6 +224,7 @@
         communication: 'Between machines',
         cache: 'Cache effects',
         'two-ways': 'Two ways to do it',
+        grids: 'Grids',
       },
       help: `
         <h2>How to play</h2>

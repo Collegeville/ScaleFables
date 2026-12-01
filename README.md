@@ -41,6 +41,7 @@ Later material comes in **pools**, one file each in `tools/pools/`. A pool adds 
 3. **Communication:** grouping messages, spreading news, short edges, everyone talking to everyone, and where adding machines stops helping. Each exchange is carried out message by message under the costs the puzzle states.
 4. **Cache effects:** lines, fitting in the cache, rows and columns, chunks, and loop order. Every count comes from running the code through a simulated cache.
 5. **Two ways to do it:** two versions of the same job (a set or a list, binary search or a scan, a marker or pop(0)). How each one's steps and memory grow, which wins for large n, and which wins at n = 4, where the slower-growing version can lose. Both versions are measured at every size.
+6. **Grids:** code on an n by n grid, where n is the side: a row, the edges, the whole grid, a copy, pairs of rows, a matrix times itself, searches that use order, and a grid that shrinks by halves. How the steps and memory grow with the side, how many times the steps when the side doubles, and which grows faster. All of it is measured.
 
 ## Phases
 

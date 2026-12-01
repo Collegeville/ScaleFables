@@ -12,5 +12,6 @@ const POOLS = [
   require('./communication.js'),
   require('./cache.js'),
   require('./two-ways.js'),
+  require('./grids.js'),
 ];
 module.exports = { POOLS };
