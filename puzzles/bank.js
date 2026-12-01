@@ -13943,6 +13943,3035 @@ window.SCALEFABLES_BANK = {
    "level": "capstone",
    "serial": 126,
    "puzzleVersion": 2
+  },
+  {
+   "id": "sf-d-0127",
+   "parts": [
+    {
+     "id": "sf-d-0127a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the top row. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def top_row(a, n):",
+       "    t = 0.0",
+       "    for j in range(n):",
+       "        t = t + a[j]",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "n is the side of the grid. As n grows, how do the steps grow?",
+     "choices": [
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      }
+     ],
+     "answer": 3,
+     "explanation": "One step for each of the n cells in a row. That is O(n). Measured: n = 64 took 132 steps, n = 1,024 took 2,052 (×16 for ×16 the side)."
+    },
+    {
+     "id": "sf-d-0127b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the top row. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def top_row(a, n):",
+       "    t = 0.0",
+       "    for j in range(n):",
+       "        t = t + a[j]",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Double",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "If the side of the grid doubles, about how many times as many steps does it take?",
+     "choices": [
+      {
+       "label": "×1 (about the same)"
+      },
+      {
+       "label": "×2"
+      },
+      {
+       "label": "×4"
+      },
+      {
+       "label": "×8"
+      }
+     ],
+     "answer": 1,
+     "explanation": "The steps grow as O(n), so twice the side gives 2 times as many. One step for each of the n cells in a row. Measured: n = 512 took 1,028 steps, n = 1,024 took 2,052 (×2.0).",
+     "moral": "One row of an n by n grid is only n cells."
+    }
+   ],
+   "difficulty": 1.3,
+   "difficultyInputs": {
+    "level": 1,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "grids"
+   ],
+   "capstone": false,
+   "pool": "grids",
+   "date": "2027-03-29",
+   "level": 1,
+   "serial": 127,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0128",
+   "parts": [
+    {
+     "id": "sf-d-0128a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up every cell. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def total(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            t = t + a[i * n + j]",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "n is the side of the grid. As n grows, how do the steps grow?",
+     "choices": [
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "n × n cells, one step each. That is O(n²). Measured: n = 32 took 2,116 steps, n = 256 took 131,588 (×62 for ×8 the side)."
+    },
+    {
+     "id": "sf-d-0128b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up every cell. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def total(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            t = t + a[i * n + j]",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Memory",
+     "kind": "curve",
+     "lens": "memory",
+     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      }
+     ],
+     "answer": 3,
+     "explanation": "One running total. That is O(1). Measured: never more than 2 KB extra, from n = 128 to n = 1,024.",
+     "moral": "Linear in the cells is quadratic in the side."
+    }
+   ],
+   "difficulty": 2.4,
+   "difficultyInputs": {
+    "level": 2,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "grids"
+   ],
+   "capstone": false,
+   "pool": "grids",
+   "date": "2027-03-30",
+   "level": 2,
+   "serial": 128,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0129",
+   "parts": [
+    {
+     "id": "sf-d-0129a",
+     "context": {
+      "kind": "code",
+      "title": "Copies the first column into a new list. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def first_column(a, n):",
+       "    out = [0.0] * n",
+       "    for i in range(n):",
+       "        out[i] = a[i * n]",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Memory",
+     "kind": "curve",
+     "lens": "memory",
+     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      }
+     ],
+     "answer": 3,
+     "explanation": "A new list of n cells. That is O(n). Measured: n = 128 took 1,016 bytes, n = 1,024 took 8,212 (×8.1 for ×8 the side)."
+    },
+    {
+     "id": "sf-d-0129b",
+     "context": {
+      "kind": "code",
+      "title": "Copies the first column into a new list. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def first_column(a, n):",
+       "    out = [0.0] * n",
+       "    for i in range(n):",
+       "        out[i] = a[i * n]",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Versus",
+     "kind": "number",
+     "lens": "memory",
+     "prompt": "For a very large grid, which grows faster: the steps, or the extra memory it holds?",
+     "choices": [
+      {
+       "label": "The steps"
+      },
+      {
+       "label": "The memory"
+      },
+      {
+       "label": "Both grow at the same rate"
+      }
+     ],
+     "answer": 2,
+     "explanation": "The steps grow as O(n) and the memory as O(n), the same rate. One step for each row. A new list of n cells.",
+     "moral": "Jumping down a column still touches only n cells."
+    }
+   ],
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "grids"
+   ],
+   "capstone": false,
+   "pool": "grids",
+   "date": "2027-03-31",
+   "level": 3,
+   "serial": 129,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0130",
+   "parts": [
+    {
+     "id": "sf-d-0130a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the cells on and above the diagonal. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def upper(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        for j in range(i, n):",
+       "            t = t + a[i * n + j]",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "n is the side of the grid. As n grows, how do the steps grow?",
+     "choices": [
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      }
+     ],
+     "answer": 2,
+     "explanation": "n, then n − 1, then n − 2 cells, down to 1: about n² ÷ 2, which still grows as n². That is O(n²). Measured: n = 32 took 1,124 steps, n = 256 took 66,308 (×59 for ×8 the side)."
+    },
+    {
+     "id": "sf-d-0130b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the cells on and above the diagonal. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def upper(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        for j in range(i, n):",
+       "            t = t + a[i * n + j]",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Double",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "If the side of the grid doubles, about how many times as many steps does it take?",
+     "choices": [
+      {
+       "label": "×1 (about the same)"
+      },
+      {
+       "label": "×2"
+      },
+      {
+       "label": "×4"
+      },
+      {
+       "label": "×8"
+      }
+     ],
+     "answer": 2,
+     "explanation": "The steps grow as O(n²), so twice the side gives 2² = 4 times as many. n, then n − 1, then n − 2 cells, down to 1: about n² ÷ 2, which still grows as n². Measured: n = 128 took 16,772 steps, n = 256 took 66,308 (×4.0).",
+     "moral": "Half a grid is still a grid."
+    }
+   ],
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "grids"
+   ],
+   "capstone": false,
+   "pool": "grids",
+   "date": "2027-04-01",
+   "level": 4,
+   "serial": 130,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0131",
+   "parts": [
+    {
+     "id": "sf-d-0131a",
+     "context": {
+      "kind": "code",
+      "title": "Makes a copy of the grid flipped across its diagonal. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def flipped(a, n):",
+       "    out = [0.0] * (n * n)",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            out[j * n + i] = a[i * n + j]",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Memory",
+     "kind": "curve",
+     "lens": "memory",
+     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "A second grid of n × n cells. That is O(n²). Measured: n = 128 took 131,072 bytes, n = 1,024 took 8,388,684 (×64 for ×8 the side)."
+    },
+    {
+     "id": "sf-d-0131b",
+     "context": {
+      "kind": "code",
+      "title": "Makes a copy of the grid flipped across its diagonal. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def flipped(a, n):",
+       "    out = [0.0] * (n * n)",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            out[j * n + i] = a[i * n + j]",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Versus",
+     "kind": "number",
+     "lens": "memory",
+     "prompt": "For a very large grid, which grows faster: the steps, or the extra memory it holds?",
+     "choices": [
+      {
+       "label": "The steps"
+      },
+      {
+       "label": "The memory"
+      },
+      {
+       "label": "Both grow at the same rate"
+      }
+     ],
+     "answer": 2,
+     "explanation": "The steps grow as O(n²) and the memory as O(n²), the same rate. One step for each of the n × n cells. A second grid of n × n cells.",
+     "moral": "A copy of a grid costs a grid."
+    }
+   ],
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "grids"
+   ],
+   "capstone": false,
+   "pool": "grids",
+   "date": "2027-04-02",
+   "level": 5,
+   "serial": 131,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0132",
+   "parts": [
+    {
+     "id": "sf-d-0132a",
+     "context": {
+      "kind": "code",
+      "title": "Finds where a value sits in each row, by halving. Each row is in order. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def find_in_rows(a, n):",
+       "    t = 0",
+       "    for i in range(n):",
+       "        want = i * n + n // 3",
+       "        lo, hi = 0, n",
+       "        while hi - lo > 1:",
+       "            mid = (lo + hi) // 2",
+       "            if a[i * n + mid] > want:",
+       "                hi = mid",
+       "            else:",
+       "                lo = mid",
+       "        t = t + lo",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "n is the side of the grid. As n grows, how do the steps grow?",
+     "choices": [
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 3,
+     "explanation": "n rows, each searched in about log n halvings. That is O(n log n). Measured: n = 64 took 1,860 steps, n = 1,024 took 46,084 (×25 for ×16 the side)."
+    },
+    {
+     "id": "sf-d-0132b",
+     "context": {
+      "kind": "code",
+      "title": "Finds where a value sits in each row, by halving. Each row is in order. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def find_in_rows(a, n):",
+       "    t = 0",
+       "    for i in range(n):",
+       "        want = i * n + n // 3",
+       "        lo, hi = 0, n",
+       "        while hi - lo > 1:",
+       "            mid = (lo + hi) // 2",
+       "            if a[i * n + mid] > want:",
+       "                hi = mid",
+       "            else:",
+       "                lo = mid",
+       "        t = t + lo",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Memory",
+     "kind": "curve",
+     "lens": "memory",
+     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow?",
+     "choices": [
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "A few numbers. That is O(1). Measured: never more than 2 KB extra, from n = 128 to n = 1,024.",
+     "moral": "Order inside each row saves reading the whole grid."
+    }
+   ],
+   "difficulty": 6.4,
+   "difficultyInputs": {
+    "level": 6,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "grids"
+   ],
+   "capstone": false,
+   "pool": "grids",
+   "date": "2027-04-03",
+   "level": 6,
+   "serial": 132,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0133",
+   "parts": [
+    {
+     "id": "sf-d-0133a",
+     "context": {
+      "kind": "code",
+      "title": "Multiplies the grid by itself, as a matrix. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def squared(a, n):",
+       "    out = [0.0] * (n * n)",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            t = 0.0",
+       "            for k in range(n):",
+       "                t = t + a[i * n + k] * a[k * n + j]",
+       "            out[i * n + j] = t",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "n is the side of the grid. As n grows, how do the steps grow?",
+     "choices": [
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "n products for each of the n × n cells of the answer. That is O(n³). Measured: n = 8 took 1,300 steps, n = 48 took 230,500 (×177 for ×6 the side)."
+    },
+    {
+     "id": "sf-d-0133b",
+     "context": {
+      "kind": "code",
+      "title": "Multiplies the grid by itself, as a matrix. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def squared(a, n):",
+       "    out = [0.0] * (n * n)",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            t = 0.0",
+       "            for k in range(n):",
+       "                t = t + a[i * n + k] * a[k * n + j]",
+       "            out[i * n + j] = t",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Memory",
+     "kind": "curve",
+     "lens": "memory",
+     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow?",
+     "choices": [
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 2,
+     "explanation": "An answer grid of n × n cells. That is O(n²). Measured: n = 32 took 30,608 bytes, n = 128 took 521,936 (×17 for ×4 the side)."
+    },
+    {
+     "id": "sf-d-0133c",
+     "context": {
+      "kind": "code",
+      "title": "Multiplies the grid by itself, as a matrix. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def squared(a, n):",
+       "    out = [0.0] * (n * n)",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            t = 0.0",
+       "            for k in range(n):",
+       "                t = t + a[i * n + k] * a[k * n + j]",
+       "            out[i * n + j] = t",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Double",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "If the side of the grid doubles, about how many times as many steps does it take?",
+     "choices": [
+      {
+       "label": "×1 (about the same)"
+      },
+      {
+       "label": "×2"
+      },
+      {
+       "label": "×4"
+      },
+      {
+       "label": "×8"
+      }
+     ],
+     "answer": 3,
+     "explanation": "The steps grow as O(n³), so twice the side gives 2³ = 8 times as many. n products for each of the n × n cells of the answer. Measured: n = 24 took 30,004 steps, n = 48 took 230,500 (×7.7).",
+     "moral": "Each answer cell reads a whole row and a whole column."
+    }
+   ],
+   "difficulty": 8.5,
+   "difficultyInputs": {
+    "level": 8,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 3,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "grids"
+   ],
+   "capstone": true,
+   "pool": "grids",
+   "date": "2027-04-04",
+   "level": "capstone",
+   "serial": 133,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0134",
+   "parts": [
+    {
+     "id": "sf-d-0134a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the four corner cells. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def corners(a, n):",
+       "    return a[0] + a[n - 1] + a[n * n - n] + a[n * n - 1]"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "n is the side of the grid. As n grows, how do the steps grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Four cells, whatever the size of the grid. That is O(1). Measured: n = 64 took 2 steps, n = 1,024 took 2 (×1.0 for ×16 the side)."
+    },
+    {
+     "id": "sf-d-0134b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the four corner cells. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def corners(a, n):",
+       "    return a[0] + a[n - 1] + a[n * n - n] + a[n * n - 1]"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Double",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "If the side of the grid doubles, about how many times as many steps does it take?",
+     "choices": [
+      {
+       "label": "×1 (about the same)"
+      },
+      {
+       "label": "×2"
+      },
+      {
+       "label": "×4"
+      },
+      {
+       "label": "×8"
+      }
+     ],
+     "answer": 0,
+     "explanation": "The steps grow as O(1), so twice the side gives about the same number of steps. Four cells, whatever the size of the grid. Measured: n = 512 took 2 steps, n = 1,024 took 2 (×1.0).",
+     "moral": "A big grid does not make every question big."
+    }
+   ],
+   "difficulty": 1.3,
+   "difficultyInputs": {
+    "level": 1,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "grids"
+   ],
+   "capstone": false,
+   "pool": "grids",
+   "date": "2027-04-05",
+   "level": 1,
+   "serial": 134,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0135",
+   "parts": [
+    {
+     "id": "sf-d-0135a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the cells on the four edges (corners count twice). The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def border(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i] + a[(n - 1) * n + i] + a[i * n] + a[i * n + n - 1]",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "n is the side of the grid. As n grows, how do the steps grow?",
+     "choices": [
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Four cells for each i: about 4n, which grows as n. That is O(n). Measured: n = 64 took 132 steps, n = 1,024 took 2,052 (×16 for ×16 the side)."
+    },
+    {
+     "id": "sf-d-0135b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the cells on the four edges (corners count twice). The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def border(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i] + a[(n - 1) * n + i] + a[i * n] + a[i * n + n - 1]",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Memory",
+     "kind": "curve",
+     "lens": "memory",
+     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow?",
+     "choices": [
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "One running total. That is O(1). Measured: never more than 2 KB extra, from n = 128 to n = 1,024.",
+     "moral": "The edge of a grid grows like its side."
+    }
+   ],
+   "difficulty": 2.4,
+   "difficultyInputs": {
+    "level": 2,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "grids"
+   ],
+   "capstone": false,
+   "pool": "grids",
+   "date": "2027-04-06",
+   "level": 2,
+   "serial": 135,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0136",
+   "parts": [
+    {
+     "id": "sf-d-0136a",
+     "context": {
+      "kind": "code",
+      "title": "Finds the largest cell in each column. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def column_max(a, n):",
+       "    out = [0.0] * n",
+       "    for j in range(n):",
+       "        m = a[j]",
+       "        for i in range(n):",
+       "            if a[i * n + j] > m:",
+       "                m = a[i * n + j]",
+       "        out[j] = m",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "n is the side of the grid. As n grows, how do the steps grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      }
+     ],
+     "answer": 2,
+     "explanation": "n cells in each of n columns. That is O(n²). Measured: n = 32 took 3,172 steps, n = 256 took 197,380 (×62 for ×8 the side)."
+    },
+    {
+     "id": "sf-d-0136b",
+     "context": {
+      "kind": "code",
+      "title": "Finds the largest cell in each column. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def column_max(a, n):",
+       "    out = [0.0] * n",
+       "    for j in range(n):",
+       "        m = a[j]",
+       "        for i in range(n):",
+       "            if a[i * n + j] > m:",
+       "                m = a[i * n + j]",
+       "        out[j] = m",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Memory",
+     "kind": "curve",
+     "lens": "memory",
+     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      }
+     ],
+     "answer": 2,
+     "explanation": "One answer for each of the n columns. That is O(n). Measured: n = 128 took 1,024 bytes, n = 1,024 took 8,268 (×8.1 for ×8 the side).",
+     "moral": "A small answer can take a whole grid of reading."
+    }
+   ],
+   "difficulty": 3.4,
+   "difficultyInputs": {
+    "level": 3,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "grids"
+   ],
+   "capstone": false,
+   "pool": "grids",
+   "date": "2027-04-07",
+   "level": 3,
+   "serial": 136,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0137",
+   "parts": [
+    {
+     "id": "sf-d-0137a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the 3 by 3 block around every inside cell. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def blocks(a, n):",
+       "    t = 0.0",
+       "    for i in range(1, n - 1):",
+       "        for j in range(1, n - 1):",
+       "            for di in (-1, 0, 1):",
+       "                for dj in (-1, 0, 1):",
+       "                    t = t + a[(i + di) * n + j + dj]",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "n is the side of the grid. As n grows, how do the steps grow?",
+     "choices": [
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Four loops, but two of them always run three times: 9 steps for each of about n × n cells. That is O(n²). Measured: n = 32 took 23,464 steps, n = 256 took 1,677,928 (×72 for ×8 the side)."
+    },
+    {
+     "id": "sf-d-0137b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the 3 by 3 block around every inside cell. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def blocks(a, n):",
+       "    t = 0.0",
+       "    for i in range(1, n - 1):",
+       "        for j in range(1, n - 1):",
+       "            for di in (-1, 0, 1):",
+       "                for dj in (-1, 0, 1):",
+       "                    t = t + a[(i + di) * n + j + dj]",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Double",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "If the side of the grid doubles, about how many times as many steps does it take?",
+     "choices": [
+      {
+       "label": "×1 (about the same)"
+      },
+      {
+       "label": "×2"
+      },
+      {
+       "label": "×4"
+      },
+      {
+       "label": "×8"
+      }
+     ],
+     "answer": 2,
+     "explanation": "The steps grow as O(n²), so twice the side gives 2² = 4 times as many. Four loops, but two of them always run three times: 9 steps for each of about n × n cells. Measured: n = 128 took 413,032 steps, n = 256 took 1,677,928 (×4.1).",
+     "moral": "Count only the loops that grow."
+    }
+   ],
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "grids"
+   ],
+   "capstone": false,
+   "pool": "grids",
+   "date": "2027-04-08",
+   "level": 4,
+   "serial": 137,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0138",
+   "parts": [
+    {
+     "id": "sf-d-0138a",
+     "context": {
+      "kind": "code",
+      "title": "Multiplies the grid by its own top row, as a matrix times a vector. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def times_row(a, n):",
+       "    out = [0.0] * n",
+       "    for i in range(n):",
+       "        t = 0.0",
+       "        for j in range(n):",
+       "            t = t + a[i * n + j] * a[j]",
+       "        out[i] = t",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Memory",
+     "kind": "curve",
+     "lens": "memory",
+     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow?",
+     "choices": [
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      }
+     ],
+     "answer": 3,
+     "explanation": "One answer for each row. That is O(n). Measured: n = 128 took 1,912 bytes, n = 1,024 took 30,472 (×16 for ×8 the side)."
+    },
+    {
+     "id": "sf-d-0138b",
+     "context": {
+      "kind": "code",
+      "title": "Multiplies the grid by its own top row, as a matrix times a vector. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def times_row(a, n):",
+       "    out = [0.0] * n",
+       "    for i in range(n):",
+       "        t = 0.0",
+       "        for j in range(n):",
+       "            t = t + a[i * n + j] * a[j]",
+       "        out[i] = t",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Versus",
+     "kind": "number",
+     "lens": "memory",
+     "prompt": "For a very large grid, which grows faster: the steps, or the extra memory it holds?",
+     "choices": [
+      {
+       "label": "The steps"
+      },
+      {
+       "label": "The memory"
+      },
+      {
+       "label": "Both grow at the same rate"
+      }
+     ],
+     "answer": 0,
+     "explanation": "The steps grow as O(n²) and the memory as O(n). n products for each of n rows. One answer for each row.",
+     "moral": "A matrix times a vector reads the whole matrix once."
+    }
+   ],
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "grids"
+   ],
+   "capstone": false,
+   "pool": "grids",
+   "date": "2027-04-09",
+   "level": 5,
+   "serial": 138,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0139",
+   "parts": [
+    {
+     "id": "sf-d-0139a",
+     "context": {
+      "kind": "code",
+      "title": "Halves the grid’s side by averaging each 2 by 2 block, again and again, until one cell is left. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def shrink(a, n):",
+       "    g = a",
+       "    k = n",
+       "    while k > 1:",
+       "        h = k // 2",
+       "        out = [0.0] * (h * h)",
+       "        for i in range(h):",
+       "            for j in range(h):",
+       "                c = 2 * i * k + 2 * j",
+       "                out[i * h + j] = (g[c] + g[c + 1] + g[c + k] + g[c + k + 1]) / 4",
+       "        g = out",
+       "        k = h",
+       "    return g[0]"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "n is the side of the grid. As n grows, how do the steps grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      }
+     ],
+     "answer": 3,
+     "explanation": "n² ÷ 4 blocks, then n² ÷ 16, and so on: the rounds add up to less than n² ÷ 3, so the first round sets the pace. That is O(n²). Measured: n = 32 took 1,120 steps, n = 256 took 66,098 (×59 for ×8 the side)."
+    },
+    {
+     "id": "sf-d-0139b",
+     "context": {
+      "kind": "code",
+      "title": "Halves the grid’s side by averaging each 2 by 2 block, again and again, until one cell is left. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def shrink(a, n):",
+       "    g = a",
+       "    k = n",
+       "    while k > 1:",
+       "        h = k // 2",
+       "        out = [0.0] * (h * h)",
+       "        for i in range(h):",
+       "            for j in range(h):",
+       "                c = 2 * i * k + 2 * j",
+       "                out[i * h + j] = (g[c] + g[c + 1] + g[c + k] + g[c + k + 1]) / 4",
+       "        g = out",
+       "        k = h",
+       "    return g[0]"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Double",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "If the side of the grid doubles, about how many times as many steps does it take?",
+     "choices": [
+      {
+       "label": "×1 (about the same)"
+      },
+      {
+       "label": "×2"
+      },
+      {
+       "label": "×4"
+      },
+      {
+       "label": "×8"
+      }
+     ],
+     "answer": 2,
+     "explanation": "The steps grow as O(n²), so twice the side gives 2² = 4 times as many. n² ÷ 4 blocks, then n² ÷ 16, and so on: the rounds add up to less than n² ÷ 3, so the first round sets the pace. Measured: n = 128 took 16,684 steps, n = 256 took 66,098 (×4.0).",
+     "moral": "Shrinking rounds add up to less than the first one doubled."
+    }
+   ],
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "grids"
+   ],
+   "capstone": false,
+   "pool": "grids",
+   "date": "2027-04-10",
+   "level": 6,
+   "serial": 139,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0140",
+   "parts": [
+    {
+     "id": "sf-d-0140a",
+     "context": {
+      "kind": "code",
+      "title": "Works out, for every cell, the total of its row up to that cell, starting over each time. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def row_totals(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            for k in range(j + 1):",
+       "                t = t + a[i * n + k]",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "n is the side of the grid. As n grows, how do the steps grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "About n ÷ 2 steps for each of the n × n cells. That is O(n³). Measured: n = 8 took 724 steps, n = 48 took 117,604 (×162 for ×6 the side)."
+    },
+    {
+     "id": "sf-d-0140b",
+     "context": {
+      "kind": "code",
+      "title": "Works out, for every cell, the total of its row up to that cell, starting over each time. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def row_totals(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            for k in range(j + 1):",
+       "                t = t + a[i * n + k]",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Double",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "If the side of the grid doubles, about how many times as many steps does it take?",
+     "choices": [
+      {
+       "label": "×1 (about the same)"
+      },
+      {
+       "label": "×2"
+      },
+      {
+       "label": "×4"
+      },
+      {
+       "label": "×8"
+      }
+     ],
+     "answer": 3,
+     "explanation": "The steps grow as O(n³), so twice the side gives 2³ = 8 times as many. About n ÷ 2 steps for each of the n × n cells. Measured: n = 24 took 15,604 steps, n = 48 took 117,604 (×7.5)."
+    },
+    {
+     "id": "sf-d-0140c",
+     "context": {
+      "kind": "code",
+      "title": "Works out, for every cell, the total of its row up to that cell, starting over each time. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def row_totals(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            for k in range(j + 1):",
+       "                t = t + a[i * n + k]",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Versus",
+     "kind": "number",
+     "lens": "memory",
+     "prompt": "For a very large grid, which grows faster: the steps, or the extra memory it holds?",
+     "choices": [
+      {
+       "label": "The steps"
+      },
+      {
+       "label": "The memory"
+      },
+      {
+       "label": "Both grow at the same rate"
+      }
+     ],
+     "answer": 0,
+     "explanation": "The steps grow as O(n³) and the memory as O(1). About n ÷ 2 steps for each of the n × n cells. One running total.",
+     "moral": "Starting over for every cell turns a grid into a cube."
+    }
+   ],
+   "difficulty": 8.5,
+   "difficultyInputs": {
+    "level": 8,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 3,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "grids"
+   ],
+   "capstone": true,
+   "pool": "grids",
+   "date": "2027-04-11",
+   "level": "capstone",
+   "serial": 140,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0141",
+   "parts": [
+    {
+     "id": "sf-d-0141a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the cells on the diagonal, from top left to bottom right. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def diagonal(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i * n + i]",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "n is the side of the grid. As n grows, how do the steps grow?",
+     "choices": [
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "The diagonal has n cells. That is O(n). Measured: n = 64 took 132 steps, n = 1,024 took 2,052 (×16 for ×16 the side)."
+    },
+    {
+     "id": "sf-d-0141b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the cells on the diagonal, from top left to bottom right. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def diagonal(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        t = t + a[i * n + i]",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Memory",
+     "kind": "curve",
+     "lens": "memory",
+     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow?",
+     "choices": [
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "One running total. That is O(1). Measured: never more than 2 KB extra, from n = 128 to n = 1,024.",
+     "moral": "A line through a grid grows with its side, not its area."
+    }
+   ],
+   "difficulty": 1.4,
+   "difficultyInputs": {
+    "level": 1,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "grids"
+   ],
+   "capstone": false,
+   "pool": "grids",
+   "date": "2027-04-12",
+   "level": 1,
+   "serial": 141,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0142",
+   "parts": [
+    {
+     "id": "sf-d-0142a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the four corner cells. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def corners(a, n):",
+       "    return a[0] + a[n - 1] + a[n * n - n] + a[n * n - 1]"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Memory",
+     "kind": "curve",
+     "lens": "memory",
+     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Nothing is kept. That is O(1). Measured: never more than 2 KB extra, from n = 128 to n = 1,024."
+    },
+    {
+     "id": "sf-d-0142b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the four corner cells. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def corners(a, n):",
+       "    return a[0] + a[n - 1] + a[n * n - n] + a[n * n - 1]"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Versus",
+     "kind": "number",
+     "lens": "memory",
+     "prompt": "For a very large grid, which grows faster: the steps, or the extra memory it holds?",
+     "choices": [
+      {
+       "label": "The steps"
+      },
+      {
+       "label": "The memory"
+      },
+      {
+       "label": "Both grow at the same rate"
+      }
+     ],
+     "answer": 2,
+     "explanation": "The steps grow as O(1) and the memory as O(1), the same rate. Four cells, whatever the size of the grid. Nothing is kept.",
+     "moral": "A big grid does not make every question big."
+    }
+   ],
+   "difficulty": 2.3,
+   "difficultyInputs": {
+    "level": 2,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "grids"
+   ],
+   "capstone": false,
+   "pool": "grids",
+   "date": "2027-04-13",
+   "level": 2,
+   "serial": 142,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0143",
+   "parts": [
+    {
+     "id": "sf-d-0143a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up every cell, one row slice at a time. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def by_rows(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        row = a[i * n:(i + 1) * n]",
+       "        t = t + sum(row)",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "n is the side of the grid. As n grows, how do the steps grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Each slice copies n cells and sum reads them again, for each of n rows. That is O(n²). Measured: n = 32 took 2,148 steps, n = 256 took 131,844 (×61 for ×8 the side)."
+    },
+    {
+     "id": "sf-d-0143b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up every cell, one row slice at a time. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def by_rows(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        row = a[i * n:(i + 1) * n]",
+       "        t = t + sum(row)",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Memory",
+     "kind": "curve",
+     "lens": "memory",
+     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow?",
+     "choices": [
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "A copy of one row at a time. That is O(n). Measured: n = 128 took 2,048 bytes, n = 1,024 took 16,412 (×8.0 for ×8 the side).",
+     "moral": "A slice is a copy: it costs steps and memory."
+    }
+   ],
+   "difficulty": 3.4,
+   "difficultyInputs": {
+    "level": 3,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "grids"
+   ],
+   "capstone": false,
+   "pool": "grids",
+   "date": "2027-04-14",
+   "level": 3,
+   "serial": 143,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0144",
+   "parts": [
+    {
+     "id": "sf-d-0144a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up every cell. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def total(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            t = t + a[i * n + j]",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Double",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "If the side of the grid doubles, about how many times as many steps does it take?",
+     "choices": [
+      {
+       "label": "×1 (about the same)"
+      },
+      {
+       "label": "×2"
+      },
+      {
+       "label": "×4"
+      },
+      {
+       "label": "×8"
+      }
+     ],
+     "answer": 2,
+     "explanation": "The steps grow as O(n²), so twice the side gives 2² = 4 times as many. n × n cells, one step each. Measured: n = 128 took 33,028 steps, n = 256 took 131,588 (×4.0)."
+    },
+    {
+     "id": "sf-d-0144b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up every cell. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def total(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            t = t + a[i * n + j]",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Versus",
+     "kind": "number",
+     "lens": "memory",
+     "prompt": "For a very large grid, which grows faster: the steps, or the extra memory it holds?",
+     "choices": [
+      {
+       "label": "The steps"
+      },
+      {
+       "label": "The memory"
+      },
+      {
+       "label": "Both grow at the same rate"
+      }
+     ],
+     "answer": 0,
+     "explanation": "The steps grow as O(n²) and the memory as O(1). n × n cells, one step each. One running total.",
+     "moral": "Linear in the cells is quadratic in the side."
+    }
+   ],
+   "difficulty": 4.4,
+   "difficultyInputs": {
+    "level": 4,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "grids"
+   ],
+   "capstone": false,
+   "pool": "grids",
+   "date": "2027-04-15",
+   "level": 4,
+   "serial": 144,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0145",
+   "parts": [
+    {
+     "id": "sf-d-0145a",
+     "context": {
+      "kind": "code",
+      "title": "Makes a new grid where each inside cell is the average of its four neighbors. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def smooth(a, n):",
+       "    out = [0.0] * (n * n)",
+       "    for i in range(1, n - 1):",
+       "        for j in range(1, n - 1):",
+       "            c = i * n + j",
+       "            out[c] = (a[c - 1] + a[c + 1] + a[c - n] + a[c + n]) / 4",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "n is the side of the grid. As n grows, how do the steps grow?",
+     "choices": [
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 2,
+     "explanation": "A fixed amount of work for each of about n × n cells. That is O(n²). Measured: n = 32 took 2,764 steps, n = 256 took 194,060 (×70 for ×8 the side)."
+    },
+    {
+     "id": "sf-d-0145b",
+     "context": {
+      "kind": "code",
+      "title": "Makes a new grid where each inside cell is the average of its four neighbors. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def smooth(a, n):",
+       "    out = [0.0] * (n * n)",
+       "    for i in range(1, n - 1):",
+       "        for j in range(1, n - 1):",
+       "            c = i * n + j",
+       "            out[c] = (a[c - 1] + a[c + 1] + a[c - n] + a[c + n]) / 4",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Versus",
+     "kind": "number",
+     "lens": "memory",
+     "prompt": "For a very large grid, which grows faster: the steps, or the extra memory it holds?",
+     "choices": [
+      {
+       "label": "The steps"
+      },
+      {
+       "label": "The memory"
+      },
+      {
+       "label": "Both grow at the same rate"
+      }
+     ],
+     "answer": 2,
+     "explanation": "The steps grow as O(n²) and the memory as O(n²), the same rate. A fixed amount of work for each of about n × n cells. A new grid of n × n cells.",
+     "moral": "Four neighbors is a constant; the grid is what grows."
+    }
+   ],
+   "difficulty": 5.4,
+   "difficultyInputs": {
+    "level": 5,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "grids"
+   ],
+   "capstone": false,
+   "pool": "grids",
+   "date": "2027-04-16",
+   "level": 5,
+   "serial": 145,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0146",
+   "parts": [
+    {
+     "id": "sf-d-0146a",
+     "context": {
+      "kind": "code",
+      "title": "Finds the cell holding n × n ÷ 2, in a grid whose rows and columns are both in order. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def staircase(a, n):",
+       "    want = n * n // 2",
+       "    row, col = 0, n - 1",
+       "    while row < n and col >= 0:",
+       "        v = a[row * n + col]",
+       "        if v == want:",
+       "            return row, col",
+       "        if v > want:",
+       "            col = col - 1",
+       "        else:",
+       "            row = row + 1",
+       "    return None"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "n is the side of the grid. As n grows, how do the steps grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Each step moves down a row or left a column, so it takes fewer than 2n steps. That is O(n). Measured: n = 64 took 482 steps, n = 1,024 took 7,682 (×16 for ×16 the side)."
+    },
+    {
+     "id": "sf-d-0146b",
+     "context": {
+      "kind": "code",
+      "title": "Finds the cell holding n × n ÷ 2, in a grid whose rows and columns are both in order. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def staircase(a, n):",
+       "    want = n * n // 2",
+       "    row, col = 0, n - 1",
+       "    while row < n and col >= 0:",
+       "        v = a[row * n + col]",
+       "        if v == want:",
+       "            return row, col",
+       "        if v > want:",
+       "            col = col - 1",
+       "        else:",
+       "            row = row + 1",
+       "    return None"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Double",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "If the side of the grid doubles, about how many times as many steps does it take?",
+     "choices": [
+      {
+       "label": "×1 (about the same)"
+      },
+      {
+       "label": "×2"
+      },
+      {
+       "label": "×4"
+      },
+      {
+       "label": "×8"
+      }
+     ],
+     "answer": 1,
+     "explanation": "The steps grow as O(n), so twice the side gives 2 times as many. Each step moves down a row or left a column, so it takes fewer than 2n steps. Measured: n = 512 took 3,842 steps, n = 1,024 took 7,682 (×2.0).",
+     "moral": "With two orders to lean on, a search walks one path, not the whole grid."
+    }
+   ],
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "grids"
+   ],
+   "capstone": false,
+   "pool": "grids",
+   "date": "2027-04-17",
+   "level": 6,
+   "serial": 146,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0147",
+   "parts": [
+    {
+     "id": "sf-d-0147a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up, for every pair of rows, the products of their matching cells. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def row_pairs(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        for k in range(i + 1, n):",
+       "            for j in range(n):",
+       "                t = t + a[i * n + j] * a[k * n + j]",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "n is the side of the grid. As n grows, how do the steps grow?",
+     "choices": [
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 2,
+     "explanation": "About n² ÷ 2 pairs of rows, n products each. That is O(n³). Measured: n = 8 took 524 steps, n = 48 took 110,644 (×211 for ×6 the side)."
+    },
+    {
+     "id": "sf-d-0147b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up, for every pair of rows, the products of their matching cells. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def row_pairs(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        for k in range(i + 1, n):",
+       "            for j in range(n):",
+       "                t = t + a[i * n + j] * a[k * n + j]",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Memory",
+     "kind": "curve",
+     "lens": "memory",
+     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow?",
+     "choices": [
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "One running total. That is O(1). Measured: never more than 2 KB extra, from n = 32 to n = 128."
+    },
+    {
+     "id": "sf-d-0147c",
+     "context": {
+      "kind": "code",
+      "title": "Adds up, for every pair of rows, the products of their matching cells. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def row_pairs(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        for k in range(i + 1, n):",
+       "            for j in range(n):",
+       "                t = t + a[i * n + j] * a[k * n + j]",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Double",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "If the side of the grid doubles, about how many times as many steps does it take?",
+     "choices": [
+      {
+       "label": "×1 (about the same)"
+      },
+      {
+       "label": "×2"
+      },
+      {
+       "label": "×4"
+      },
+      {
+       "label": "×8"
+      }
+     ],
+     "answer": 3,
+     "explanation": "The steps grow as O(n³), so twice the side gives 2³ = 8 times as many. About n² ÷ 2 pairs of rows, n products each. Measured: n = 24 took 13,852 steps, n = 48 took 110,644 (×8.0).",
+     "moral": "Pairs of rows are pairs times a row."
+    }
+   ],
+   "difficulty": 8.5,
+   "difficultyInputs": {
+    "level": 8,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 3,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "grids"
+   ],
+   "capstone": true,
+   "pool": "grids",
+   "date": "2027-04-18",
+   "level": "capstone",
+   "serial": 147,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0148",
+   "parts": [
+    {
+     "id": "sf-d-0148a",
+     "context": {
+      "kind": "code",
+      "title": "Copies the first column into a new list. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def first_column(a, n):",
+       "    out = [0.0] * n",
+       "    for i in range(n):",
+       "        out[i] = a[i * n]",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "n is the side of the grid. As n grows, how do the steps grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "One step for each row. That is O(n). Measured: n = 64 took 132 steps, n = 1,024 took 2,052 (×16 for ×16 the side)."
+    },
+    {
+     "id": "sf-d-0148b",
+     "context": {
+      "kind": "code",
+      "title": "Copies the first column into a new list. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def first_column(a, n):",
+       "    out = [0.0] * n",
+       "    for i in range(n):",
+       "        out[i] = a[i * n]",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Double",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "If the side of the grid doubles, about how many times as many steps does it take?",
+     "choices": [
+      {
+       "label": "×1 (about the same)"
+      },
+      {
+       "label": "×2"
+      },
+      {
+       "label": "×4"
+      },
+      {
+       "label": "×8"
+      }
+     ],
+     "answer": 1,
+     "explanation": "The steps grow as O(n), so twice the side gives 2 times as many. One step for each row. Measured: n = 512 took 1,028 steps, n = 1,024 took 2,052 (×2.0).",
+     "moral": "Jumping down a column still touches only n cells."
+    }
+   ],
+   "difficulty": 1.3,
+   "difficultyInputs": {
+    "level": 1,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "grids"
+   ],
+   "capstone": false,
+   "pool": "grids",
+   "date": "2027-04-19",
+   "level": 1,
+   "serial": 148,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0149",
+   "parts": [
+    {
+     "id": "sf-d-0149a",
+     "context": {
+      "kind": "code",
+      "title": "Makes a copy of the grid flipped across its diagonal. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def flipped(a, n):",
+       "    out = [0.0] * (n * n)",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            out[j * n + i] = a[i * n + j]",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "n is the side of the grid. As n grows, how do the steps grow?",
+     "choices": [
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "One step for each of the n × n cells. That is O(n²). Measured: n = 32 took 2,116 steps, n = 256 took 131,588 (×62 for ×8 the side)."
+    },
+    {
+     "id": "sf-d-0149b",
+     "context": {
+      "kind": "code",
+      "title": "Makes a copy of the grid flipped across its diagonal. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def flipped(a, n):",
+       "    out = [0.0] * (n * n)",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            out[j * n + i] = a[i * n + j]",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Double",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "If the side of the grid doubles, about how many times as many steps does it take?",
+     "choices": [
+      {
+       "label": "×1 (about the same)"
+      },
+      {
+       "label": "×2"
+      },
+      {
+       "label": "×4"
+      },
+      {
+       "label": "×8"
+      }
+     ],
+     "answer": 2,
+     "explanation": "The steps grow as O(n²), so twice the side gives 2² = 4 times as many. One step for each of the n × n cells. Measured: n = 128 took 33,028 steps, n = 256 took 131,588 (×4.0).",
+     "moral": "A copy of a grid costs a grid."
+    }
+   ],
+   "difficulty": 2.3,
+   "difficultyInputs": {
+    "level": 2,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "grids"
+   ],
+   "capstone": false,
+   "pool": "grids",
+   "date": "2027-04-20",
+   "level": 2,
+   "serial": 149,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0150",
+   "parts": [
+    {
+     "id": "sf-d-0150a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the cells on and above the diagonal. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def upper(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        for j in range(i, n):",
+       "            t = t + a[i * n + j]",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Memory",
+     "kind": "curve",
+     "lens": "memory",
+     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow?",
+     "choices": [
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "One running total. That is O(1). Measured: never more than 2 KB extra, from n = 128 to n = 1,024."
+    },
+    {
+     "id": "sf-d-0150b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up the cells on and above the diagonal. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def upper(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        for j in range(i, n):",
+       "            t = t + a[i * n + j]",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Versus",
+     "kind": "number",
+     "lens": "memory",
+     "prompt": "For a very large grid, which grows faster: the steps, or the extra memory it holds?",
+     "choices": [
+      {
+       "label": "The steps"
+      },
+      {
+       "label": "The memory"
+      },
+      {
+       "label": "Both grow at the same rate"
+      }
+     ],
+     "answer": 0,
+     "explanation": "The steps grow as O(n²) and the memory as O(1). n, then n − 1, then n − 2 cells, down to 1: about n² ÷ 2, which still grows as n². One running total.",
+     "moral": "Half a grid is still a grid."
+    }
+   ],
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "grids"
+   ],
+   "capstone": false,
+   "pool": "grids",
+   "date": "2027-04-21",
+   "level": 3,
+   "serial": 150,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0151",
+   "parts": [
+    {
+     "id": "sf-d-0151a",
+     "context": {
+      "kind": "code",
+      "title": "Multiplies the grid by its own top row, as a matrix times a vector. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def times_row(a, n):",
+       "    out = [0.0] * n",
+       "    for i in range(n):",
+       "        t = 0.0",
+       "        for j in range(n):",
+       "            t = t + a[i * n + j] * a[j]",
+       "        out[i] = t",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "n is the side of the grid. As n grows, how do the steps grow?",
+     "choices": [
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "n products for each of n rows. That is O(n²). Measured: n = 32 took 2,180 steps, n = 256 took 132,100 (×61 for ×8 the side)."
+    },
+    {
+     "id": "sf-d-0151b",
+     "context": {
+      "kind": "code",
+      "title": "Multiplies the grid by its own top row, as a matrix times a vector. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def times_row(a, n):",
+       "    out = [0.0] * n",
+       "    for i in range(n):",
+       "        t = 0.0",
+       "        for j in range(n):",
+       "            t = t + a[i * n + j] * a[j]",
+       "        out[i] = t",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Double",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "If the side of the grid doubles, about how many times as many steps does it take?",
+     "choices": [
+      {
+       "label": "×1 (about the same)"
+      },
+      {
+       "label": "×2"
+      },
+      {
+       "label": "×4"
+      },
+      {
+       "label": "×8"
+      }
+     ],
+     "answer": 2,
+     "explanation": "The steps grow as O(n²), so twice the side gives 2² = 4 times as many. n products for each of n rows. Measured: n = 128 took 33,284 steps, n = 256 took 132,100 (×4.0).",
+     "moral": "A matrix times a vector reads the whole matrix once."
+    }
+   ],
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "grids"
+   ],
+   "capstone": false,
+   "pool": "grids",
+   "date": "2027-04-22",
+   "level": 4,
+   "serial": 151,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0152",
+   "parts": [
+    {
+     "id": "sf-d-0152a",
+     "context": {
+      "kind": "code",
+      "title": "Adds up every cell, one row slice at a time. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def by_rows(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        row = a[i * n:(i + 1) * n]",
+       "        t = t + sum(row)",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Double",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "If the side of the grid doubles, about how many times as many steps does it take?",
+     "choices": [
+      {
+       "label": "×1 (about the same)"
+      },
+      {
+       "label": "×2"
+      },
+      {
+       "label": "×4"
+      },
+      {
+       "label": "×8"
+      }
+     ],
+     "answer": 2,
+     "explanation": "The steps grow as O(n²), so twice the side gives 2² = 4 times as many. Each slice copies n cells and sum reads them again, for each of n rows. Measured: n = 128 took 33,156 steps, n = 256 took 131,844 (×4.0)."
+    },
+    {
+     "id": "sf-d-0152b",
+     "context": {
+      "kind": "code",
+      "title": "Adds up every cell, one row slice at a time. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def by_rows(a, n):",
+       "    t = 0.0",
+       "    for i in range(n):",
+       "        row = a[i * n:(i + 1) * n]",
+       "        t = t + sum(row)",
+       "    return t"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Versus",
+     "kind": "number",
+     "lens": "memory",
+     "prompt": "For a very large grid, which grows faster: the steps, or the extra memory it holds?",
+     "choices": [
+      {
+       "label": "The steps"
+      },
+      {
+       "label": "The memory"
+      },
+      {
+       "label": "Both grow at the same rate"
+      }
+     ],
+     "answer": 0,
+     "explanation": "The steps grow as O(n²) and the memory as O(n). Each slice copies n cells and sum reads them again, for each of n rows. A copy of one row at a time.",
+     "moral": "A slice is a copy: it costs steps and memory."
+    }
+   ],
+   "difficulty": 5.4,
+   "difficultyInputs": {
+    "level": 5,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "grids"
+   ],
+   "capstone": false,
+   "pool": "grids",
+   "date": "2027-04-23",
+   "level": 5,
+   "serial": 152,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0153",
+   "parts": [
+    {
+     "id": "sf-d-0153a",
+     "context": {
+      "kind": "code",
+      "title": "Halves the grid’s side by averaging each 2 by 2 block, again and again, until one cell is left. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def shrink(a, n):",
+       "    g = a",
+       "    k = n",
+       "    while k > 1:",
+       "        h = k // 2",
+       "        out = [0.0] * (h * h)",
+       "        for i in range(h):",
+       "            for j in range(h):",
+       "                c = 2 * i * k + 2 * j",
+       "                out[i * h + j] = (g[c] + g[c + 1] + g[c + k] + g[c + k + 1]) / 4",
+       "        g = out",
+       "        k = h",
+       "    return g[0]"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Memory",
+     "kind": "curve",
+     "lens": "memory",
+     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      }
+     ],
+     "answer": 2,
+     "explanation": "The first smaller grid holds n² ÷ 4 cells. That is O(n²). Measured: n = 128 took 161,788 bytes, n = 1,024 took 10,483,596 (×65 for ×8 the side)."
+    },
+    {
+     "id": "sf-d-0153b",
+     "context": {
+      "kind": "code",
+      "title": "Halves the grid’s side by averaging each 2 by 2 block, again and again, until one cell is left. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def shrink(a, n):",
+       "    g = a",
+       "    k = n",
+       "    while k > 1:",
+       "        h = k // 2",
+       "        out = [0.0] * (h * h)",
+       "        for i in range(h):",
+       "            for j in range(h):",
+       "                c = 2 * i * k + 2 * j",
+       "                out[i * h + j] = (g[c] + g[c + 1] + g[c + k] + g[c + k + 1]) / 4",
+       "        g = out",
+       "        k = h",
+       "    return g[0]"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Versus",
+     "kind": "number",
+     "lens": "memory",
+     "prompt": "For a very large grid, which grows faster: the steps, or the extra memory it holds?",
+     "choices": [
+      {
+       "label": "The steps"
+      },
+      {
+       "label": "The memory"
+      },
+      {
+       "label": "Both grow at the same rate"
+      }
+     ],
+     "answer": 2,
+     "explanation": "The steps grow as O(n²) and the memory as O(n²), the same rate. n² ÷ 4 blocks, then n² ÷ 16, and so on: the rounds add up to less than n² ÷ 3, so the first round sets the pace. The first smaller grid holds n² ÷ 4 cells.",
+     "moral": "Shrinking rounds add up to less than the first one doubled."
+    }
+   ],
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "grids"
+   ],
+   "capstone": false,
+   "pool": "grids",
+   "date": "2027-04-24",
+   "level": 6,
+   "serial": 153,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0154",
+   "parts": [
+    {
+     "id": "sf-d-0154a",
+     "context": {
+      "kind": "code",
+      "title": "Makes a table where each cell holds the total of every cell above and to the left of it, itself included. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def area_totals(a, n):",
+       "    out = [0.0] * (n * n)",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            c = i * n + j",
+       "            s = a[c]",
+       "            if i > 0:",
+       "                s = s + out[c - n]",
+       "            if j > 0:",
+       "                s = s + out[c - 1]",
+       "            if i > 0 and j > 0:",
+       "                s = s - out[c - n - 1]",
+       "            out[c] = s",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "n is the side of the grid. As n grows, how do the steps grow?",
+     "choices": [
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Each total reuses three earlier ones: a fixed amount of work for each of n × n cells. That is O(n²). Measured: n = 32 took 10,181 steps, n = 256 took 654,853 (×64 for ×8 the side)."
+    },
+    {
+     "id": "sf-d-0154b",
+     "context": {
+      "kind": "code",
+      "title": "Makes a table where each cell holds the total of every cell above and to the left of it, itself included. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def area_totals(a, n):",
+       "    out = [0.0] * (n * n)",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            c = i * n + j",
+       "            s = a[c]",
+       "            if i > 0:",
+       "                s = s + out[c - n]",
+       "            if j > 0:",
+       "                s = s + out[c - 1]",
+       "            if i > 0 and j > 0:",
+       "                s = s - out[c - n - 1]",
+       "            out[c] = s",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Memory",
+     "kind": "curve",
+     "lens": "memory",
+     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      }
+     ],
+     "answer": 3,
+     "explanation": "A table of n × n totals. That is O(n²). Measured: n = 128 took 589,180 bytes, n = 1,024 took 41,683,508 (×71 for ×8 the side)."
+    },
+    {
+     "id": "sf-d-0154c",
+     "context": {
+      "kind": "code",
+      "title": "Makes a table where each cell holds the total of every cell above and to the left of it, itself included. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "lines": [
+       "def area_totals(a, n):",
+       "    out = [0.0] * (n * n)",
+       "    for i in range(n):",
+       "        for j in range(n):",
+       "            c = i * n + j",
+       "            s = a[c]",
+       "            if i > 0:",
+       "                s = s + out[c - n]",
+       "            if j > 0:",
+       "                s = s + out[c - 1]",
+       "            if i > 0 and j > 0:",
+       "                s = s - out[c - n - 1]",
+       "            out[c] = s",
+       "    return out"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Double",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "If the side of the grid doubles, about how many times as many steps does it take?",
+     "choices": [
+      {
+       "label": "×1 (about the same)"
+      },
+      {
+       "label": "×2"
+      },
+      {
+       "label": "×4"
+      },
+      {
+       "label": "×8"
+      }
+     ],
+     "answer": 2,
+     "explanation": "The steps grow as O(n²), so twice the side gives 2² = 4 times as many. Each total reuses three earlier ones: a fixed amount of work for each of n × n cells. Measured: n = 128 took 163,589 steps, n = 256 took 654,853 (×4.0).",
+     "moral": "Reuse the totals you already have."
+    }
+   ],
+   "difficulty": 8.5,
+   "difficultyInputs": {
+    "level": 8,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 3,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "grids"
+   ],
+   "capstone": true,
+   "pool": "grids",
+   "date": "2027-04-25",
+   "level": "capstone",
+   "serial": 154,
+   "puzzleVersion": 1
   }
  ],
  "unlimited": [
@@ -20285,6 +23314,851 @@ window.SCALEFABLES_BANK = {
    "difficulty": 3,
    "serial": 123,
    "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-0124",
+   "maxAttempts": 2,
+   "concept": "grids",
+   "pool": "grids",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Adds up the top row. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+    "lines": [
+     "def top_row(a, n):",
+     "    t = 0.0",
+     "    for j in range(n):",
+     "        t = t + a[j]",
+     "    return t"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow?",
+   "choices": [
+    {
+     "cls": "1",
+     "label": "O(1)"
+    },
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    },
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    }
+   ],
+   "answer": 0,
+   "explanation": "One running total. That is O(1). Measured: never more than 2 KB extra, from n = 128 to n = 1,024.",
+   "moral": "One row of an n by n grid is only n cells.",
+   "difficulty": 2,
+   "serial": 124,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0125",
+   "maxAttempts": 2,
+   "concept": "grids",
+   "pool": "grids",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Adds up the cells on the diagonal, from top left to bottom right. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+    "lines": [
+     "def diagonal(a, n):",
+     "    t = 0.0",
+     "    for i in range(n):",
+     "        t = t + a[i * n + i]",
+     "    return t"
+    ]
+   },
+   "label": "Double",
+   "kind": "number",
+   "lens": "compute",
+   "prompt": "If the side of the grid doubles, about how many times as many steps does it take?",
+   "choices": [
+    {
+     "label": "×1 (about the same)"
+    },
+    {
+     "label": "×2"
+    },
+    {
+     "label": "×4"
+    },
+    {
+     "label": "×8"
+    }
+   ],
+   "answer": 1,
+   "explanation": "The steps grow as O(n), so twice the side gives 2 times as many. The diagonal has n cells. Measured: n = 512 took 1,028 steps, n = 1,024 took 2,052 (×2.0).",
+   "moral": "A line through a grid grows with its side, not its area.",
+   "difficulty": 2,
+   "serial": 125,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0126",
+   "maxAttempts": 2,
+   "concept": "grids",
+   "pool": "grids",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Adds up the cells on the four edges (corners count twice). The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+    "lines": [
+     "def border(a, n):",
+     "    t = 0.0",
+     "    for i in range(n):",
+     "        t = t + a[i] + a[(n - 1) * n + i] + a[i * n] + a[i * n + n - 1]",
+     "    return t"
+    ]
+   },
+   "label": "Double",
+   "kind": "number",
+   "lens": "compute",
+   "prompt": "If the side of the grid doubles, about how many times as many steps does it take?",
+   "choices": [
+    {
+     "label": "×1 (about the same)"
+    },
+    {
+     "label": "×2"
+    },
+    {
+     "label": "×4"
+    },
+    {
+     "label": "×8"
+    }
+   ],
+   "answer": 1,
+   "explanation": "The steps grow as O(n), so twice the side gives 2 times as many. Four cells for each i: about 4n, which grows as n. Measured: n = 512 took 1,028 steps, n = 1,024 took 2,052 (×2.0).",
+   "moral": "The edge of a grid grows like its side.",
+   "difficulty": 2,
+   "serial": 126,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0127",
+   "maxAttempts": 2,
+   "concept": "grids",
+   "pool": "grids",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Finds the largest cell in each column. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+    "lines": [
+     "def column_max(a, n):",
+     "    out = [0.0] * n",
+     "    for j in range(n):",
+     "        m = a[j]",
+     "        for i in range(n):",
+     "            if a[i * n + j] > m:",
+     "                m = a[i * n + j]",
+     "        out[j] = m",
+     "    return out"
+    ]
+   },
+   "label": "Double",
+   "kind": "number",
+   "lens": "compute",
+   "prompt": "If the side of the grid doubles, about how many times as many steps does it take?",
+   "choices": [
+    {
+     "label": "×1 (about the same)"
+    },
+    {
+     "label": "×2"
+    },
+    {
+     "label": "×4"
+    },
+    {
+     "label": "×8"
+    }
+   ],
+   "answer": 2,
+   "explanation": "The steps grow as O(n²), so twice the side gives 2² = 4 times as many. n cells in each of n columns. Measured: n = 128 took 49,540 steps, n = 256 took 197,380 (×4.0).",
+   "moral": "A small answer can take a whole grid of reading.",
+   "difficulty": 2,
+   "serial": 127,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0128",
+   "maxAttempts": 2,
+   "concept": "grids",
+   "pool": "grids",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Makes a new grid where each inside cell is the average of its four neighbors. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+    "lines": [
+     "def smooth(a, n):",
+     "    out = [0.0] * (n * n)",
+     "    for i in range(1, n - 1):",
+     "        for j in range(1, n - 1):",
+     "            c = i * n + j",
+     "            out[c] = (a[c - 1] + a[c + 1] + a[c - n] + a[c + n]) / 4",
+     "    return out"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow?",
+   "choices": [
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "n^3",
+     "label": "O(n³)"
+    },
+    {
+     "cls": "n^2",
+     "label": "O(n²)"
+    }
+   ],
+   "answer": 3,
+   "explanation": "A new grid of n × n cells. That is O(n²). Measured: n = 128 took 509,892 bytes, n = 1,024 took 33,453,932 (×66 for ×8 the side).",
+   "moral": "Four neighbors is a constant; the grid is what grows.",
+   "difficulty": 2,
+   "serial": 128,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0129",
+   "maxAttempts": 2,
+   "concept": "grids",
+   "pool": "grids",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Makes a new grid where each inside cell is the average of its four neighbors. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+    "lines": [
+     "def smooth(a, n):",
+     "    out = [0.0] * (n * n)",
+     "    for i in range(1, n - 1):",
+     "        for j in range(1, n - 1):",
+     "            c = i * n + j",
+     "            out[c] = (a[c - 1] + a[c + 1] + a[c - n] + a[c + n]) / 4",
+     "    return out"
+    ]
+   },
+   "label": "Double",
+   "kind": "number",
+   "lens": "compute",
+   "prompt": "If the side of the grid doubles, about how many times as many steps does it take?",
+   "choices": [
+    {
+     "label": "×1 (about the same)"
+    },
+    {
+     "label": "×2"
+    },
+    {
+     "label": "×4"
+    },
+    {
+     "label": "×8"
+    }
+   ],
+   "answer": 2,
+   "explanation": "The steps grow as O(n²), so twice the side gives 2² = 4 times as many. A fixed amount of work for each of about n × n cells. Measured: n = 128 took 47,884 steps, n = 256 took 194,060 (×4.1).",
+   "moral": "Four neighbors is a constant; the grid is what grows.",
+   "difficulty": 2,
+   "serial": 129,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0130",
+   "maxAttempts": 2,
+   "concept": "grids",
+   "pool": "grids",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Adds up the 3 by 3 block around every inside cell. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+    "lines": [
+     "def blocks(a, n):",
+     "    t = 0.0",
+     "    for i in range(1, n - 1):",
+     "        for j in range(1, n - 1):",
+     "            for di in (-1, 0, 1):",
+     "                for dj in (-1, 0, 1):",
+     "                    t = t + a[(i + di) * n + j + dj]",
+     "    return t"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow?",
+   "choices": [
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "1",
+     "label": "O(1)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    }
+   ],
+   "answer": 1,
+   "explanation": "One running total. That is O(1). Measured: never more than 2 KB extra, from n = 128 to n = 1,024.",
+   "moral": "Count only the loops that grow.",
+   "difficulty": 2,
+   "serial": 130,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0131",
+   "maxAttempts": 2,
+   "concept": "grids",
+   "pool": "grids",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Finds the cell holding n × n ÷ 2, in a grid whose rows and columns are both in order. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+    "lines": [
+     "def staircase(a, n):",
+     "    want = n * n // 2",
+     "    row, col = 0, n - 1",
+     "    while row < n and col >= 0:",
+     "        v = a[row * n + col]",
+     "        if v == want:",
+     "            return row, col",
+     "        if v > want:",
+     "            col = col - 1",
+     "        else:",
+     "            row = row + 1",
+     "    return None"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow?",
+   "choices": [
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "1",
+     "label": "O(1)"
+    }
+   ],
+   "answer": 3,
+   "explanation": "Three numbers. That is O(1). Measured: never more than 2 KB extra, from n = 128 to n = 1,024.",
+   "moral": "With two orders to lean on, a search walks one path, not the whole grid.",
+   "difficulty": 2,
+   "serial": 131,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0132",
+   "maxAttempts": 2,
+   "concept": "grids",
+   "pool": "grids",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Works out, for every cell, the total of its row up to that cell, starting over each time. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+    "lines": [
+     "def row_totals(a, n):",
+     "    t = 0.0",
+     "    for i in range(n):",
+     "        for j in range(n):",
+     "            for k in range(j + 1):",
+     "                t = t + a[i * n + k]",
+     "    return t"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow?",
+   "choices": [
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "1",
+     "label": "O(1)"
+    }
+   ],
+   "answer": 3,
+   "explanation": "One running total. That is O(1). Measured: never more than 2 KB extra, from n = 32 to n = 128.",
+   "moral": "Starting over for every cell turns a grid into a cube.",
+   "difficulty": 2,
+   "serial": 132,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0133",
+   "maxAttempts": 2,
+   "concept": "grids",
+   "pool": "grids",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Adds up the top row. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+    "lines": [
+     "def top_row(a, n):",
+     "    t = 0.0",
+     "    for j in range(n):",
+     "        t = t + a[j]",
+     "    return t"
+    ]
+   },
+   "label": "Versus",
+   "kind": "number",
+   "lens": "memory",
+   "prompt": "For a very large grid, which grows faster: the steps, or the extra memory it holds?",
+   "choices": [
+    {
+     "label": "The steps"
+    },
+    {
+     "label": "The memory"
+    },
+    {
+     "label": "Both grow at the same rate"
+    }
+   ],
+   "answer": 0,
+   "explanation": "The steps grow as O(n) and the memory as O(1). One step for each of the n cells in a row. One running total.",
+   "moral": "One row of an n by n grid is only n cells.",
+   "difficulty": 3,
+   "serial": 133,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0134",
+   "maxAttempts": 2,
+   "concept": "grids",
+   "pool": "grids",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Adds up the cells on the diagonal, from top left to bottom right. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+    "lines": [
+     "def diagonal(a, n):",
+     "    t = 0.0",
+     "    for i in range(n):",
+     "        t = t + a[i * n + i]",
+     "    return t"
+    ]
+   },
+   "label": "Versus",
+   "kind": "number",
+   "lens": "memory",
+   "prompt": "For a very large grid, which grows faster: the steps, or the extra memory it holds?",
+   "choices": [
+    {
+     "label": "The steps"
+    },
+    {
+     "label": "The memory"
+    },
+    {
+     "label": "Both grow at the same rate"
+    }
+   ],
+   "answer": 0,
+   "explanation": "The steps grow as O(n) and the memory as O(1). The diagonal has n cells. One running total.",
+   "moral": "A line through a grid grows with its side, not its area.",
+   "difficulty": 3,
+   "serial": 134,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0135",
+   "maxAttempts": 2,
+   "concept": "grids",
+   "pool": "grids",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Adds up the cells on the four edges (corners count twice). The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+    "lines": [
+     "def border(a, n):",
+     "    t = 0.0",
+     "    for i in range(n):",
+     "        t = t + a[i] + a[(n - 1) * n + i] + a[i * n] + a[i * n + n - 1]",
+     "    return t"
+    ]
+   },
+   "label": "Versus",
+   "kind": "number",
+   "lens": "memory",
+   "prompt": "For a very large grid, which grows faster: the steps, or the extra memory it holds?",
+   "choices": [
+    {
+     "label": "The steps"
+    },
+    {
+     "label": "The memory"
+    },
+    {
+     "label": "Both grow at the same rate"
+    }
+   ],
+   "answer": 0,
+   "explanation": "The steps grow as O(n) and the memory as O(1). Four cells for each i: about 4n, which grows as n. One running total.",
+   "moral": "The edge of a grid grows like its side.",
+   "difficulty": 3,
+   "serial": 135,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0136",
+   "maxAttempts": 2,
+   "concept": "grids",
+   "pool": "grids",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Finds the largest cell in each column. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+    "lines": [
+     "def column_max(a, n):",
+     "    out = [0.0] * n",
+     "    for j in range(n):",
+     "        m = a[j]",
+     "        for i in range(n):",
+     "            if a[i * n + j] > m:",
+     "                m = a[i * n + j]",
+     "        out[j] = m",
+     "    return out"
+    ]
+   },
+   "label": "Versus",
+   "kind": "number",
+   "lens": "memory",
+   "prompt": "For a very large grid, which grows faster: the steps, or the extra memory it holds?",
+   "choices": [
+    {
+     "label": "The steps"
+    },
+    {
+     "label": "The memory"
+    },
+    {
+     "label": "Both grow at the same rate"
+    }
+   ],
+   "answer": 0,
+   "explanation": "The steps grow as O(n²) and the memory as O(n). n cells in each of n columns. One answer for each of the n columns.",
+   "moral": "A small answer can take a whole grid of reading.",
+   "difficulty": 3,
+   "serial": 136,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0137",
+   "maxAttempts": 2,
+   "concept": "grids",
+   "pool": "grids",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Adds up the 3 by 3 block around every inside cell. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+    "lines": [
+     "def blocks(a, n):",
+     "    t = 0.0",
+     "    for i in range(1, n - 1):",
+     "        for j in range(1, n - 1):",
+     "            for di in (-1, 0, 1):",
+     "                for dj in (-1, 0, 1):",
+     "                    t = t + a[(i + di) * n + j + dj]",
+     "    return t"
+    ]
+   },
+   "label": "Versus",
+   "kind": "number",
+   "lens": "memory",
+   "prompt": "For a very large grid, which grows faster: the steps, or the extra memory it holds?",
+   "choices": [
+    {
+     "label": "The steps"
+    },
+    {
+     "label": "The memory"
+    },
+    {
+     "label": "Both grow at the same rate"
+    }
+   ],
+   "answer": 0,
+   "explanation": "The steps grow as O(n²) and the memory as O(1). Four loops, but two of them always run three times: 9 steps for each of about n × n cells. One running total.",
+   "moral": "Count only the loops that grow.",
+   "difficulty": 3,
+   "serial": 137,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0138",
+   "maxAttempts": 2,
+   "concept": "grids",
+   "pool": "grids",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Adds up, for every pair of rows, the products of their matching cells. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+    "lines": [
+     "def row_pairs(a, n):",
+     "    t = 0.0",
+     "    for i in range(n):",
+     "        for k in range(i + 1, n):",
+     "            for j in range(n):",
+     "                t = t + a[i * n + j] * a[k * n + j]",
+     "    return t"
+    ]
+   },
+   "label": "Versus",
+   "kind": "number",
+   "lens": "memory",
+   "prompt": "For a very large grid, which grows faster: the steps, or the extra memory it holds?",
+   "choices": [
+    {
+     "label": "The steps"
+    },
+    {
+     "label": "The memory"
+    },
+    {
+     "label": "Both grow at the same rate"
+    }
+   ],
+   "answer": 0,
+   "explanation": "The steps grow as O(n³) and the memory as O(1). About n² ÷ 2 pairs of rows, n products each. One running total.",
+   "moral": "Pairs of rows are pairs times a row.",
+   "difficulty": 3,
+   "serial": 138,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0139",
+   "maxAttempts": 2,
+   "concept": "grids",
+   "pool": "grids",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Multiplies the grid by itself, as a matrix. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+    "lines": [
+     "def squared(a, n):",
+     "    out = [0.0] * (n * n)",
+     "    for i in range(n):",
+     "        for j in range(n):",
+     "            t = 0.0",
+     "            for k in range(n):",
+     "                t = t + a[i * n + k] * a[k * n + j]",
+     "            out[i * n + j] = t",
+     "    return out"
+    ]
+   },
+   "label": "Versus",
+   "kind": "number",
+   "lens": "memory",
+   "prompt": "For a very large grid, which grows faster: the steps, or the extra memory it holds?",
+   "choices": [
+    {
+     "label": "The steps"
+    },
+    {
+     "label": "The memory"
+    },
+    {
+     "label": "Both grow at the same rate"
+    }
+   ],
+   "answer": 0,
+   "explanation": "The steps grow as O(n³) and the memory as O(n²). n products for each of the n × n cells of the answer. An answer grid of n × n cells.",
+   "moral": "Each answer cell reads a whole row and a whole column.",
+   "difficulty": 3,
+   "serial": 139,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0140",
+   "maxAttempts": 2,
+   "concept": "grids",
+   "pool": "grids",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Finds where a value sits in each row, by halving. Each row is in order. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+    "lines": [
+     "def find_in_rows(a, n):",
+     "    t = 0",
+     "    for i in range(n):",
+     "        want = i * n + n // 3",
+     "        lo, hi = 0, n",
+     "        while hi - lo > 1:",
+     "            mid = (lo + hi) // 2",
+     "            if a[i * n + mid] > want:",
+     "                hi = mid",
+     "            else:",
+     "                lo = mid",
+     "        t = t + lo",
+     "    return t"
+    ]
+   },
+   "label": "Versus",
+   "kind": "number",
+   "lens": "memory",
+   "prompt": "For a very large grid, which grows faster: the steps, or the extra memory it holds?",
+   "choices": [
+    {
+     "label": "The steps"
+    },
+    {
+     "label": "The memory"
+    },
+    {
+     "label": "Both grow at the same rate"
+    }
+   ],
+   "answer": 0,
+   "explanation": "The steps grow as O(n log n) and the memory as O(1). n rows, each searched in about log n halvings. A few numbers.",
+   "moral": "Order inside each row saves reading the whole grid.",
+   "difficulty": 3,
+   "serial": 140,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0141",
+   "maxAttempts": 2,
+   "concept": "grids",
+   "pool": "grids",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Finds the cell holding n × n ÷ 2, in a grid whose rows and columns are both in order. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+    "lines": [
+     "def staircase(a, n):",
+     "    want = n * n // 2",
+     "    row, col = 0, n - 1",
+     "    while row < n and col >= 0:",
+     "        v = a[row * n + col]",
+     "        if v == want:",
+     "            return row, col",
+     "        if v > want:",
+     "            col = col - 1",
+     "        else:",
+     "            row = row + 1",
+     "    return None"
+    ]
+   },
+   "label": "Versus",
+   "kind": "number",
+   "lens": "memory",
+   "prompt": "For a very large grid, which grows faster: the steps, or the extra memory it holds?",
+   "choices": [
+    {
+     "label": "The steps"
+    },
+    {
+     "label": "The memory"
+    },
+    {
+     "label": "Both grow at the same rate"
+    }
+   ],
+   "answer": 0,
+   "explanation": "The steps grow as O(n) and the memory as O(1). Each step moves down a row or left a column, so it takes fewer than 2n steps. Three numbers.",
+   "moral": "With two orders to lean on, a search walks one path, not the whole grid.",
+   "difficulty": 3,
+   "serial": 141,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0142",
+   "maxAttempts": 2,
+   "concept": "grids",
+   "pool": "grids",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Makes a table where each cell holds the total of every cell above and to the left of it, itself included. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+    "lines": [
+     "def area_totals(a, n):",
+     "    out = [0.0] * (n * n)",
+     "    for i in range(n):",
+     "        for j in range(n):",
+     "            c = i * n + j",
+     "            s = a[c]",
+     "            if i > 0:",
+     "                s = s + out[c - n]",
+     "            if j > 0:",
+     "                s = s + out[c - 1]",
+     "            if i > 0 and j > 0:",
+     "                s = s - out[c - n - 1]",
+     "            out[c] = s",
+     "    return out"
+    ]
+   },
+   "label": "Versus",
+   "kind": "number",
+   "lens": "memory",
+   "prompt": "For a very large grid, which grows faster: the steps, or the extra memory it holds?",
+   "choices": [
+    {
+     "label": "The steps"
+    },
+    {
+     "label": "The memory"
+    },
+    {
+     "label": "Both grow at the same rate"
+    }
+   ],
+   "answer": 2,
+   "explanation": "The steps grow as O(n²) and the memory as O(n²), the same rate. Each total reuses three earlier ones: a fixed amount of work for each of n × n cells. A table of n × n totals.",
+   "moral": "Reuse the totals you already have.",
+   "difficulty": 3,
+   "serial": 142,
+   "puzzleVersion": 1
   }
  ]
 };
