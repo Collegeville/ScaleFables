@@ -544,12 +544,18 @@ function build() {
   const bank = { game: 'ScaleFables', seed: SEED, generator: 'build-bank.js v2', firstDay: FIRST_MONDAY, daily: numberedDaily, unlimited: numberedUnlimited };
   // Puzzle versions: compared with the bank being replaced, a puzzle whose content changed goes up one.
   // Measured counts in explanations vary a little between Python versions; they are not a change.
-  const content = (p) => Fables.puzzleContent(JSON.parse(JSON.stringify(p, (key, value) => (key === 'explanation' && typeof value === 'string'
-    ? value.replace(/Measured: [^]*?(input\)|n = [\d,]+)\./g, 'Measured: …')
-    : value))));
+  const content = (p) => Fables.puzzleContent(withoutMeasuredCounts(p));
   const versioned = Fables.versionPuzzles(bank, committedBank(), { content });
   Fables.assertBank(versioned);
   return versioned;
+}
+
+// Measured counts in explanations ("Measured: n = 128 took ... (×8.1 for ×8 the input)." or "... the side).")
+// vary a little between Python versions and machines, so they are left out when comparing banks.
+function withoutMeasuredCounts(value) {
+  return JSON.parse(JSON.stringify(value, (key, v) => (key === 'explanation' && typeof v === 'string'
+    ? v.replace(/Measured: [^]*?((?:input|side)\)|n = [\d,]+)\./g, 'Measured: …')
+    : v)));
 }
 
 // The bank in puzzles/bank.js now, or null before the first build.
@@ -563,7 +569,7 @@ function committedBank() {
   }
 }
 
-module.exports = { build, measureAll, withOrder, harness };
+module.exports = { build, measureAll, withOrder, harness, withoutMeasuredCounts };
 
 if (require.main === module) {
   const bank = build();

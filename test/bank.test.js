@@ -7,7 +7,7 @@ const { readFileSync, mkdtempSync, rmSync } = require('node:fs');
 const { join } = require('node:path');
 const { tmpdir } = require('node:os');
 const Fables = require('../fables-core/fables.js');
-const { build, measureAll, harness } = require('../tools/build-bank.js');
+const { build, measureAll, harness, withoutMeasuredCounts } = require('../tools/build-bank.js');
 const { buildSite, loadBank } = require('../tools/build-site.js');
 
 const { POOLS } = require('../tools/pools/index.js');
@@ -41,9 +41,7 @@ test('the order check tells independent iterations from a chain', () => {
 // runner), so the numbers quoted in "Measured:" sentences are set aside; every growth class,
 // answer, choice and puzzle must still match exactly, and the build itself fails if any
 // measured class disagrees with its claim.
-const withoutCounts = (bank) => JSON.parse(JSON.stringify(bank, (key, value) => (key === 'explanation' && typeof value === 'string'
-  ? value.replace(/Measured: [^]*?(input\)|n = [\d,]+)\./g, 'Measured: …')
-  : value)));
+const withoutCounts = withoutMeasuredCounts;
 
 // Everything published in the first edition must stay exactly as it was, IDs and numbers included.
 test('adding pools never changes a puzzle that already exists', () => {
