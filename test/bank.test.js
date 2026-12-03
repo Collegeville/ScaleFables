@@ -7,7 +7,7 @@ const { readFileSync, mkdtempSync, rmSync } = require('node:fs');
 const { join } = require('node:path');
 const { tmpdir } = require('node:os');
 const Fables = require('../fables-core/fables.js');
-const { build, measureAll, harness, withoutMeasuredCounts } = require('../tools/build-bank.js');
+const { build, measureAll, harness, withoutMeasuredCounts, sharedUpdates } = require('../tools/build-bank.js');
 const { buildSite, loadBank } = require('../tools/build-site.js');
 
 const { POOLS } = require('../tools/pools/index.js');
@@ -44,6 +44,7 @@ test('the order check tells independent iterations from a chain', () => {
 const withoutCounts = withoutMeasuredCounts;
 
 // Everything published in the first edition must stay exactly as it was, IDs and numbers included.
+// A deliberate correction (such as issue #24's clarity passes) re-pins it; a new pool never may.
 test('adding pools never changes a puzzle that already exists', () => {
   const v1 = JSON.parse(readFileSync(join(__dirname, 'fixtures', 'bank-v1.json'), 'utf8'));
   assert.deepEqual(unversioned(committed.daily.slice(0, v1.daily.length)), v1.daily);
@@ -89,6 +90,27 @@ test('every question is well formed', () => {
     }
     else assert.ok(Number.isInteger(q.answer) && q.answer < q.choices.length, q.id);
     if (q.choices) assert.equal(new Set(q.choices.map((c) => c.label ?? c.title)).size, q.choices.length, `${q.id} has duplicate choices`);
+  }
+});
+
+test('every question about n says what n is', () => {
+  for (const q of [...committed.daily.flatMap((d) => d.parts), ...committed.unlimited]) {
+    if (!/\bn\b/.test(q.prompt)) continue;
+    if (q.context.kind === 'code') assert.match(q.context.title, /\bn\b/, q.id);
+    if (q.context.kind === 'snippets') for (const c of q.choices) assert.match(c.title, /\bn\b/, q.id);
+  }
+});
+
+test('splitting a loop with a shared total or list says the parts are combined at the end', () => {
+  assert.deepEqual(sharedUpdates(['def f(items):', '    count = 0', '    for a in items:', '        for b in items:', '            count += 1', '    return count'], 2), [{ name: 'count', how: 'sum' }]);
+  assert.deepEqual(sharedUpdates(['def f(a, n):', '    t = 0.0', '    for i in range(n):', '        t = t + a[i]', '    return t'], 2), [{ name: 't', how: 'sum' }]);
+  assert.deepEqual(sharedUpdates(['def f(a, b, n):', '    for i in range(n):', '        b[i] = 2 * a[i]'], 1), []);
+  for (const q of [...committed.daily.flatMap((d) => d.parts), ...committed.unlimited]) {
+    if (q.kind !== 'speedup' || !/do not depend on each other/.test(q.explanation)) continue;
+    if (sharedUpdates(q.context.lines, q.highlight).length) {
+      assert.match(q.prompt, /at the end/, q.id);
+      assert.match(q.explanation, /a race/, q.id);
+    }
   }
 });
 

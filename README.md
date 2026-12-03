@@ -28,6 +28,11 @@ The week climbs: Monday and Tuesday ask Big-O with a light parallel question; We
 - **Parallel claims:** the main loop runs once in order and once in a shuffled order. Independent iterations give the same result; a chain changes it.
 - **Task diagrams and serial fractions** are worked out exactly (longest chain, work ÷ span, Amdahl's law), and a diagram is kept only if one task is clearly the one to speed up.
 
+Two clarity passes then run over every question (issue #24):
+
+- **What n is:** any question that asks how something grows with n says what n is. Code whose title does not already say gets one sentence from its parameters, such as "Here n is len(items), the number of items in the list."
+- **Shared totals:** a loop that adds to one total or count, or appends to one list, is only safe to split across processors as a reduction: each keeps its own partial result and the parts are combined at the end. Questions about splitting such a loop say so in the prompt, and the explanation says why updating one shared total from every processor would be a race.
+
 Each explanation quotes the measurement, for example "n = 64 took 132 steps, n = 1,024 took 2,052 (×16 for ×16 the input)".
 
 ## The bank

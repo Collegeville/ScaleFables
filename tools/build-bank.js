@@ -507,6 +507,92 @@ function poolPlan(pool) {
   };
 }
 
+
+// ---------- clarity passes, applied to every puzzle (issue #24)
+
+// Shared updates in a loop: a running total or count kept outside the loop (`count += 1`,
+// `t = t + a[i]`) or one shared list appended to. Splitting such a loop across processors is
+// only safe as a reduction (each keeps its own partial result, combined at the end); everyone
+// updating the one variable at once is a race. Returns [{ name, how: 'sum' | 'list' }].
+function sharedUpdates(lines, loopLine) {
+  const indent = (l) => l.match(/^ */)[0].length;
+  if (loopLine < 0 || !lines[loopLine]) return [];
+  const depth = indent(lines[loopLine]);
+  const before = new Set(lines.slice(0, loopLine).map((l) => /^\s+(\w+)\s*=[^=]/.exec(l)?.[1]).filter(Boolean));
+  const body = [];
+  for (const l of lines.slice(loopLine + 1)) {
+    if (l.trim() && indent(l) <= depth) break;
+    body.push(l);
+  }
+  const found = new Map();
+  for (const l of body) {
+    let m;
+    if ((m = /^\s+(\w+)\s*[-+*]=/.exec(l)) && before.has(m[1])) found.set(m[1], 'sum');
+    else if ((m = /^\s+(\w+)\s*=\s*(.*)$/.exec(l)) && before.has(m[1]) && new RegExp(`\\b${m[1]}\\b`).test(m[2])) found.set(m[1], 'sum');
+    else if ((m = /^\s+(\w+)\.(append|extend)\(/.exec(l)) && before.has(m[1])) found.set(m[1], 'list');
+  }
+  return [...found].map(([name, how]) => ({ name, how }));
+}
+
+const listNames = (xs) => (xs.length === 1 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
+
+// "each keeping its own partial count, with the partial counts added together at the end"
+function reductionClause(shared, who) {
+  const sums = shared.filter((s) => s.how === 'sum').map((s) => s.name);
+  const lists = shared.filter((s) => s.how === 'list').map((s) => s.name);
+  const bits = [];
+  if (sums.length) bits.push(`each ${who} keeping its own partial ${listNames(sums)}, added together at the end`);
+  if (lists.length) bits.push(`each ${who} building its own part of ${listNames(lists)}, joined in order at the end`);
+  return bits.join(', and ');
+}
+
+function raceNote(shared) {
+  const sums = shared.filter((s) => s.how === 'sum').map((s) => s.name);
+  const lists = shared.filter((s) => s.how === 'list').map((s) => s.name);
+  const one = sums.length ? `If every processor updated the one shared ${listNames(sums)} directly, two updates at the same moment could collide and one would be lost (a race).`
+    : `If every processor appended to the one shared ${listNames(lists)} directly, appends could collide or land out of order (a race).`;
+  return `${one} Keeping partial results and combining them at the end, a reduction, avoids that and keeps the answer right.`;
+}
+
+// Every question that asks about n says what n is. Code whose title does not already use n gets
+// one sentence from its parameters: n is the length of the input list.
+function defineN(title, lines) {
+  if (!title || !lines?.length || /\bn\b/.test(title)) return title;
+  const params = (/def \w+\(([^)]*)\)/.exec(lines[0])?.[1] ?? '').split(',').map((x) => x.trim()).filter((x) => x && !x.includes('='));
+  const lists = params.filter((x) => x !== 'n');
+  if (!lists.length) return title;
+  const what = params.includes('n') ? `Here n is the length of ${lists.length === 1 ? `the list ${lists[0]}` : `the lists ${listNames(lists)}`}.` : `Here n is len(${lists[0]}), the number of items in the list.`;
+  const cut = title.search(/\.\s/);
+  return cut < 0 ? `${title} ${what}` : `${title.slice(0, cut + 1)} ${what}${title.slice(cut + 1)}`;
+}
+
+const asksAboutN = (q) => /\bn\b/.test(q.prompt ?? '');
+const parallelPrompt = (q) => /\b(processors|cores)\b/.test(q.prompt ?? '');
+
+function clarify(q) {
+  const out = { ...q };
+  const c = q.context;
+  if (c?.kind === 'code' && asksAboutN(q)) out.context = { ...c, title: defineN(c.title, c.lines) };
+  if (c?.kind === 'snippets' && asksAboutN(q)) out.choices = q.choices.map((ch) => ({ ...ch, title: defineN(ch.title, ch.lines) }));
+  if (c?.kind === 'code' && parallelPrompt(q)) {
+    const loop = q.kind === 'speedup' ? q.highlight : c.lines.findIndex((l) => /^\s+for\b/.test(l));
+    const shared = sharedUpdates(c.lines, loop);
+    const independent = q.kind !== 'speedup' || /do not depend on each other/.test(q.explanation);
+    if (shared.length && independent) {
+      if (q.kind === 'speedup') {
+        out.prompt = q.prompt.replace(/ were shared across more and more processors,/, ` were shared across more and more processors, ${reductionClause(shared, 'one')},`);
+        out.explanation = `${q.explanation} ${raceNote(shared)}`;
+      } else {
+        const clause = reductionClause(shared, 'core');
+        out.prompt = /shared out evenly among cores\./.test(q.prompt)
+          ? q.prompt.replace(/shared out evenly among cores\./, `shared out evenly among cores, ${clause.replace(/^each core /, 'each ')}.`)
+          : `${clause.replace(/^each core keeping/, 'Each core keeps').replace(/, and each core building/, ', and each builds')}. ${q.prompt}`;
+      }
+    }
+  }
+  return out;
+}
+
 // ---------- the bank
 
 function build() {
@@ -541,7 +627,8 @@ function build() {
   const unlimited = unlimitedPuzzles(seen)
     .sort((a, b) => order.indexOf(a.concept) - order.indexOf(b.concept) || a.level - b.level);
   const numberedUnlimited = Fables.assignSerials([...unlimited, ...poolUnlimiteds]).map((p) => ({ id: `sf-u-${String(p.serial).padStart(4, '0')}`, maxAttempts: 2, ...p }));
-  const bank = { game: 'ScaleFables', seed: SEED, generator: 'build-bank.js v2', firstDay: FIRST_MONDAY, daily: numberedDaily, unlimited: numberedUnlimited };
+  const bank = { game: 'ScaleFables', seed: SEED, generator: 'build-bank.js v2', firstDay: FIRST_MONDAY,
+    daily: numberedDaily.map((d) => ({ ...d, parts: d.parts.map(clarify) })), unlimited: numberedUnlimited.map(clarify) };
   // Puzzle versions: compared with the bank being replaced, a puzzle whose content changed goes up one.
   // Measured counts in explanations vary a little between Python versions; they are not a change.
   const content = (p) => Fables.puzzleContent(withoutMeasuredCounts(p));
@@ -569,7 +656,7 @@ function committedBank() {
   }
 }
 
-module.exports = { build, measureAll, withOrder, harness, withoutMeasuredCounts };
+module.exports = { build, measureAll, withOrder, harness, withoutMeasuredCounts, sharedUpdates, defineN };
 
 if (require.main === module) {
   const bank = build();
