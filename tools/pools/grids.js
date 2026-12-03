@@ -169,7 +169,7 @@ function plan({ rng, raw, harness, seed, weeks }) {
     [['diagonal', 'steps', 'memory'], ['corner', 'memory', 'faster'], ['row-slices', 'steps', 'memory'], ['total', 'double', 'faster'], ['smooth', 'steps', 'faster'], ['staircase', 'steps', 'double'], ['row-pairs', 'steps', 'memory', 'double']],
     [['column-copy', 'steps', 'double'], ['transpose', 'steps', 'double'], ['upper', 'memory', 'faster'], ['mat-vec', 'steps', 'double'], ['row-slices', 'double', 'faster'], ['shrink', 'memory', 'faster'], ['summed', 'steps', 'memory', 'double']],
   ];
-  const context = (s) => ({ kind: 'code', title: `${s.title} The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].`, lines: shown(s) });
+  const context = (s) => ({ kind: 'code', title: `${s.title} The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].`, lines: shown(s), call: call(s) });
   const days = WEEKS.slice(0, weeks).flatMap((week, w) => week.map(([key, ...asks], i) => {
     const s = by[key];
     const r = rng(`${seed}:${w}:${i}`);

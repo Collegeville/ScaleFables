@@ -355,7 +355,7 @@ function verified(key, label, seen) {
   return null;
 }
 
-const codeContext = (d) => ({ kind: 'code', title: d.spec.title, lines: d.display });
+const codeContext = (d) => ({ kind: 'code', title: d.spec.title, lines: d.display, call: d.spec.call });
 const nesting = (lines) => Math.max(...lines.map((l) => Math.floor((l.length - l.trimStart().length) / 4)));
 
 function part(base, q, extra = {}) {
@@ -468,7 +468,7 @@ function unlimitedPuzzles(seen) {
     push('growth', 2 + (k % 2), { kind: 'snippets' }, {
       label: 'Big-O', kind: 'order', lens: 'compute',
       prompt: 'Tap these in order, from the one whose steps grow slowest as n grows to the one that grows fastest.',
-      choices: picks.map((p) => ({ title: p.d.spec.title, lines: p.d.display, cls: p.d.spec.compute })),
+      choices: picks.map((p) => ({ title: p.d.spec.title, lines: p.d.display, cls: p.d.spec.compute, call: p.d.spec.call })),
       answer: correct.map((p) => picks.indexOf(p)),
       explanation: `Slowest to fastest: ${correct.map((p) => `${/def (\w+)/.exec(p.d.display[0])[1]} ${LABEL[p.d.spec.compute]}`).join(', then ')}. Each growth was measured by running the code at several sizes.`,
     }, 'Compare the shapes of growth, not how long the code looks.');
@@ -566,14 +566,60 @@ function defineN(title, lines) {
   return cut < 0 ? `${title} ${what}` : `${title.slice(0, cut + 1)} ${what}${title.slice(cut + 1)}`;
 }
 
+
+// What the code is given, in words, from the call it is measured with, so it is always true:
+// "Input: items is a list of the n whole numbers 0, 1, 2, …, n − 1." (issue #5)
+function describeArg(arg) {
+  const r = /^make_list\(range\((.+)\)\)$/.exec(arg);
+  if (r) {
+    const parts = r[1].split(',').map((x) => x.trim());
+    const [lo, hi] = parts.length === 1 ? ['0', parts[0]] : parts;
+    const top = { n: 'n − 1', 'n * n': 'n² − 1', 'n + 1': 'n', 'n + 3': 'n + 2' }[hi];
+    const count = { 'n|0': 'n', 'n * n|0': 'n × n', 'n + 1|1': 'n', 'n + 3|1': 'n + 2' }[`${hi}|${lo}`];
+    if (!top || !count) throw new Error(`describeInput: no wording for ${arg}`);
+    return `a list of the ${count} whole numbers ${lo}, ${Number(lo) + 1}, …, ${top}`;
+  }
+  if (arg === 'make_list([i // 2 for i in range(n)])') return 'a list of n whole numbers in which each value appears twice in a row (0, 0, 1, 1, 2, 2, and so on)';
+  throw new Error(`describeInput: no wording for ${arg}`);
+}
+
+function describeInput(call, lines) {
+  const args = /^\w+\((.*)\)$/.exec(call)[1].split(/,(?![^(\[]*[)\]])/).map((x) => x.trim());
+  const params = (/def \w+\(([^)]*)\)/.exec(lines[0])?.[1] ?? '').split(',').map((x) => x.trim().replace(/=.*/, ''));
+  const said = args.map((a, i) => (a === 'n' ? null : `${params[i]} is ${describeArg(a)}`)).filter(Boolean);
+  if (!said.length) return null;
+  const same = said.length > 1 && said.every((x) => x.replace(/^\w+ is /, '') === said[0].replace(/^\w+ is /, ''));
+  return same ? `Input: ${listNames(args.map((a, i) => (a === 'n' ? null : params[i])).filter(Boolean))} are each ${said[0].replace(/^\w+ is /, '')}.`
+    : `Input: ${listNames(said)}.`;
+}
+
+// Put a sentence right after a title's first sentence.
+function afterFirst(title, text) {
+  const cut = title.search(/\.\s/);
+  return cut < 0 ? `${title} ${text}` : `${title.slice(0, cut + 1)} ${text}${title.slice(cut + 1)}`;
+}
+
+function withInput(item) {
+  const { call, ...rest } = item;
+  if (!call) return rest;
+  const said = describeInput(call, item.lines);
+  return said ? { ...rest, title: afterFirst(item.title, said) } : rest;
+}
+
 const asksAboutN = (q) => /\bn\b/.test(q.prompt ?? '');
 const parallelPrompt = (q) => /\b(processors|cores)\b/.test(q.prompt ?? '');
 
 function clarify(q) {
   const out = { ...q };
-  const c = q.context;
+  if (q.context?.call) out.context = withInput(q.context);
+  if (q.context?.kind === 'snippets') out.choices = q.choices.map(withInput);
+  const c = out.context;
   if (c?.kind === 'code' && asksAboutN(q)) out.context = { ...c, title: defineN(c.title, c.lines) };
-  if (c?.kind === 'snippets' && asksAboutN(q)) out.choices = q.choices.map((ch) => ({ ...ch, title: defineN(ch.title, ch.lines) }));
+  if (c?.kind === 'snippets' && asksAboutN(q)) out.choices = out.choices.map((ch) => ({ ...ch, title: defineN(ch.title, ch.lines) }));
+  // Memory is measured after the input is built, so the question is about extra memory.
+  if (q.lens === 'memory' && q.kind === 'curve' && !/input/.test(q.prompt)) {
+    out.prompt = q.prompt.replace(/how does the memory/, 'how does the extra memory').replace(/grow\?$/, 'grow, not counting its input?');
+  }
   if (c?.kind === 'code' && parallelPrompt(q)) {
     const loop = q.kind === 'speedup' ? q.highlight : c.lines.findIndex((l) => /^\s+for\b/.test(l));
     const shared = sharedUpdates(c.lines, loop);
@@ -656,7 +702,7 @@ function committedBank() {
   }
 }
 
-module.exports = { build, measureAll, withOrder, harness, withoutMeasuredCounts, sharedUpdates, defineN };
+module.exports = { build, measureAll, withOrder, harness, withoutMeasuredCounts, sharedUpdates, defineN, describeInput };
 
 if (require.main === module) {
   const bank = build();

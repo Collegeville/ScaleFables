@@ -110,7 +110,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0002a",
      "context": {
       "kind": "code",
-      "title": "handshakes looks at each pair of items once. Here n is len(items), the number of items in the list.",
+      "title": "handshakes looks at each pair of items once. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def handshakes(items):",
        "    count = 0",
@@ -150,7 +150,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0002b",
      "context": {
       "kind": "code",
-      "title": "handshakes looks at each pair of items once. Here n is len(items), the number of items in the list.",
+      "title": "handshakes looks at each pair of items once. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def handshakes(items):",
        "    count = 0",
@@ -164,7 +164,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "As n grows, how does the memory it needs grow?",
+     "prompt": "As n grows, how does the extra memory it needs grow, not counting its input?",
      "choices": [
       {
        "cls": "log n",
@@ -213,7 +213,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0003a",
      "context": {
       "kind": "code",
-      "title": "duplicates keeps the items that appear more than once. Here n is len(items), the number of items in the list.",
+      "title": "duplicates keeps the items that appear more than once. Input: items is a list of n whole numbers in which each value appears twice in a row (0, 0, 1, 1, 2, 2, and so on).",
       "lines": [
        "def duplicates(items):",
        "    out = []",
@@ -235,7 +235,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0003b",
      "context": {
       "kind": "code",
-      "title": "duplicates keeps the items that appear more than once. Here n is len(items), the number of items in the list.",
+      "title": "duplicates keeps the items that appear more than once. Input: items is a list of n whole numbers in which each value appears twice in a row (0, 0, 1, 1, 2, 2, and so on).",
       "lines": [
        "def duplicates(items):",
        "    out = []",
@@ -249,7 +249,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "As n grows, how does the memory it needs grow?",
+     "prompt": "As n grows, how does the extra memory it needs grow, not counting its input?",
      "choices": [
       {
        "cls": "n^2",
@@ -298,7 +298,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0004a",
      "context": {
       "kind": "code",
-      "title": "halving_steps adds up, for each item, how many times n can be halved.",
+      "title": "halving_steps adds up, for each item, how many times n can be halved. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def halving_steps(items):",
        "    total = 0",
@@ -340,7 +340,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0004b",
      "context": {
       "kind": "code",
-      "title": "halving_steps adds up, for each item, how many times n can be halved.",
+      "title": "halving_steps adds up, for each item, how many times n can be halved. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def halving_steps(items):",
        "    total = 0",
@@ -356,7 +356,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "As n grows, how does the memory it needs grow?",
+     "prompt": "As n grows, how does the extra memory it needs grow, not counting its input?",
      "choices": [
       {
        "cls": "log n",
@@ -382,7 +382,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0004c",
      "context": {
       "kind": "code",
-      "title": "halving_steps adds up, for each item, how many times n can be halved.",
+      "title": "halving_steps adds up, for each item, how many times n can be halved. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def halving_steps(items):",
        "    total = 0",
@@ -734,7 +734,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0007a",
      "context": {
       "kind": "code",
-      "title": "progress_sums gives the total of the first 1, 2, 3, … numbers. Here n is len(values), the number of items in the list.",
+      "title": "progress_sums gives the total of the first 1, 2, 3, … numbers. Input: values is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def progress_sums(values):",
        "    out = []",
@@ -755,7 +755,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0007b",
      "context": {
       "kind": "code",
-      "title": "progress_sums gives the total of the first 1, 2, 3, … numbers. Here n is len(values), the number of items in the list.",
+      "title": "progress_sums gives the total of the first 1, 2, 3, … numbers. Input: values is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def progress_sums(values):",
        "    out = []",
@@ -768,7 +768,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "As n grows, how does the memory it needs grow?",
+     "prompt": "As n grows, how does the extra memory it needs grow, not counting its input?",
      "choices": [
       {
        "cls": "log n",
@@ -794,7 +794,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0007c",
      "context": {
       "kind": "code",
-      "title": "progress_sums gives the total of the first 1, 2, 3, … numbers. Here n is len(values), the number of items in the list.",
+      "title": "progress_sums gives the total of the first 1, 2, 3, … numbers. Input: values is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def progress_sums(values):",
        "    out = []",
@@ -853,7 +853,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0008a",
      "context": {
       "kind": "code",
-      "title": "total_sales adds up a list of n numbers.",
+      "title": "total_sales adds up a list of n numbers. Input: values is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def total_sales(values):",
        "    total = 0",
@@ -892,7 +892,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0008b",
      "context": {
       "kind": "code",
-      "title": "total_sales adds up a list of n numbers.",
+      "title": "total_sales adds up a list of n numbers. Input: values is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def total_sales(values):",
        "    total = 0",
@@ -1009,7 +1009,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "As n grows, how does the memory it needs grow?",
+     "prompt": "As n grows, how does the extra memory it needs grow, not counting its input?",
      "choices": [
       {
        "cls": "1",
@@ -1049,7 +1049,7 @@ window.SCALEFABLES_BANK = {
    "date": "2026-12-01",
    "level": 2,
    "serial": 9,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0010",
@@ -1058,7 +1058,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0010a",
      "context": {
       "kind": "code",
-      "title": "peel_and_add adds up a list by taking off the first item each time. Here n is len(items), the number of items in the list.",
+      "title": "peel_and_add adds up a list by taking off the first item each time. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def peel_and_add(items):",
        "    total = 0",
@@ -1080,7 +1080,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0010b",
      "context": {
       "kind": "code",
-      "title": "peel_and_add adds up a list by taking off the first item each time. Here n is len(items), the number of items in the list.",
+      "title": "peel_and_add adds up a list by taking off the first item each time. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def peel_and_add(items):",
        "    total = 0",
@@ -1094,7 +1094,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "As n grows, how does the memory it needs grow?",
+     "prompt": "As n grows, how does the extra memory it needs grow, not counting its input?",
      "choices": [
       {
        "cls": "n^2",
@@ -1143,7 +1143,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0011a",
      "context": {
       "kind": "code",
-      "title": "count_triples counts every ordered choice of three items. Here n is len(items), the number of items in the list.",
+      "title": "count_triples counts every ordered choice of three items. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def count_triples(items):",
        "    count = 0",
@@ -1184,7 +1184,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0011b",
      "context": {
       "kind": "code",
-      "title": "count_triples counts every ordered choice of three items. Here n is len(items), the number of items in the list.",
+      "title": "count_triples counts every ordered choice of three items. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def count_triples(items):",
        "    count = 0",
@@ -1199,7 +1199,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "As n grows, how does the memory it needs grow?",
+     "prompt": "As n grows, how does the extra memory it needs grow, not counting its input?",
      "choices": [
       {
        "cls": "n^2",
@@ -1225,7 +1225,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0011c",
      "context": {
       "kind": "code",
-      "title": "count_triples counts every ordered choice of three items. Here n is len(items), the number of items in the list.",
+      "title": "count_triples counts every ordered choice of three items. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def count_triples(items):",
        "    count = 0",
@@ -1604,7 +1604,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0014a",
      "context": {
       "kind": "code",
-      "title": "scaled divides every value by the largest value. Here n is len(values), the number of items in the list.",
+      "title": "scaled divides every value by the largest value. Input: values is a list of the n whole numbers 1, 2, …, n.",
       "lines": [
        "def scaled(values):",
        "    out = []",
@@ -1625,7 +1625,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0014b",
      "context": {
       "kind": "code",
-      "title": "scaled divides every value by the largest value. Here n is len(values), the number of items in the list.",
+      "title": "scaled divides every value by the largest value. Input: values is a list of the n whole numbers 1, 2, …, n.",
       "lines": [
        "def scaled(values):",
        "    out = []",
@@ -1638,7 +1638,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "As n grows, how does the memory it needs grow?",
+     "prompt": "As n grows, how does the extra memory it needs grow, not counting its input?",
      "choices": [
       {
        "cls": "1",
@@ -1664,7 +1664,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0014c",
      "context": {
       "kind": "code",
-      "title": "scaled divides every value by the largest value. Here n is len(values), the number of items in the list.",
+      "title": "scaled divides every value by the largest value. Input: values is a list of the n whole numbers 1, 2, …, n.",
       "lines": [
        "def scaled(values):",
        "    out = []",
@@ -1879,7 +1879,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "As n grows, how does the memory it needs grow?",
+     "prompt": "As n grows, how does the extra memory it needs grow, not counting its input?",
      "choices": [
       {
        "cls": "log n",
@@ -1919,7 +1919,7 @@ window.SCALEFABLES_BANK = {
    "date": "2026-12-08",
    "level": 2,
    "serial": 16,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0017",
@@ -1928,7 +1928,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0017a",
      "context": {
       "kind": "code",
-      "title": "dedupe removes repeated items, keeping their order. Here n is len(items), the number of items in the list.",
+      "title": "dedupe removes repeated items, keeping their order. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def dedupe(items):",
        "    seen = []",
@@ -1952,7 +1952,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0017b",
      "context": {
       "kind": "code",
-      "title": "dedupe removes repeated items, keeping their order. Here n is len(items), the number of items in the list.",
+      "title": "dedupe removes repeated items, keeping their order. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def dedupe(items):",
        "    seen = []",
@@ -1968,7 +1968,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "As n grows, how does the memory it needs grow?",
+     "prompt": "As n grows, how does the extra memory it needs grow, not counting its input?",
      "choices": [
       {
        "cls": "n",
@@ -2017,7 +2017,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0018a",
      "context": {
       "kind": "code",
-      "title": "fingerprint turns a list of numbers into one number, mixing each in turn. Here n is len(values), the number of items in the list.",
+      "title": "fingerprint turns a list of numbers into one number, mixing each in turn. Input: values is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def fingerprint(values):",
        "    h = 7",
@@ -2056,7 +2056,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0018b",
      "context": {
       "kind": "code",
-      "title": "fingerprint turns a list of numbers into one number, mixing each in turn. Here n is len(values), the number of items in the list.",
+      "title": "fingerprint turns a list of numbers into one number, mixing each in turn. Input: values is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def fingerprint(values):",
        "    h = 7",
@@ -2069,7 +2069,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "As n grows, how does the memory it needs grow?",
+     "prompt": "As n grows, how does the extra memory it needs grow, not counting its input?",
      "choices": [
       {
        "cls": "n^2",
@@ -2095,7 +2095,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0018c",
      "context": {
       "kind": "code",
-      "title": "fingerprint turns a list of numbers into one number, mixing each in turn. Here n is len(values), the number of items in the list.",
+      "title": "fingerprint turns a list of numbers into one number, mixing each in turn. Input: values is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def fingerprint(values):",
        "    h = 7",
@@ -2466,7 +2466,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0021a",
      "context": {
       "kind": "code",
-      "title": "seen_twice keeps the items that appear more than once. Here n is len(items), the number of items in the list.",
+      "title": "seen_twice keeps the items that appear more than once. Input: items is a list of n whole numbers in which each value appears twice in a row (0, 0, 1, 1, 2, 2, and so on).",
       "lines": [
        "def seen_twice(items):",
        "    out = []",
@@ -2488,7 +2488,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0021b",
      "context": {
       "kind": "code",
-      "title": "seen_twice keeps the items that appear more than once. Here n is len(items), the number of items in the list.",
+      "title": "seen_twice keeps the items that appear more than once. Input: items is a list of n whole numbers in which each value appears twice in a row (0, 0, 1, 1, 2, 2, and so on).",
       "lines": [
        "def seen_twice(items):",
        "    out = []",
@@ -2502,7 +2502,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "As n grows, how does the memory it needs grow?",
+     "prompt": "As n grows, how does the extra memory it needs grow, not counting its input?",
      "choices": [
       {
        "cls": "log n",
@@ -2528,7 +2528,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0021c",
      "context": {
       "kind": "code",
-      "title": "seen_twice keeps the items that appear more than once. Here n is len(items), the number of items in the list.",
+      "title": "seen_twice keeps the items that appear more than once. Input: items is a list of n whole numbers in which each value appears twice in a row (0, 0, 1, 1, 2, 2, and so on).",
       "lines": [
        "def seen_twice(items):",
        "    out = []",
@@ -2588,7 +2588,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0022a",
      "context": {
       "kind": "code",
-      "title": "count_matches compares every item with every other item. Here n is len(items), the number of items in the list.",
+      "title": "count_matches compares every item with every other item. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def count_matches(items):",
        "    count = 0",
@@ -2629,7 +2629,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0022b",
      "context": {
       "kind": "code",
-      "title": "count_matches compares every item with every other item. Here n is len(items), the number of items in the list.",
+      "title": "count_matches compares every item with every other item. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def count_matches(items):",
        "    count = 0",
@@ -2690,7 +2690,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0023a",
      "context": {
       "kind": "code",
-      "title": "unique_pairs looks at each pair of items once. Here n is len(items), the number of items in the list.",
+      "title": "unique_pairs looks at each pair of items once. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def unique_pairs(items):",
        "    count = 0",
@@ -2730,7 +2730,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0023b",
      "context": {
       "kind": "code",
-      "title": "unique_pairs looks at each pair of items once. Here n is len(items), the number of items in the list.",
+      "title": "unique_pairs looks at each pair of items once. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def unique_pairs(items):",
        "    count = 0",
@@ -2744,7 +2744,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "As n grows, how does the memory it needs grow?",
+     "prompt": "As n grows, how does the extra memory it needs grow, not counting its input?",
      "choices": [
       {
        "cls": "1",
@@ -2793,7 +2793,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0024a",
      "context": {
       "kind": "code",
-      "title": "totals_so_far gives the total of the first 1, 2, 3, … numbers. Here n is len(values), the number of items in the list.",
+      "title": "totals_so_far gives the total of the first 1, 2, 3, … numbers. Input: values is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def totals_so_far(values):",
        "    out = []",
@@ -2814,7 +2814,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0024b",
      "context": {
       "kind": "code",
-      "title": "totals_so_far gives the total of the first 1, 2, 3, … numbers. Here n is len(values), the number of items in the list.",
+      "title": "totals_so_far gives the total of the first 1, 2, 3, … numbers. Input: values is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def totals_so_far(values):",
        "    out = []",
@@ -2827,7 +2827,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "As n grows, how does the memory it needs grow?",
+     "prompt": "As n grows, how does the extra memory it needs grow, not counting its input?",
      "choices": [
       {
        "cls": "log n",
@@ -2876,7 +2876,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0025a",
      "context": {
       "kind": "code",
-      "title": "prefix_sums replaces each number with the total so far. Here n is len(values), the number of items in the list.",
+      "title": "prefix_sums replaces each number with the total so far. Input: values is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def prefix_sums(values):",
        "    out = list(values)",
@@ -2915,7 +2915,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0025b",
      "context": {
       "kind": "code",
-      "title": "prefix_sums replaces each number with the total so far. Here n is len(values), the number of items in the list.",
+      "title": "prefix_sums replaces each number with the total so far. Input: values is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def prefix_sums(values):",
        "    out = list(values)",
@@ -2928,7 +2928,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "As n grows, how does the memory it needs grow?",
+     "prompt": "As n grows, how does the extra memory it needs grow, not counting its input?",
      "choices": [
       {
        "cls": "log n",
@@ -2954,7 +2954,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0025c",
      "context": {
       "kind": "code",
-      "title": "prefix_sums replaces each number with the total so far. Here n is len(values), the number of items in the list.",
+      "title": "prefix_sums replaces each number with the total so far. Input: values is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def prefix_sums(values):",
        "    out = list(values)",
@@ -3333,7 +3333,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0028a",
      "context": {
       "kind": "code",
-      "title": "repeated keeps the items that appear more than once. Here n is len(items), the number of items in the list.",
+      "title": "repeated keeps the items that appear more than once. Input: items is a list of n whole numbers in which each value appears twice in a row (0, 0, 1, 1, 2, 2, and so on).",
       "lines": [
        "def repeated(items):",
        "    out = []",
@@ -3355,7 +3355,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0028b",
      "context": {
       "kind": "code",
-      "title": "repeated keeps the items that appear more than once. Here n is len(items), the number of items in the list.",
+      "title": "repeated keeps the items that appear more than once. Input: items is a list of n whole numbers in which each value appears twice in a row (0, 0, 1, 1, 2, 2, and so on).",
       "lines": [
        "def repeated(items):",
        "    out = []",
@@ -3369,7 +3369,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "As n grows, how does the memory it needs grow?",
+     "prompt": "As n grows, how does the extra memory it needs grow, not counting its input?",
      "choices": [
       {
        "cls": "n^2",
@@ -3395,7 +3395,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0028c",
      "context": {
       "kind": "code",
-      "title": "repeated keeps the items that appear more than once. Here n is len(items), the number of items in the list.",
+      "title": "repeated keeps the items that appear more than once. Input: items is a list of n whole numbers in which each value appears twice in a row (0, 0, 1, 1, 2, 2, and so on).",
       "lines": [
        "def repeated(items):",
        "    out = []",
@@ -6410,7 +6410,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0057a",
      "context": {
       "kind": "code",
-      "title": "Adds up a list. Here n is the length of the list a.",
+      "title": "Adds up a list. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def add_up(a, n):",
        "    t = 0.0",
@@ -6449,7 +6449,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0057b",
      "context": {
       "kind": "code",
-      "title": "Adds up a list. Here n is the length of the list a.",
+      "title": "Adds up a list. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def add_up(a, n):",
        "    t = 0.0",
@@ -6512,7 +6512,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0058a",
      "context": {
       "kind": "code",
-      "title": "Makes a reversed copy of a list. Here n is the length of the list a.",
+      "title": "Makes a reversed copy of a list. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def flipped(a, n):",
        "    out = [0.0] * n",
@@ -6551,7 +6551,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0058b",
      "context": {
       "kind": "code",
-      "title": "Makes a reversed copy of a list. Here n is the length of the list a.",
+      "title": "Makes a reversed copy of a list. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def flipped(a, n):",
        "    out = [0.0] * n",
@@ -6564,7 +6564,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "As n grows, how does the extra memory it holds grow?",
+     "prompt": "As n grows, how does the extra memory it holds grow, not counting its input?",
      "choices": [
       {
        "cls": "n",
@@ -6614,7 +6614,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0059a",
      "context": {
       "kind": "code",
-      "title": "Works on each item for n steps.",
+      "title": "Works on each item for n steps. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def polish(a, n):",
        "    t = 0.0",
@@ -6657,7 +6657,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0059b",
      "context": {
       "kind": "code",
-      "title": "Works on each item for n steps.",
+      "title": "Works on each item for n steps. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def polish(a, n):",
        "    t = 0.0",
@@ -6708,7 +6708,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-01-20",
    "level": 3,
    "serial": 59,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0060",
@@ -6717,7 +6717,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0060a",
      "context": {
       "kind": "code",
-      "title": "Adds up each row of an n by n table.",
+      "title": "Adds up each row of an n by n table. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1.",
       "lines": [
        "def row_sums(a, n):",
        "    out = [0.0] * n",
@@ -6733,7 +6733,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "As n grows, how does the extra memory it holds grow?",
+     "prompt": "As n grows, how does the extra memory it holds grow, not counting its input?",
      "choices": [
       {
        "cls": "n log n",
@@ -6759,7 +6759,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0060b",
      "context": {
       "kind": "code",
-      "title": "Adds up each row of an n by n table.",
+      "title": "Adds up each row of an n by n table. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1.",
       "lines": [
        "def row_sums(a, n):",
        "    out = [0.0] * n",
@@ -6816,7 +6816,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-01-21",
    "level": 4,
    "serial": 60,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0061",
@@ -6825,7 +6825,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0061a",
      "context": {
       "kind": "code",
-      "title": "Goes through the list again each time its step doubles. Here n is the length of the list a.",
+      "title": "Goes through the list again each time its step doubles. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def passes(a, n):",
        "    t = 0.0",
@@ -6867,7 +6867,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0061b",
      "context": {
       "kind": "code",
-      "title": "Goes through the list again each time its step doubles. Here n is the length of the list a.",
+      "title": "Goes through the list again each time its step doubles. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def passes(a, n):",
        "    t = 0.0",
@@ -6933,7 +6933,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0062a",
      "context": {
       "kind": "code",
-      "title": "Works on each item for n times n steps.",
+      "title": "Works on each item for n times n steps. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def deep(a, n):",
        "    t = 0.0",
@@ -6976,7 +6976,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0062b",
      "context": {
       "kind": "code",
-      "title": "Works on each item for n times n steps.",
+      "title": "Works on each item for n times n steps. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def deep(a, n):",
        "    t = 0.0",
@@ -7027,7 +7027,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-01-23",
    "level": 6,
    "serial": 62,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0063",
@@ -7036,7 +7036,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0063a",
      "context": {
       "kind": "code",
-      "title": "Adds up the products of all pairs. Here n is the length of the list a.",
+      "title": "Adds up the products of all pairs. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def all_products(a, n):",
        "    t = 0.0",
@@ -7076,7 +7076,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0063b",
      "context": {
       "kind": "code",
-      "title": "Adds up the products of all pairs. Here n is the length of the list a.",
+      "title": "Adds up the products of all pairs. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def all_products(a, n):",
        "    t = 0.0",
@@ -7090,7 +7090,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "As n grows, how does the extra memory it holds grow?",
+     "prompt": "As n grows, how does the extra memory it holds grow, not counting its input?",
      "choices": [
       {
        "cls": "log n",
@@ -7116,7 +7116,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0063c",
      "context": {
       "kind": "code",
-      "title": "Adds up the products of all pairs. Here n is the length of the list a.",
+      "title": "Adds up the products of all pairs. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def all_products(a, n):",
        "    t = 0.0",
@@ -7180,7 +7180,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0064a",
      "context": {
       "kind": "code",
-      "title": "Repeats a formula n times on one number.",
+      "title": "Repeats a formula n times on one number. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def settle(a, n):",
        "    x = a[0]",
@@ -7219,7 +7219,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0064b",
      "context": {
       "kind": "code",
-      "title": "Repeats a formula n times on one number.",
+      "title": "Repeats a formula n times on one number. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def settle(a, n):",
        "    x = a[0]",
@@ -7273,7 +7273,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-01-25",
    "level": 1,
    "serial": 64,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0065",
@@ -7282,7 +7282,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0065a",
      "context": {
       "kind": "code",
-      "title": "Adds the first item to the last. Here n is the length of the list a.",
+      "title": "Adds the first item to the last. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def ends(a, n):",
        "    return a[0] + a[n - 1]"
@@ -7318,7 +7318,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0065b",
      "context": {
       "kind": "code",
-      "title": "Adds the first item to the last. Here n is the length of the list a.",
+      "title": "Adds the first item to the last. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def ends(a, n):",
        "    return a[0] + a[n - 1]"
@@ -7378,7 +7378,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0066a",
      "context": {
       "kind": "code",
-      "title": "Finds a value in a sorted list. Here n is the length of the list a.",
+      "title": "Finds a value in a sorted list. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def find(a, n, want=0.5):",
        "    lo = 0",
@@ -7422,7 +7422,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0066b",
      "context": {
       "kind": "code",
-      "title": "Finds a value in a sorted list. Here n is the length of the list a.",
+      "title": "Finds a value in a sorted list. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def find(a, n, want=0.5):",
        "    lo = 0",
@@ -7490,7 +7490,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0067a",
      "context": {
       "kind": "code",
-      "title": "Adds up each row of an n by n table.",
+      "title": "Adds up each row of an n by n table. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1.",
       "lines": [
        "def row_sums(a, n):",
        "    out = [0.0] * n",
@@ -7532,7 +7532,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0067b",
      "context": {
       "kind": "code",
-      "title": "Adds up each row of an n by n table.",
+      "title": "Adds up each row of an n by n table. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1.",
       "lines": [
        "def row_sums(a, n):",
        "    out = [0.0] * n",
@@ -7582,7 +7582,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-01-28",
    "level": 4,
    "serial": 67,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0068",
@@ -7591,7 +7591,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0068a",
      "context": {
       "kind": "code",
-      "title": "Works on each item for n times n steps.",
+      "title": "Works on each item for n times n steps. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def deep(a, n):",
        "    t = 0.0",
@@ -7608,7 +7608,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "As n grows, how does the extra memory it holds grow?",
+     "prompt": "As n grows, how does the extra memory it holds grow, not counting its input?",
      "choices": [
       {
        "cls": "log n",
@@ -7634,7 +7634,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0068b",
      "context": {
       "kind": "code",
-      "title": "Works on each item for n times n steps.",
+      "title": "Works on each item for n times n steps. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def deep(a, n):",
        "    t = 0.0",
@@ -7692,7 +7692,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-01-29",
    "level": 5,
    "serial": 68,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0069",
@@ -7701,7 +7701,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0069a",
      "context": {
       "kind": "code",
-      "title": "Makes an n by n multiplication table.",
+      "title": "Makes an n by n multiplication table. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def times_table(a, n):",
        "    out = [0.0] * (n * n)",
@@ -7741,7 +7741,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0069b",
      "context": {
       "kind": "code",
-      "title": "Makes an n by n multiplication table.",
+      "title": "Makes an n by n multiplication table. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def times_table(a, n):",
        "    out = [0.0] * (n * n)",
@@ -7789,7 +7789,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-01-30",
    "level": 6,
    "serial": 69,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0070",
@@ -7798,7 +7798,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0070a",
      "context": {
       "kind": "code",
-      "title": "Works out running totals, starting over for each. Here n is the length of the list a.",
+      "title": "Works out running totals, starting over for each. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def totals(a, n):",
        "    out = [0.0] * n",
@@ -7840,7 +7840,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0070b",
      "context": {
       "kind": "code",
-      "title": "Works out running totals, starting over for each. Here n is the length of the list a.",
+      "title": "Works out running totals, starting over for each. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def totals(a, n):",
        "    out = [0.0] * n",
@@ -7856,7 +7856,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "As n grows, how does the extra memory it holds grow?",
+     "prompt": "As n grows, how does the extra memory it holds grow, not counting its input?",
      "choices": [
       {
        "cls": "1",
@@ -7882,7 +7882,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0070c",
      "context": {
       "kind": "code",
-      "title": "Works out running totals, starting over for each. Here n is the length of the list a.",
+      "title": "Works out running totals, starting over for each. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
       "lines": [
        "def totals(a, n):",
        "    out = [0.0] * n",
@@ -10641,7 +10641,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0099a",
      "context": {
       "kind": "code",
-      "title": "Finds the smallest and the largest value. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Finds the smallest and the largest value. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def extremes_a(a, n):",
        "    return min(a), max(a)",
@@ -10687,7 +10687,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0099b",
      "context": {
       "kind": "code",
-      "title": "Finds the smallest and the largest value. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Finds the smallest and the largest value. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def extremes_a(a, n):",
        "    return min(a), max(a)",
@@ -10750,7 +10750,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0100a",
      "context": {
       "kind": "code",
-      "title": "Raises 1.0001 to the power n. Two versions give the same answer:",
+      "title": "Raises 1.0001 to the power n. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def power_a(a, n):",
        "    r = 1.0",
@@ -10800,7 +10800,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0100b",
      "context": {
       "kind": "code",
-      "title": "Raises 1.0001 to the power n. Two versions give the same answer:",
+      "title": "Raises 1.0001 to the power n. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def power_a(a, n):",
        "    r = 1.0",
@@ -10858,7 +10858,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-03-02",
    "level": 2,
    "serial": 100,
-   "puzzleVersion": 2
+   "puzzleVersion": 3
   },
   {
    "id": "sf-d-0101",
@@ -10867,7 +10867,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0101a",
      "context": {
       "kind": "code",
-      "title": "Says whether a list holds the same value twice. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Says whether a list holds the same value twice. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def has_repeat_a(a, n):",
        "    for i in range(n):",
@@ -10915,7 +10915,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0101b",
      "context": {
       "kind": "code",
-      "title": "Says whether a list holds the same value twice. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Says whether a list holds the same value twice. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def has_repeat_a(a, n):",
        "    for i in range(n):",
@@ -10937,7 +10937,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "As n grows, how does the extra memory version B holds grow?",
+     "prompt": "As n grows, how does the extra memory version B holds grow, not counting its input?",
      "choices": [
       {
        "cls": "log n",
@@ -10987,7 +10987,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0102a",
      "context": {
       "kind": "code",
-      "title": "Adds up a list, serving its items first in, first out. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Adds up a list, serving its items first in, first out. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def serve_a(a, n):",
        "    q = a[:]",
@@ -11028,7 +11028,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0102b",
      "context": {
       "kind": "code",
-      "title": "Adds up a list, serving its items first in, first out. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Adds up a list, serving its items first in, first out. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def serve_a(a, n):",
        "    q = a[:]",
@@ -11050,7 +11050,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "As n grows, how does the extra memory version A holds grow?",
+     "prompt": "As n grows, how does the extra memory version A holds grow, not counting its input?",
      "choices": [
       {
        "cls": "n",
@@ -11100,7 +11100,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0103a",
      "context": {
       "kind": "code",
-      "title": "Finds where n // 2 sits in a sorted list. Two versions give the same answer:",
+      "title": "Finds where n // 2 sits in a sorted list. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def locate_a(a, n):",
        "    want = n // 2",
@@ -11151,7 +11151,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0103b",
      "context": {
       "kind": "code",
-      "title": "Finds where n // 2 sits in a sorted list. Two versions give the same answer:",
+      "title": "Finds where n // 2 sits in a sorted list. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def locate_a(a, n):",
        "    want = n // 2",
@@ -11207,7 +11207,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-03-05",
    "level": 5,
    "serial": 103,
-   "puzzleVersion": 2
+   "puzzleVersion": 3
   },
   {
    "id": "sf-d-0104",
@@ -11216,7 +11216,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0104a",
      "context": {
       "kind": "code",
-      "title": "Adds up the squares of the items. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Adds up the squares of the items. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def square_sum_a(a, n):",
        "    sq = make_list()",
@@ -11254,7 +11254,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0104b",
      "context": {
       "kind": "code",
-      "title": "Adds up the squares of the items. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Adds up the squares of the items. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def square_sum_a(a, n):",
        "    sq = make_list()",
@@ -11273,7 +11273,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "As n grows, how does the extra memory version A holds grow?",
+     "prompt": "As n grows, how does the extra memory version A holds grow, not counting its input?",
      "choices": [
       {
        "cls": "n log n",
@@ -11323,7 +11323,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0105a",
      "context": {
       "kind": "code",
-      "title": "Counts how many of 0, 1, ..., n - 1 are in a sorted list. Two versions give the same answer:",
+      "title": "Counts how many of 0, 1, ..., n - 1 are in a sorted list. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def found_a(a, n):",
        "    c = 0",
@@ -11377,7 +11377,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0105b",
      "context": {
       "kind": "code",
-      "title": "Counts how many of 0, 1, ..., n - 1 are in a sorted list. Two versions give the same answer:",
+      "title": "Counts how many of 0, 1, ..., n - 1 are in a sorted list. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def found_a(a, n):",
        "    c = 0",
@@ -11424,7 +11424,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0105c",
      "context": {
       "kind": "code",
-      "title": "Counts how many of 0, 1, ..., n - 1 are in a sorted list. Two versions give the same answer:",
+      "title": "Counts how many of 0, 1, ..., n - 1 are in a sorted list. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def found_a(a, n):",
        "    c = 0",
@@ -11483,7 +11483,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-03-07",
    "level": "capstone",
    "serial": 105,
-   "puzzleVersion": 2
+   "puzzleVersion": 3
   },
   {
    "id": "sf-d-0106",
@@ -11492,7 +11492,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0106a",
      "context": {
       "kind": "code",
-      "title": "Says whether a list is in order. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Says whether a list is in order. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def in_order_a(a, n):",
        "    for i in range(n):",
@@ -11538,7 +11538,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0106b",
      "context": {
       "kind": "code",
-      "title": "Says whether a list is in order. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Says whether a list is in order. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def in_order_a(a, n):",
        "    for i in range(n):",
@@ -11601,7 +11601,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0107a",
      "context": {
       "kind": "code",
-      "title": "Makes a reversed copy of a list. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Makes a reversed copy of a list. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def reversed_a(a, n):",
        "    out = make_list()",
@@ -11646,7 +11646,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0107b",
      "context": {
       "kind": "code",
-      "title": "Makes a reversed copy of a list. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Makes a reversed copy of a list. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def reversed_a(a, n):",
        "    out = make_list()",
@@ -11708,7 +11708,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0108a",
      "context": {
       "kind": "code",
-      "title": "Counts how often each value appears in a list. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Counts how often each value appears in a list. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def tally_a(a, n):",
        "    counts = {}",
@@ -11753,7 +11753,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0108b",
      "context": {
       "kind": "code",
-      "title": "Counts how often each value appears in a list. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Counts how often each value appears in a list. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def tally_a(a, n):",
        "    counts = {}",
@@ -11772,7 +11772,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "As n grows, how does the extra memory version B holds grow?",
+     "prompt": "As n grows, how does the extra memory version B holds grow, not counting its input?",
      "choices": [
       {
        "cls": "1",
@@ -11822,7 +11822,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0109a",
      "context": {
       "kind": "code",
-      "title": "Says whether two different items add up to -1. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Says whether two different items add up to -1. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def pair_sum_a(a, n):",
        "    for i in range(n):",
@@ -11863,7 +11863,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0109b",
      "context": {
       "kind": "code",
-      "title": "Says whether two different items add up to -1. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Says whether two different items add up to -1. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def pair_sum_a(a, n):",
        "    for i in range(n):",
@@ -11885,7 +11885,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "As n grows, how does the extra memory version B holds grow?",
+     "prompt": "As n grows, how does the extra memory version B holds grow, not counting its input?",
      "choices": [
       {
        "cls": "1",
@@ -11935,7 +11935,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0110a",
      "context": {
       "kind": "code",
-      "title": "Raises 1.0001 to the power n. Two versions give the same answer:",
+      "title": "Raises 1.0001 to the power n. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def power_a(a, n):",
        "    r = 1.0",
@@ -11985,7 +11985,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0110b",
      "context": {
       "kind": "code",
-      "title": "Raises 1.0001 to the power n. Two versions give the same answer:",
+      "title": "Raises 1.0001 to the power n. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def power_a(a, n):",
        "    r = 1.0",
@@ -12040,7 +12040,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-03-12",
    "level": 5,
    "serial": 110,
-   "puzzleVersion": 2
+   "puzzleVersion": 3
   },
   {
    "id": "sf-d-0111",
@@ -12049,7 +12049,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0111a",
      "context": {
       "kind": "code",
-      "title": "Adds up the first k items, for every k from 1 to n. Two versions give the same answer:",
+      "title": "Adds up the first k items, for every k from 1 to n. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def first_sums_a(a, n):",
        "    out = make_list()",
@@ -12096,7 +12096,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0111b",
      "context": {
       "kind": "code",
-      "title": "Adds up the first k items, for every k from 1 to n. Two versions give the same answer:",
+      "title": "Adds up the first k items, for every k from 1 to n. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def first_sums_a(a, n):",
        "    out = make_list()",
@@ -12117,7 +12117,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "As n grows, how does the extra memory version B holds grow?",
+     "prompt": "As n grows, how does the extra memory version B holds grow, not counting its input?",
      "choices": [
       {
        "cls": "n log n",
@@ -12158,7 +12158,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-03-13",
    "level": 6,
    "serial": 111,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0112",
@@ -12167,7 +12167,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0112a",
      "context": {
       "kind": "code",
-      "title": "Counts how many of the list's items, taken from the end, are in the list. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Counts how many of the list's items, taken from the end, are in the list. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def count_in_a(a, n):",
        "    c = 0",
@@ -12215,7 +12215,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0112b",
      "context": {
       "kind": "code",
-      "title": "Counts how many of the list's items, taken from the end, are in the list. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Counts how many of the list's items, taken from the end, are in the list. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def count_in_a(a, n):",
        "    c = 0",
@@ -12256,7 +12256,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0112c",
      "context": {
       "kind": "code",
-      "title": "Counts how many of the list's items, taken from the end, are in the list. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Counts how many of the list's items, taken from the end, are in the list. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def count_in_a(a, n):",
        "    c = 0",
@@ -12278,7 +12278,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "As n grows, how does the extra memory version B holds grow?",
+     "prompt": "As n grows, how does the extra memory version B holds grow, not counting its input?",
      "choices": [
       {
        "cls": "n log n",
@@ -12328,7 +12328,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0113a",
      "context": {
       "kind": "code",
-      "title": "Finds where n // 2 sits in a sorted list. Two versions give the same answer:",
+      "title": "Finds where n // 2 sits in a sorted list. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def locate_a(a, n):",
        "    want = n // 2",
@@ -12379,7 +12379,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0113b",
      "context": {
       "kind": "code",
-      "title": "Finds where n // 2 sits in a sorted list. Two versions give the same answer:",
+      "title": "Finds where n // 2 sits in a sorted list. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def locate_a(a, n):",
        "    want = n // 2",
@@ -12438,7 +12438,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-03-15",
    "level": 1,
    "serial": 113,
-   "puzzleVersion": 2
+   "puzzleVersion": 3
   },
   {
    "id": "sf-d-0114",
@@ -12447,7 +12447,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0114a",
      "context": {
       "kind": "code",
-      "title": "Moves the first half of a list to the end. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Moves the first half of a list to the end. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def rotate_a(a, n):",
        "    q = a[:]",
@@ -12490,7 +12490,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0114b",
      "context": {
       "kind": "code",
-      "title": "Moves the first half of a list to the end. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Moves the first half of a list to the end. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def rotate_a(a, n):",
        "    q = a[:]",
@@ -12550,7 +12550,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0115a",
      "context": {
       "kind": "code",
-      "title": "Finds the smallest and the largest value. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Finds the smallest and the largest value. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def extremes_a(a, n):",
        "    return min(a), max(a)",
@@ -12596,7 +12596,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0115b",
      "context": {
       "kind": "code",
-      "title": "Finds the smallest and the largest value. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Finds the smallest and the largest value. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def extremes_a(a, n):",
        "    return min(a), max(a)",
@@ -12656,7 +12656,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0116a",
      "context": {
       "kind": "code",
-      "title": "Says whether a list holds the same value twice. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Says whether a list holds the same value twice. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def has_repeat_a(a, n):",
        "    for i in range(n):",
@@ -12697,7 +12697,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0116b",
      "context": {
       "kind": "code",
-      "title": "Says whether a list holds the same value twice. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Says whether a list holds the same value twice. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def has_repeat_a(a, n):",
        "    for i in range(n):",
@@ -12759,7 +12759,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0117a",
      "context": {
       "kind": "code",
-      "title": "Counts how many of 0, 1, ..., n - 1 are in a sorted list. Two versions give the same answer:",
+      "title": "Counts how many of 0, 1, ..., n - 1 are in a sorted list. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def found_a(a, n):",
        "    c = 0",
@@ -12813,7 +12813,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0117b",
      "context": {
       "kind": "code",
-      "title": "Counts how many of 0, 1, ..., n - 1 are in a sorted list. Two versions give the same answer:",
+      "title": "Counts how many of 0, 1, ..., n - 1 are in a sorted list. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def found_a(a, n):",
        "    c = 0",
@@ -12841,7 +12841,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "As n grows, how does the extra memory version B holds grow?",
+     "prompt": "As n grows, how does the extra memory version B holds grow, not counting its input?",
      "choices": [
       {
        "cls": "1",
@@ -12882,7 +12882,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-03-19",
    "level": 5,
    "serial": 117,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0118",
@@ -12891,7 +12891,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0118a",
      "context": {
       "kind": "code",
-      "title": "Adds up a list, serving its items first in, first out. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Adds up a list, serving its items first in, first out. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def serve_a(a, n):",
        "    q = a[:]",
@@ -12939,7 +12939,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0118b",
      "context": {
       "kind": "code",
-      "title": "Adds up a list, serving its items first in, first out. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Adds up a list, serving its items first in, first out. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def serve_a(a, n):",
        "    q = a[:]",
@@ -12961,7 +12961,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "As n grows, how does the extra memory version B holds grow?",
+     "prompt": "As n grows, how does the extra memory version B holds grow, not counting its input?",
      "choices": [
       {
        "cls": "1",
@@ -13011,7 +13011,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0119a",
      "context": {
       "kind": "code",
-      "title": "Counts how often each value appears in a list. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Counts how often each value appears in a list. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def tally_a(a, n):",
        "    counts = {}",
@@ -13056,7 +13056,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0119b",
      "context": {
       "kind": "code",
-      "title": "Counts how often each value appears in a list. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Counts how often each value appears in a list. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def tally_a(a, n):",
        "    counts = {}",
@@ -13094,7 +13094,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0119c",
      "context": {
       "kind": "code",
-      "title": "Counts how often each value appears in a list. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Counts how often each value appears in a list. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def tally_a(a, n):",
        "    counts = {}",
@@ -13153,7 +13153,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0120a",
      "context": {
       "kind": "code",
-      "title": "Says whether a list is in order. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Says whether a list is in order. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def in_order_a(a, n):",
        "    for i in range(n):",
@@ -13199,7 +13199,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0120b",
      "context": {
       "kind": "code",
-      "title": "Says whether a list is in order. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Says whether a list is in order. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def in_order_a(a, n):",
        "    for i in range(n):",
@@ -13259,7 +13259,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0121a",
      "context": {
       "kind": "code",
-      "title": "Adds up the squares of the items. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Adds up the squares of the items. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def square_sum_a(a, n):",
        "    sq = make_list()",
@@ -13304,7 +13304,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0121b",
      "context": {
       "kind": "code",
-      "title": "Adds up the squares of the items. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Adds up the squares of the items. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def square_sum_a(a, n):",
        "    sq = make_list()",
@@ -13323,7 +13323,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "As n grows, how does the extra memory version B holds grow?",
+     "prompt": "As n grows, how does the extra memory version B holds grow, not counting its input?",
      "choices": [
       {
        "cls": "n log n",
@@ -13373,7 +13373,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0122a",
      "context": {
       "kind": "code",
-      "title": "Says whether two different items add up to -1. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Says whether two different items add up to -1. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def pair_sum_a(a, n):",
        "    for i in range(n):",
@@ -13421,7 +13421,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0122b",
      "context": {
       "kind": "code",
-      "title": "Says whether two different items add up to -1. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Says whether two different items add up to -1. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def pair_sum_a(a, n):",
        "    for i in range(n):",
@@ -13483,7 +13483,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0123a",
      "context": {
       "kind": "code",
-      "title": "Makes a reversed copy of a list. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Makes a reversed copy of a list. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def reversed_a(a, n):",
        "    out = make_list()",
@@ -13528,7 +13528,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0123b",
      "context": {
       "kind": "code",
-      "title": "Makes a reversed copy of a list. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Makes a reversed copy of a list. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def reversed_a(a, n):",
        "    out = make_list()",
@@ -13547,7 +13547,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "As n grows, how does the extra memory version A holds grow?",
+     "prompt": "As n grows, how does the extra memory version A holds grow, not counting its input?",
      "choices": [
       {
        "cls": "n",
@@ -13597,7 +13597,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0124a",
      "context": {
       "kind": "code",
-      "title": "Counts how many of the list's items, taken from the end, are in the list. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Counts how many of the list's items, taken from the end, are in the list. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def count_in_a(a, n):",
        "    c = 0",
@@ -13645,7 +13645,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0124b",
      "context": {
       "kind": "code",
-      "title": "Counts how many of the list's items, taken from the end, are in the list. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Counts how many of the list's items, taken from the end, are in the list. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def count_in_a(a, n):",
        "    c = 0",
@@ -13707,7 +13707,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0125a",
      "context": {
       "kind": "code",
-      "title": "Adds up the first k items, for every k from 1 to n. Two versions give the same answer:",
+      "title": "Adds up the first k items, for every k from 1 to n. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def first_sums_a(a, n):",
        "    out = make_list()",
@@ -13747,7 +13747,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0125b",
      "context": {
       "kind": "code",
-      "title": "Adds up the first k items, for every k from 1 to n. Two versions give the same answer:",
+      "title": "Adds up the first k items, for every k from 1 to n. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def first_sums_a(a, n):",
        "    out = make_list()",
@@ -13799,7 +13799,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-03-27",
    "level": 6,
    "serial": 125,
-   "puzzleVersion": 2
+   "puzzleVersion": 3
   },
   {
    "id": "sf-d-0126",
@@ -13808,7 +13808,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0126a",
      "context": {
       "kind": "code",
-      "title": "Moves the first half of a list to the end. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Moves the first half of a list to the end. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def rotate_a(a, n):",
        "    q = a[:]",
@@ -13851,7 +13851,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0126b",
      "context": {
       "kind": "code",
-      "title": "Moves the first half of a list to the end. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Moves the first half of a list to the end. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def rotate_a(a, n):",
        "    q = a[:]",
@@ -13884,7 +13884,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0126c",
      "context": {
       "kind": "code",
-      "title": "Moves the first half of a list to the end. Here n is the length of the list a. Two versions give the same answer:",
+      "title": "Moves the first half of a list to the end. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
       "lines": [
        "def rotate_a(a, n):",
        "    q = a[:]",
@@ -13901,7 +13901,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "As n grows, how does the extra memory version A holds grow?",
+     "prompt": "As n grows, how does the extra memory version A holds grow, not counting its input?",
      "choices": [
       {
        "cls": "n",
@@ -13951,7 +13951,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0127a",
      "context": {
       "kind": "code",
-      "title": "Adds up the top row. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Adds up the top row. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def top_row(a, n):",
        "    t = 0.0",
@@ -13990,7 +13990,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0127b",
      "context": {
       "kind": "code",
-      "title": "Adds up the top row. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Adds up the top row. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def top_row(a, n):",
        "    t = 0.0",
@@ -14040,7 +14040,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-03-29",
    "level": 1,
    "serial": 127,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0128",
@@ -14049,7 +14049,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0128a",
      "context": {
       "kind": "code",
-      "title": "Adds up every cell. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Adds up every cell. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def total(a, n):",
        "    t = 0.0",
@@ -14089,7 +14089,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0128b",
      "context": {
       "kind": "code",
-      "title": "Adds up every cell. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Adds up every cell. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def total(a, n):",
        "    t = 0.0",
@@ -14103,7 +14103,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow?",
+     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow, not counting its input?",
      "choices": [
       {
        "cls": "n log n",
@@ -14144,7 +14144,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-03-30",
    "level": 2,
    "serial": 128,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0129",
@@ -14153,7 +14153,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0129a",
      "context": {
       "kind": "code",
-      "title": "Copies the first column into a new list. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Copies the first column into a new list. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def first_column(a, n):",
        "    out = [0.0] * n",
@@ -14166,7 +14166,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow?",
+     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow, not counting its input?",
      "choices": [
       {
        "cls": "n log n",
@@ -14192,7 +14192,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0129b",
      "context": {
       "kind": "code",
-      "title": "Copies the first column into a new list. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Copies the first column into a new list. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def first_column(a, n):",
        "    out = [0.0] * n",
@@ -14239,7 +14239,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-03-31",
    "level": 3,
    "serial": 129,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0130",
@@ -14248,7 +14248,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0130a",
      "context": {
       "kind": "code",
-      "title": "Adds up the cells on and above the diagonal. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Adds up the cells on and above the diagonal. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def upper(a, n):",
        "    t = 0.0",
@@ -14288,7 +14288,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0130b",
      "context": {
       "kind": "code",
-      "title": "Adds up the cells on and above the diagonal. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Adds up the cells on and above the diagonal. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def upper(a, n):",
        "    t = 0.0",
@@ -14339,7 +14339,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-04-01",
    "level": 4,
    "serial": 130,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0131",
@@ -14348,7 +14348,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0131a",
      "context": {
       "kind": "code",
-      "title": "Makes a copy of the grid flipped across its diagonal. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Makes a copy of the grid flipped across its diagonal. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def flipped(a, n):",
        "    out = [0.0] * (n * n)",
@@ -14362,7 +14362,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow?",
+     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow, not counting its input?",
      "choices": [
       {
        "cls": "n log n",
@@ -14388,7 +14388,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0131b",
      "context": {
       "kind": "code",
-      "title": "Makes a copy of the grid flipped across its diagonal. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Makes a copy of the grid flipped across its diagonal. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def flipped(a, n):",
        "    out = [0.0] * (n * n)",
@@ -14436,7 +14436,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-04-02",
    "level": 5,
    "serial": 131,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0132",
@@ -14445,7 +14445,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0132a",
      "context": {
       "kind": "code",
-      "title": "Finds where a value sits in each row, by halving. Each row is in order. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Finds where a value sits in each row, by halving. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. Each row is in order. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def find_in_rows(a, n):",
        "    t = 0",
@@ -14492,7 +14492,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0132b",
      "context": {
       "kind": "code",
-      "title": "Finds where a value sits in each row, by halving. Each row is in order. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Finds where a value sits in each row, by halving. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. Each row is in order. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def find_in_rows(a, n):",
        "    t = 0",
@@ -14513,7 +14513,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow?",
+     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow, not counting its input?",
      "choices": [
       {
        "cls": "1",
@@ -14554,7 +14554,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-04-03",
    "level": 6,
    "serial": 132,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0133",
@@ -14563,7 +14563,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0133a",
      "context": {
       "kind": "code",
-      "title": "Multiplies the grid by itself, as a matrix. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Multiplies the grid by itself, as a matrix. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def squared(a, n):",
        "    out = [0.0] * (n * n)",
@@ -14606,7 +14606,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0133b",
      "context": {
       "kind": "code",
-      "title": "Multiplies the grid by itself, as a matrix. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Multiplies the grid by itself, as a matrix. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def squared(a, n):",
        "    out = [0.0] * (n * n)",
@@ -14623,7 +14623,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow?",
+     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow, not counting its input?",
      "choices": [
       {
        "cls": "n^3",
@@ -14649,7 +14649,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0133c",
      "context": {
       "kind": "code",
-      "title": "Multiplies the grid by itself, as a matrix. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Multiplies the grid by itself, as a matrix. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def squared(a, n):",
        "    out = [0.0] * (n * n)",
@@ -14703,7 +14703,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-04-04",
    "level": "capstone",
    "serial": 133,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0134",
@@ -14712,7 +14712,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0134a",
      "context": {
       "kind": "code",
-      "title": "Adds up the four corner cells. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Adds up the four corner cells. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def corners(a, n):",
        "    return a[0] + a[n - 1] + a[n * n - n] + a[n * n - 1]"
@@ -14748,7 +14748,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0134b",
      "context": {
       "kind": "code",
-      "title": "Adds up the four corner cells. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Adds up the four corner cells. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def corners(a, n):",
        "    return a[0] + a[n - 1] + a[n * n - n] + a[n * n - 1]"
@@ -14795,7 +14795,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-04-05",
    "level": 1,
    "serial": 134,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0135",
@@ -14804,7 +14804,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0135a",
      "context": {
       "kind": "code",
-      "title": "Adds up the cells on the four edges (corners count twice). The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Adds up the cells on the four edges (corners count twice). Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def border(a, n):",
        "    t = 0.0",
@@ -14843,7 +14843,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0135b",
      "context": {
       "kind": "code",
-      "title": "Adds up the cells on the four edges (corners count twice). The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Adds up the cells on the four edges (corners count twice). Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def border(a, n):",
        "    t = 0.0",
@@ -14856,7 +14856,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow?",
+     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow, not counting its input?",
      "choices": [
       {
        "cls": "1",
@@ -14897,7 +14897,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-04-06",
    "level": 2,
    "serial": 135,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0136",
@@ -14906,7 +14906,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0136a",
      "context": {
       "kind": "code",
-      "title": "Finds the largest cell in each column. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Finds the largest cell in each column. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def column_max(a, n):",
        "    out = [0.0] * n",
@@ -14949,7 +14949,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0136b",
      "context": {
       "kind": "code",
-      "title": "Finds the largest cell in each column. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Finds the largest cell in each column. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def column_max(a, n):",
        "    out = [0.0] * n",
@@ -14966,7 +14966,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow?",
+     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow, not counting its input?",
      "choices": [
       {
        "cls": "n log n",
@@ -15007,7 +15007,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-04-07",
    "level": 3,
    "serial": 136,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0137",
@@ -15016,7 +15016,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0137a",
      "context": {
       "kind": "code",
-      "title": "Adds up the 3 by 3 block around every inside cell. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Adds up the 3 by 3 block around every inside cell. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def blocks(a, n):",
        "    t = 0.0",
@@ -15058,7 +15058,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0137b",
      "context": {
       "kind": "code",
-      "title": "Adds up the 3 by 3 block around every inside cell. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Adds up the 3 by 3 block around every inside cell. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def blocks(a, n):",
        "    t = 0.0",
@@ -15111,7 +15111,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-04-08",
    "level": 4,
    "serial": 137,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0138",
@@ -15120,7 +15120,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0138a",
      "context": {
       "kind": "code",
-      "title": "Multiplies the grid by its own top row, as a matrix times a vector. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Multiplies the grid by its own top row, as a matrix times a vector. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def times_row(a, n):",
        "    out = [0.0] * n",
@@ -15136,7 +15136,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow?",
+     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow, not counting its input?",
      "choices": [
       {
        "cls": "log n",
@@ -15162,7 +15162,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0138b",
      "context": {
       "kind": "code",
-      "title": "Multiplies the grid by its own top row, as a matrix times a vector. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Multiplies the grid by its own top row, as a matrix times a vector. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def times_row(a, n):",
        "    out = [0.0] * n",
@@ -15212,7 +15212,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-04-09",
    "level": 5,
    "serial": 138,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0139",
@@ -15221,7 +15221,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0139a",
      "context": {
       "kind": "code",
-      "title": "Halves the grid’s side by averaging each 2 by 2 block, again and again, until one cell is left. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Halves the grid’s side by averaging each 2 by 2 block, again and again, until one cell is left. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def shrink(a, n):",
        "    g = a",
@@ -15268,7 +15268,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0139b",
      "context": {
       "kind": "code",
-      "title": "Halves the grid’s side by averaging each 2 by 2 block, again and again, until one cell is left. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Halves the grid’s side by averaging each 2 by 2 block, again and again, until one cell is left. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def shrink(a, n):",
        "    g = a",
@@ -15326,7 +15326,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-04-10",
    "level": 6,
    "serial": 139,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0140",
@@ -15335,7 +15335,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0140a",
      "context": {
       "kind": "code",
-      "title": "Works out, for every cell, the total of its row up to that cell, starting over each time. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Works out, for every cell, the total of its row up to that cell, starting over each time. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def row_totals(a, n):",
        "    t = 0.0",
@@ -15376,7 +15376,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0140b",
      "context": {
       "kind": "code",
-      "title": "Works out, for every cell, the total of its row up to that cell, starting over each time. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Works out, for every cell, the total of its row up to that cell, starting over each time. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def row_totals(a, n):",
        "    t = 0.0",
@@ -15413,7 +15413,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0140c",
      "context": {
       "kind": "code",
-      "title": "Works out, for every cell, the total of its row up to that cell, starting over each time. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Works out, for every cell, the total of its row up to that cell, starting over each time. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def row_totals(a, n):",
        "    t = 0.0",
@@ -15462,7 +15462,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-04-11",
    "level": "capstone",
    "serial": 140,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0141",
@@ -15471,7 +15471,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0141a",
      "context": {
       "kind": "code",
-      "title": "Adds up the cells on the diagonal, from top left to bottom right. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Adds up the cells on the diagonal, from top left to bottom right. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def diagonal(a, n):",
        "    t = 0.0",
@@ -15510,7 +15510,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0141b",
      "context": {
       "kind": "code",
-      "title": "Adds up the cells on the diagonal, from top left to bottom right. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Adds up the cells on the diagonal, from top left to bottom right. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def diagonal(a, n):",
        "    t = 0.0",
@@ -15523,7 +15523,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow?",
+     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow, not counting its input?",
      "choices": [
       {
        "cls": "log n",
@@ -15564,7 +15564,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-04-12",
    "level": 1,
    "serial": 141,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0142",
@@ -15573,7 +15573,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0142a",
      "context": {
       "kind": "code",
-      "title": "Adds up the four corner cells. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Adds up the four corner cells. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def corners(a, n):",
        "    return a[0] + a[n - 1] + a[n * n - n] + a[n * n - 1]"
@@ -15583,7 +15583,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow?",
+     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow, not counting its input?",
      "choices": [
       {
        "cls": "n log n",
@@ -15609,7 +15609,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0142b",
      "context": {
       "kind": "code",
-      "title": "Adds up the four corner cells. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Adds up the four corner cells. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def corners(a, n):",
        "    return a[0] + a[n - 1] + a[n * n - n] + a[n * n - 1]"
@@ -15653,7 +15653,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-04-13",
    "level": 2,
    "serial": 142,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0143",
@@ -15662,7 +15662,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0143a",
      "context": {
       "kind": "code",
-      "title": "Adds up every cell, one row slice at a time. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Adds up every cell, one row slice at a time. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def by_rows(a, n):",
        "    t = 0.0",
@@ -15702,7 +15702,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0143b",
      "context": {
       "kind": "code",
-      "title": "Adds up every cell, one row slice at a time. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Adds up every cell, one row slice at a time. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def by_rows(a, n):",
        "    t = 0.0",
@@ -15716,7 +15716,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow?",
+     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow, not counting its input?",
      "choices": [
       {
        "cls": "log n",
@@ -15757,7 +15757,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-04-14",
    "level": 3,
    "serial": 143,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0144",
@@ -15766,7 +15766,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0144a",
      "context": {
       "kind": "code",
-      "title": "Adds up every cell. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Adds up every cell. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def total(a, n):",
        "    t = 0.0",
@@ -15802,7 +15802,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0144b",
      "context": {
       "kind": "code",
-      "title": "Adds up every cell. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Adds up every cell. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def total(a, n):",
        "    t = 0.0",
@@ -15850,7 +15850,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-04-15",
    "level": 4,
    "serial": 144,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0145",
@@ -15859,7 +15859,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0145a",
      "context": {
       "kind": "code",
-      "title": "Makes a new grid where each inside cell is the average of its four neighbors. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Makes a new grid where each inside cell is the average of its four neighbors. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def smooth(a, n):",
        "    out = [0.0] * (n * n)",
@@ -15900,7 +15900,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0145b",
      "context": {
       "kind": "code",
-      "title": "Makes a new grid where each inside cell is the average of its four neighbors. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Makes a new grid where each inside cell is the average of its four neighbors. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def smooth(a, n):",
        "    out = [0.0] * (n * n)",
@@ -15949,7 +15949,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-04-16",
    "level": 5,
    "serial": 145,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0146",
@@ -15958,7 +15958,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0146a",
      "context": {
       "kind": "code",
-      "title": "Finds the cell holding n × n ÷ 2, in a grid whose rows and columns are both in order. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Finds the cell holding n × n ÷ 2, in a grid whose rows and columns are both in order. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def staircase(a, n):",
        "    want = n * n // 2",
@@ -16004,7 +16004,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0146b",
      "context": {
       "kind": "code",
-      "title": "Finds the cell holding n × n ÷ 2, in a grid whose rows and columns are both in order. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Finds the cell holding n × n ÷ 2, in a grid whose rows and columns are both in order. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def staircase(a, n):",
        "    want = n * n // 2",
@@ -16061,7 +16061,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-04-17",
    "level": 6,
    "serial": 146,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0147",
@@ -16070,7 +16070,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0147a",
      "context": {
       "kind": "code",
-      "title": "Adds up, for every pair of rows, the products of their matching cells. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Adds up, for every pair of rows, the products of their matching cells. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def row_pairs(a, n):",
        "    t = 0.0",
@@ -16111,7 +16111,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0147b",
      "context": {
       "kind": "code",
-      "title": "Adds up, for every pair of rows, the products of their matching cells. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Adds up, for every pair of rows, the products of their matching cells. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def row_pairs(a, n):",
        "    t = 0.0",
@@ -16126,7 +16126,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow?",
+     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow, not counting its input?",
      "choices": [
       {
        "cls": "1",
@@ -16152,7 +16152,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0147c",
      "context": {
       "kind": "code",
-      "title": "Adds up, for every pair of rows, the products of their matching cells. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Adds up, for every pair of rows, the products of their matching cells. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def row_pairs(a, n):",
        "    t = 0.0",
@@ -16204,7 +16204,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-04-18",
    "level": "capstone",
    "serial": 147,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0148",
@@ -16213,7 +16213,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0148a",
      "context": {
       "kind": "code",
-      "title": "Copies the first column into a new list. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Copies the first column into a new list. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def first_column(a, n):",
        "    out = [0.0] * n",
@@ -16252,7 +16252,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0148b",
      "context": {
       "kind": "code",
-      "title": "Copies the first column into a new list. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Copies the first column into a new list. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def first_column(a, n):",
        "    out = [0.0] * n",
@@ -16302,7 +16302,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-04-19",
    "level": 1,
    "serial": 148,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0149",
@@ -16311,7 +16311,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0149a",
      "context": {
       "kind": "code",
-      "title": "Makes a copy of the grid flipped across its diagonal. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Makes a copy of the grid flipped across its diagonal. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def flipped(a, n):",
        "    out = [0.0] * (n * n)",
@@ -16351,7 +16351,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0149b",
      "context": {
       "kind": "code",
-      "title": "Makes a copy of the grid flipped across its diagonal. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Makes a copy of the grid flipped across its diagonal. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def flipped(a, n):",
        "    out = [0.0] * (n * n)",
@@ -16402,7 +16402,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-04-20",
    "level": 2,
    "serial": 149,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0150",
@@ -16411,7 +16411,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0150a",
      "context": {
       "kind": "code",
-      "title": "Adds up the cells on and above the diagonal. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Adds up the cells on and above the diagonal. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def upper(a, n):",
        "    t = 0.0",
@@ -16425,7 +16425,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow?",
+     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow, not counting its input?",
      "choices": [
       {
        "cls": "1",
@@ -16451,7 +16451,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0150b",
      "context": {
       "kind": "code",
-      "title": "Adds up the cells on and above the diagonal. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Adds up the cells on and above the diagonal. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def upper(a, n):",
        "    t = 0.0",
@@ -16499,7 +16499,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-04-21",
    "level": 3,
    "serial": 150,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0151",
@@ -16508,7 +16508,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0151a",
      "context": {
       "kind": "code",
-      "title": "Multiplies the grid by its own top row, as a matrix times a vector. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Multiplies the grid by its own top row, as a matrix times a vector. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def times_row(a, n):",
        "    out = [0.0] * n",
@@ -16550,7 +16550,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0151b",
      "context": {
       "kind": "code",
-      "title": "Multiplies the grid by its own top row, as a matrix times a vector. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Multiplies the grid by its own top row, as a matrix times a vector. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def times_row(a, n):",
        "    out = [0.0] * n",
@@ -16603,7 +16603,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-04-22",
    "level": 4,
    "serial": 151,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0152",
@@ -16612,7 +16612,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0152a",
      "context": {
       "kind": "code",
-      "title": "Adds up every cell, one row slice at a time. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Adds up every cell, one row slice at a time. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def by_rows(a, n):",
        "    t = 0.0",
@@ -16648,7 +16648,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0152b",
      "context": {
       "kind": "code",
-      "title": "Adds up every cell, one row slice at a time. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Adds up every cell, one row slice at a time. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def by_rows(a, n):",
        "    t = 0.0",
@@ -16696,7 +16696,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-04-23",
    "level": 5,
    "serial": 152,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0153",
@@ -16705,7 +16705,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0153a",
      "context": {
       "kind": "code",
-      "title": "Halves the grid’s side by averaging each 2 by 2 block, again and again, until one cell is left. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Halves the grid’s side by averaging each 2 by 2 block, again and again, until one cell is left. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def shrink(a, n):",
        "    g = a",
@@ -16726,7 +16726,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow?",
+     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow, not counting its input?",
      "choices": [
       {
        "cls": "n log n",
@@ -16752,7 +16752,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0153b",
      "context": {
       "kind": "code",
-      "title": "Halves the grid’s side by averaging each 2 by 2 block, again and again, until one cell is left. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Halves the grid’s side by averaging each 2 by 2 block, again and again, until one cell is left. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def shrink(a, n):",
        "    g = a",
@@ -16807,7 +16807,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-04-24",
    "level": 6,
    "serial": 153,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0154",
@@ -16816,7 +16816,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0154a",
      "context": {
       "kind": "code",
-      "title": "Makes a table where each cell holds the total of every cell above and to the left of it, itself included. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Makes a table where each cell holds the total of every cell above and to the left of it, itself included. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def area_totals(a, n):",
        "    out = [0.0] * (n * n)",
@@ -16864,7 +16864,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0154b",
      "context": {
       "kind": "code",
-      "title": "Makes a table where each cell holds the total of every cell above and to the left of it, itself included. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Makes a table where each cell holds the total of every cell above and to the left of it, itself included. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def area_totals(a, n):",
        "    out = [0.0] * (n * n)",
@@ -16886,7 +16886,7 @@ window.SCALEFABLES_BANK = {
      "label": "Memory",
      "kind": "curve",
      "lens": "memory",
-     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow?",
+     "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow, not counting its input?",
      "choices": [
       {
        "cls": "n log n",
@@ -16912,7 +16912,7 @@ window.SCALEFABLES_BANK = {
      "id": "sf-d-0154c",
      "context": {
       "kind": "code",
-      "title": "Makes a table where each cell holds the total of every cell above and to the left of it, itself included. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+      "title": "Makes a table where each cell holds the total of every cell above and to the left of it, itself included. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
       "lines": [
        "def area_totals(a, n):",
        "    out = [0.0] * (n * n)",
@@ -16971,7 +16971,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-04-25",
    "level": "capstone",
    "serial": 154,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   }
  ],
  "unlimited": [
@@ -16982,7 +16982,7 @@ window.SCALEFABLES_BANK = {
    "level": 1,
    "context": {
     "kind": "code",
-    "title": "sum_scores adds up a list of n numbers.",
+    "title": "sum_scores adds up a list of n numbers. Input: values is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def sum_scores(values):",
      "    total = 0",
@@ -17018,7 +17018,7 @@ window.SCALEFABLES_BANK = {
    "moral": "One pass over the data is the baseline everything else is measured against.",
    "difficulty": 1,
    "serial": 1,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0002",
@@ -17027,7 +17027,7 @@ window.SCALEFABLES_BANK = {
    "level": 1,
    "context": {
     "kind": "code",
-    "title": "same_pairs compares every item with every other item. Here n is len(items), the number of items in the list.",
+    "title": "same_pairs compares every item with every other item. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def same_pairs(items):",
      "    count = 0",
@@ -17074,7 +17074,7 @@ window.SCALEFABLES_BANK = {
    "level": 1,
    "context": {
     "kind": "code",
-    "title": "ends adds the first and last items of a list. Here n is len(items), the number of items in the list.",
+    "title": "ends adds the first and last items of a list. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def ends(items):",
      "    return items[0] + items[-1]"
@@ -17161,7 +17161,7 @@ window.SCALEFABLES_BANK = {
    "level": 1,
    "context": {
     "kind": "code",
-    "title": "add_up adds up a list of n numbers.",
+    "title": "add_up adds up a list of n numbers. Input: values is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def add_up(values):",
      "    total = 0",
@@ -17173,7 +17173,7 @@ window.SCALEFABLES_BANK = {
    "label": "Memory",
    "kind": "curve",
    "lens": "memory",
-   "prompt": "As n grows, how does the memory it needs grow?",
+   "prompt": "As n grows, how does the extra memory it needs grow, not counting its input?",
    "choices": [
     {
      "cls": "n",
@@ -17197,7 +17197,7 @@ window.SCALEFABLES_BANK = {
    "moral": "One pass over the data is the baseline everything else is measured against.",
    "difficulty": 1,
    "serial": 5,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0006",
@@ -17206,7 +17206,7 @@ window.SCALEFABLES_BANK = {
    "level": 1,
    "context": {
     "kind": "code",
-    "title": "pairs_equal compares every item with every other item. Here n is len(items), the number of items in the list.",
+    "title": "pairs_equal compares every item with every other item. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def pairs_equal(items):",
      "    count = 0",
@@ -17220,7 +17220,7 @@ window.SCALEFABLES_BANK = {
    "label": "Memory",
    "kind": "curve",
    "lens": "memory",
-   "prompt": "As n grows, how does the memory it needs grow?",
+   "prompt": "As n grows, how does the extra memory it needs grow, not counting its input?",
    "choices": [
     {
      "cls": "n",
@@ -17253,7 +17253,7 @@ window.SCALEFABLES_BANK = {
    "level": 1,
    "context": {
     "kind": "code",
-    "title": "first_plus_last adds the first and last items of a list. Here n is len(items), the number of items in the list.",
+    "title": "first_plus_last adds the first and last items of a list. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def first_plus_last(items):",
      "    return items[0] + items[-1]"
@@ -17262,7 +17262,7 @@ window.SCALEFABLES_BANK = {
    "label": "Memory",
    "kind": "curve",
    "lens": "memory",
-   "prompt": "As n grows, how does the memory it needs grow?",
+   "prompt": "As n grows, how does the extra memory it needs grow, not counting its input?",
    "choices": [
     {
      "cls": "log n",
@@ -17307,7 +17307,7 @@ window.SCALEFABLES_BANK = {
    "label": "Memory",
    "kind": "curve",
    "lens": "memory",
-   "prompt": "As n grows, how does the memory it needs grow?",
+   "prompt": "As n grows, how does the extra memory it needs grow, not counting its input?",
    "choices": [
     {
      "cls": "log n",
@@ -17331,7 +17331,7 @@ window.SCALEFABLES_BANK = {
    "moral": "If every step needs the last result, the work cannot be shared out.",
    "difficulty": 1,
    "serial": 8,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0009",
@@ -17386,7 +17386,7 @@ window.SCALEFABLES_BANK = {
    "level": 2,
    "context": {
     "kind": "code",
-    "title": "count_pairs looks at each pair of items once. Here n is len(items), the number of items in the list.",
+    "title": "count_pairs looks at each pair of items once. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def count_pairs(items):",
      "    count = 0",
@@ -17432,7 +17432,7 @@ window.SCALEFABLES_BANK = {
    "level": 2,
    "context": {
     "kind": "code",
-    "title": "running_totals replaces each number with the total so far. Here n is len(values), the number of items in the list.",
+    "title": "running_totals replaces each number with the total so far. Input: values is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def running_totals(values):",
      "    out = list(values)",
@@ -17477,7 +17477,7 @@ window.SCALEFABLES_BANK = {
    "level": 2,
    "context": {
     "kind": "code",
-    "title": "checksum turns a list of numbers into one number, mixing each in turn. Here n is len(values), the number of items in the list.",
+    "title": "checksum turns a list of numbers into one number, mixing each in turn. Input: values is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def checksum(values):",
      "    h = 7",
@@ -17535,7 +17535,7 @@ window.SCALEFABLES_BANK = {
    "label": "Memory",
    "kind": "curve",
    "lens": "memory",
-   "prompt": "As n grows, how does the memory it needs grow?",
+   "prompt": "As n grows, how does the extra memory it needs grow, not counting its input?",
    "choices": [
     {
      "cls": "n",
@@ -17559,7 +17559,7 @@ window.SCALEFABLES_BANK = {
    "moral": "Halving the problem each step is how a million items take only twenty steps.",
    "difficulty": 2,
    "serial": 13,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0014",
@@ -17568,7 +17568,7 @@ window.SCALEFABLES_BANK = {
    "level": 2,
    "context": {
     "kind": "code",
-    "title": "cumulative replaces each number with the total so far. Here n is len(values), the number of items in the list.",
+    "title": "cumulative replaces each number with the total so far. Input: values is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def cumulative(values):",
      "    out = list(values)",
@@ -17580,7 +17580,7 @@ window.SCALEFABLES_BANK = {
    "label": "Memory",
    "kind": "curve",
    "lens": "memory",
-   "prompt": "As n grows, how does the memory it needs grow?",
+   "prompt": "As n grows, how does the extra memory it needs grow, not counting its input?",
    "choices": [
     {
      "cls": "log n",
@@ -17613,7 +17613,7 @@ window.SCALEFABLES_BANK = {
    "level": 2,
    "context": {
     "kind": "code",
-    "title": "mix_values turns a list of numbers into one number, mixing each in turn. Here n is len(values), the number of items in the list.",
+    "title": "mix_values turns a list of numbers into one number, mixing each in turn. Input: values is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def mix_values(values):",
      "    h = 7",
@@ -17625,7 +17625,7 @@ window.SCALEFABLES_BANK = {
    "label": "Memory",
    "kind": "curve",
    "lens": "memory",
-   "prompt": "As n grows, how does the memory it needs grow?",
+   "prompt": "As n grows, how does the extra memory it needs grow, not counting its input?",
    "choices": [
     {
      "cls": "1",
@@ -17679,7 +17679,7 @@ window.SCALEFABLES_BANK = {
      "cls": "n^2"
     },
     {
-     "title": "three_way counts every ordered choice of three items. Here n is len(items), the number of items in the list.",
+     "title": "three_way counts every ordered choice of three items. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
      "lines": [
       "def three_way(items):",
       "    count = 0",
@@ -17692,7 +17692,7 @@ window.SCALEFABLES_BANK = {
      "cls": "n^3"
     },
     {
-     "title": "halving_steps adds up, for each item, how many times n can be halved.",
+     "title": "halving_steps adds up, for each item, how many times n can be halved. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
      "lines": [
       "def halving_steps(items):",
       "    total = 0",
@@ -17731,7 +17731,7 @@ window.SCALEFABLES_BANK = {
    "prompt": "Tap these in order, from the one whose steps grow slowest as n grows to the one that grows fastest.",
    "choices": [
     {
-     "title": "same_pairs compares every item with every other item. Here n is len(items), the number of items in the list.",
+     "title": "same_pairs compares every item with every other item. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
      "lines": [
       "def same_pairs(items):",
       "    count = 0",
@@ -17755,7 +17755,7 @@ window.SCALEFABLES_BANK = {
      "cls": "n"
     },
     {
-     "title": "first_plus_last adds the first and last items of a list. Here n is len(items), the number of items in the list.",
+     "title": "first_plus_last adds the first and last items of a list. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
      "lines": [
       "def first_plus_last(items):",
       "    return items[0] + items[-1]"
@@ -17788,7 +17788,7 @@ window.SCALEFABLES_BANK = {
    "prompt": "Tap these in order, from the one whose steps grow slowest as n grows to the one that grows fastest.",
    "choices": [
     {
-     "title": "mix_values turns a list of numbers into one number, mixing each in turn. Here n is len(values), the number of items in the list.",
+     "title": "mix_values turns a list of numbers into one number, mixing each in turn. Input: values is a list of the n whole numbers 0, 1, …, n − 1.",
      "lines": [
       "def mix_values(values):",
       "    h = 7",
@@ -17850,7 +17850,7 @@ window.SCALEFABLES_BANK = {
    "prompt": "Tap these in order, from the one whose steps grow slowest as n grows to the one that grows fastest.",
    "choices": [
     {
-     "title": "drain takes items from the front of a list until it is empty. Here n is len(queue), the number of items in the list.",
+     "title": "drain takes items from the front of a list until it is empty. Input: queue is a list of the n whole numbers 0, 1, …, n − 1.",
      "lines": [
       "def drain(queue):",
       "    done = 0",
@@ -17862,7 +17862,7 @@ window.SCALEFABLES_BANK = {
      "cls": "n^2"
     },
     {
-     "title": "count_triples counts every ordered choice of three items. Here n is len(items), the number of items in the list.",
+     "title": "count_triples counts every ordered choice of three items. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
      "lines": [
       "def count_triples(items):",
       "    count = 0",
@@ -17875,7 +17875,7 @@ window.SCALEFABLES_BANK = {
      "cls": "n^3"
     },
     {
-     "title": "checksum turns a list of numbers into one number, mixing each in turn. Here n is len(values), the number of items in the list.",
+     "title": "checksum turns a list of numbers into one number, mixing each in turn. Input: values is a list of the n whole numbers 0, 1, …, n − 1.",
      "lines": [
       "def checksum(values):",
       "    h = 7",
@@ -17911,7 +17911,7 @@ window.SCALEFABLES_BANK = {
    "prompt": "Tap these in order, from the one whose steps grow slowest as n grows to the one that grows fastest.",
    "choices": [
     {
-     "title": "total_by_slicing adds up a list by taking off the first item each time. Here n is len(items), the number of items in the list.",
+     "title": "total_by_slicing adds up a list by taking off the first item each time. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
      "lines": [
       "def total_by_slicing(items):",
       "    total = 0",
@@ -17923,7 +17923,7 @@ window.SCALEFABLES_BANK = {
      "cls": "n^2"
     },
     {
-     "title": "running_totals replaces each number with the total so far. Here n is len(values), the number of items in the list.",
+     "title": "running_totals replaces each number with the total so far. Input: values is a list of the n whole numbers 0, 1, …, n − 1.",
      "lines": [
       "def running_totals(values):",
       "    out = list(values)",
@@ -17934,7 +17934,7 @@ window.SCALEFABLES_BANK = {
      "cls": "n"
     },
     {
-     "title": "triples counts every ordered choice of three items. Here n is len(items), the number of items in the list.",
+     "title": "triples counts every ordered choice of three items. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
      "lines": [
       "def triples(items):",
       "    count = 0",
@@ -17965,7 +17965,7 @@ window.SCALEFABLES_BANK = {
    "level": 3,
    "context": {
     "kind": "code",
-    "title": "total_depth adds up, for each item, how many times n can be halved.",
+    "title": "total_depth adds up, for each item, how many times n can be halved. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def total_depth(items):",
      "    total = 0",
@@ -18004,7 +18004,7 @@ window.SCALEFABLES_BANK = {
    "moral": "Multiply the loops: n outer trips times log n inner steps.",
    "difficulty": 3,
    "serial": 21,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0022",
@@ -18013,7 +18013,7 @@ window.SCALEFABLES_BANK = {
    "level": 3,
    "context": {
     "kind": "code",
-    "title": "three_way counts every ordered choice of three items. Here n is len(items), the number of items in the list.",
+    "title": "three_way counts every ordered choice of three items. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def three_way(items):",
      "    count = 0",
@@ -18060,7 +18060,7 @@ window.SCALEFABLES_BANK = {
    "level": 3,
    "context": {
     "kind": "code",
-    "title": "levels_total adds up, for each item, how many times n can be halved.",
+    "title": "levels_total adds up, for each item, how many times n can be halved. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def levels_total(items):",
      "    total = 0",
@@ -18075,7 +18075,7 @@ window.SCALEFABLES_BANK = {
    "label": "Memory",
    "kind": "curve",
    "lens": "memory",
-   "prompt": "As n grows, how does the memory it needs grow?",
+   "prompt": "As n grows, how does the extra memory it needs grow, not counting its input?",
    "choices": [
     {
      "cls": "log n",
@@ -18099,7 +18099,7 @@ window.SCALEFABLES_BANK = {
    "moral": "Multiply the loops: n outer trips times log n inner steps.",
    "difficulty": 3,
    "serial": 23,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0024",
@@ -18108,7 +18108,7 @@ window.SCALEFABLES_BANK = {
    "level": 3,
    "context": {
     "kind": "code",
-    "title": "triples counts every ordered choice of three items. Here n is len(items), the number of items in the list.",
+    "title": "triples counts every ordered choice of three items. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def triples(items):",
      "    count = 0",
@@ -18122,7 +18122,7 @@ window.SCALEFABLES_BANK = {
    "label": "Memory",
    "kind": "curve",
    "lens": "memory",
-   "prompt": "As n grows, how does the memory it needs grow?",
+   "prompt": "As n grows, how does the extra memory it needs grow, not counting its input?",
    "choices": [
     {
      "cls": "n",
@@ -18162,7 +18162,7 @@ window.SCALEFABLES_BANK = {
    "prompt": "Tap these in order, from the one whose steps grow slowest as n grows to the one that grows fastest.",
    "choices": [
     {
-     "title": "reversed_list builds the list in reverse by adding each item at the front. Here n is len(items), the number of items in the list.",
+     "title": "reversed_list builds the list in reverse by adding each item at the front. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
      "lines": [
       "def reversed_list(items):",
       "    out = []",
@@ -18173,7 +18173,7 @@ window.SCALEFABLES_BANK = {
      "cls": "n^2"
     },
     {
-     "title": "edge_sum adds the first and last items of a list. Here n is len(items), the number of items in the list.",
+     "title": "edge_sum adds the first and last items of a list. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
      "lines": [
       "def edge_sum(items):",
       "    return items[0] + items[-1]"
@@ -18218,7 +18218,7 @@ window.SCALEFABLES_BANK = {
    "prompt": "Tap these in order, from the one whose steps grow slowest as n grows to the one that grows fastest.",
    "choices": [
     {
-     "title": "unique_pairs looks at each pair of items once. Here n is len(items), the number of items in the list.",
+     "title": "unique_pairs looks at each pair of items once. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
      "lines": [
       "def unique_pairs(items):",
       "    count = 0",
@@ -18278,7 +18278,7 @@ window.SCALEFABLES_BANK = {
    "prompt": "Tap these in order, from the one whose steps grow slowest as n grows to the one that grows fastest.",
    "choices": [
     {
-     "title": "levels_total adds up, for each item, how many times n can be halved.",
+     "title": "levels_total adds up, for each item, how many times n can be halved. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
      "lines": [
       "def levels_total(items):",
       "    total = 0",
@@ -18306,7 +18306,7 @@ window.SCALEFABLES_BANK = {
      "cls": "n^2"
     },
     {
-     "title": "ends adds the first and last items of a list. Here n is len(items), the number of items in the list.",
+     "title": "ends adds the first and last items of a list. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
      "lines": [
       "def ends(items):",
       "    return items[0] + items[-1]"
@@ -18339,7 +18339,7 @@ window.SCALEFABLES_BANK = {
    "prompt": "Tap these in order, from the one whose steps grow slowest as n grows to the one that grows fastest.",
    "choices": [
     {
-     "title": "handshakes looks at each pair of items once. Here n is len(items), the number of items in the list.",
+     "title": "handshakes looks at each pair of items once. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
      "lines": [
       "def handshakes(items):",
       "    count = 0",
@@ -18362,7 +18362,7 @@ window.SCALEFABLES_BANK = {
      "cls": "n"
     },
     {
-     "title": "total_depth adds up, for each item, how many times n can be halved.",
+     "title": "total_depth adds up, for each item, how many times n can be halved. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
      "lines": [
       "def total_depth(items):",
       "    total = 0",
@@ -18394,7 +18394,7 @@ window.SCALEFABLES_BANK = {
    "level": 2,
    "context": {
     "kind": "code",
-    "title": "unique removes repeated items, keeping their order. Here n is len(items), the number of items in the list.",
+    "title": "unique removes repeated items, keeping their order. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def unique(items):",
      "    seen = []",
@@ -18442,7 +18442,7 @@ window.SCALEFABLES_BANK = {
    "level": 2,
    "context": {
     "kind": "code",
-    "title": "flip_order builds the list in reverse by adding each item at the front. Here n is len(items), the number of items in the list.",
+    "title": "flip_order builds the list in reverse by adding each item at the front. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def flip_order(items):",
      "    out = []",
@@ -18487,7 +18487,7 @@ window.SCALEFABLES_BANK = {
    "level": 2,
    "context": {
     "kind": "code",
-    "title": "distinct removes repeated items, keeping their order. Here n is len(items), the number of items in the list.",
+    "title": "distinct removes repeated items, keeping their order. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def distinct(items):",
      "    seen = []",
@@ -18517,7 +18517,7 @@ window.SCALEFABLES_BANK = {
    "level": 2,
    "context": {
     "kind": "code",
-    "title": "backwards builds the list in reverse by adding each item at the front. Here n is len(items), the number of items in the list.",
+    "title": "backwards builds the list in reverse by adding each item at the front. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def backwards(items):",
      "    out = []",
@@ -18544,7 +18544,7 @@ window.SCALEFABLES_BANK = {
    "level": 2,
    "context": {
     "kind": "code",
-    "title": "reversed_list builds the list in reverse by adding each item at the front. Here n is len(items), the number of items in the list.",
+    "title": "reversed_list builds the list in reverse by adding each item at the front. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def reversed_list(items):",
      "    out = []",
@@ -18571,7 +18571,7 @@ window.SCALEFABLES_BANK = {
    "level": 3,
    "context": {
     "kind": "code",
-    "title": "normalize divides every value by the largest value. Here n is len(values), the number of items in the list.",
+    "title": "normalize divides every value by the largest value. Input: values is a list of the n whole numbers 1, 2, …, n.",
     "lines": [
      "def normalize(values):",
      "    out = []",
@@ -18616,7 +18616,7 @@ window.SCALEFABLES_BANK = {
    "level": 3,
    "context": {
     "kind": "code",
-    "title": "total_by_slicing adds up a list by taking off the first item each time. Here n is len(items), the number of items in the list.",
+    "title": "total_by_slicing adds up a list by taking off the first item each time. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def total_by_slicing(items):",
      "    total = 0",
@@ -18662,7 +18662,7 @@ window.SCALEFABLES_BANK = {
    "level": 3,
    "context": {
     "kind": "code",
-    "title": "drain takes items from the front of a list until it is empty. Here n is len(queue), the number of items in the list.",
+    "title": "drain takes items from the front of a list until it is empty. Input: queue is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def drain(queue):",
      "    done = 0",
@@ -18708,7 +18708,7 @@ window.SCALEFABLES_BANK = {
    "level": 3,
    "context": {
     "kind": "code",
-    "title": "as_share_of_max divides every value by the largest value. Here n is len(values), the number of items in the list.",
+    "title": "as_share_of_max divides every value by the largest value. Input: values is a list of the n whole numbers 1, 2, …, n.",
     "lines": [
      "def as_share_of_max(values):",
      "    out = []",
@@ -18735,7 +18735,7 @@ window.SCALEFABLES_BANK = {
    "level": 3,
    "context": {
     "kind": "code",
-    "title": "sum_by_chopping adds up a list by taking off the first item each time. Here n is len(items), the number of items in the list.",
+    "title": "sum_by_chopping adds up a list by taking off the first item each time. Input: items is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def sum_by_chopping(items):",
      "    total = 0",
@@ -18763,7 +18763,7 @@ window.SCALEFABLES_BANK = {
    "level": 3,
    "context": {
     "kind": "code",
-    "title": "serve_all takes items from the front of a list until it is empty. Here n is len(queue), the number of items in the list.",
+    "title": "serve_all takes items from the front of a list until it is empty. Input: queue is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def serve_all(queue):",
      "    done = 0",
@@ -18791,7 +18791,7 @@ window.SCALEFABLES_BANK = {
    "level": 2,
    "context": {
     "kind": "code",
-    "title": "running_totals gives the total of the first 1, 2, 3, … numbers. Here n is len(values), the number of items in the list.",
+    "title": "running_totals gives the total of the first 1, 2, 3, … numbers. Input: values is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def running_totals(values):",
      "    out = []",
@@ -18922,7 +18922,7 @@ window.SCALEFABLES_BANK = {
    "level": 2,
    "context": {
     "kind": "code",
-    "title": "mix_values turns a list of numbers into one number, mixing each in turn. Here n is len(values), the number of items in the list.",
+    "title": "mix_values turns a list of numbers into one number, mixing each in turn. Input: values is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def mix_values(values):",
      "    h = 7",
@@ -20822,7 +20822,7 @@ window.SCALEFABLES_BANK = {
    "level": 1,
    "context": {
     "kind": "code",
-    "title": "Adds up a list. Here n is the length of the list a.",
+    "title": "Adds up a list. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def add_up(a, n):",
      "    t = 0.0",
@@ -20834,7 +20834,7 @@ window.SCALEFABLES_BANK = {
    "label": "Memory",
    "kind": "curve",
    "lens": "memory",
-   "prompt": "As n grows, how does the extra memory it holds grow?",
+   "prompt": "As n grows, how does the extra memory it holds grow, not counting its input?",
    "choices": [
     {
      "cls": "log n",
@@ -20868,7 +20868,7 @@ window.SCALEFABLES_BANK = {
    "level": 1,
    "context": {
     "kind": "code",
-    "title": "Finds a value in a sorted list. Here n is the length of the list a.",
+    "title": "Finds a value in a sorted list. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def find(a, n, want=0.5):",
      "    lo = 0",
@@ -20885,7 +20885,7 @@ window.SCALEFABLES_BANK = {
    "label": "Memory",
    "kind": "curve",
    "lens": "memory",
-   "prompt": "As n grows, how does the extra memory it holds grow?",
+   "prompt": "As n grows, how does the extra memory it holds grow, not counting its input?",
    "choices": [
     {
      "cls": "n log n",
@@ -20919,7 +20919,7 @@ window.SCALEFABLES_BANK = {
    "level": 1,
    "context": {
     "kind": "code",
-    "title": "Works on each item for n steps.",
+    "title": "Works on each item for n steps. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def polish(a, n):",
      "    t = 0.0",
@@ -20959,7 +20959,7 @@ window.SCALEFABLES_BANK = {
    "moral": "Plenty of arithmetic on little data is work that cores love.",
    "difficulty": 1,
    "serial": 73,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0074",
@@ -20969,7 +20969,7 @@ window.SCALEFABLES_BANK = {
    "level": 1,
    "context": {
     "kind": "code",
-    "title": "Works on each item for n steps.",
+    "title": "Works on each item for n steps. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def polish(a, n):",
      "    t = 0.0",
@@ -20985,7 +20985,7 @@ window.SCALEFABLES_BANK = {
    "label": "Memory",
    "kind": "curve",
    "lens": "memory",
-   "prompt": "As n grows, how does the extra memory it holds grow?",
+   "prompt": "As n grows, how does the extra memory it holds grow, not counting its input?",
    "choices": [
     {
      "cls": "n",
@@ -21009,7 +21009,7 @@ window.SCALEFABLES_BANK = {
    "moral": "Plenty of arithmetic on little data is work that cores love.",
    "difficulty": 1,
    "serial": 74,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0075",
@@ -21019,7 +21019,7 @@ window.SCALEFABLES_BANK = {
    "level": 1,
    "context": {
     "kind": "code",
-    "title": "Makes an n by n multiplication table.",
+    "title": "Makes an n by n multiplication table. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def times_table(a, n):",
      "    out = [0.0] * (n * n)",
@@ -21032,7 +21032,7 @@ window.SCALEFABLES_BANK = {
    "label": "Memory",
    "kind": "curve",
    "lens": "memory",
-   "prompt": "As n grows, how does the extra memory it holds grow?",
+   "prompt": "As n grows, how does the extra memory it holds grow, not counting its input?",
    "choices": [
     {
      "cls": "n^2",
@@ -21056,7 +21056,7 @@ window.SCALEFABLES_BANK = {
    "moral": "A table of every pair is n squared three times over.",
    "difficulty": 1,
    "serial": 75,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0076",
@@ -21066,7 +21066,7 @@ window.SCALEFABLES_BANK = {
    "level": 1,
    "context": {
     "kind": "code",
-    "title": "Repeats a formula n times on one number.",
+    "title": "Repeats a formula n times on one number. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def settle(a, n):",
      "    x = a[0]",
@@ -21078,7 +21078,7 @@ window.SCALEFABLES_BANK = {
    "label": "Memory",
    "kind": "curve",
    "lens": "memory",
-   "prompt": "As n grows, how does the extra memory it holds grow?",
+   "prompt": "As n grows, how does the extra memory it holds grow, not counting its input?",
    "choices": [
     {
      "cls": "n log n",
@@ -21102,7 +21102,7 @@ window.SCALEFABLES_BANK = {
    "moral": "A loop can be long and never touch memory.",
    "difficulty": 1,
    "serial": 76,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0077",
@@ -21112,7 +21112,7 @@ window.SCALEFABLES_BANK = {
    "level": 1,
    "context": {
     "kind": "code",
-    "title": "Adds the first item to the last. Here n is the length of the list a.",
+    "title": "Adds the first item to the last. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def ends(a, n):",
      "    return a[0] + a[n - 1]"
@@ -21121,7 +21121,7 @@ window.SCALEFABLES_BANK = {
    "label": "Memory",
    "kind": "curve",
    "lens": "memory",
-   "prompt": "As n grows, how does the extra memory it holds grow?",
+   "prompt": "As n grows, how does the extra memory it holds grow, not counting its input?",
    "choices": [
     {
      "cls": "n",
@@ -21155,7 +21155,7 @@ window.SCALEFABLES_BANK = {
    "level": 1,
    "context": {
     "kind": "code",
-    "title": "Goes through the list again each time its step doubles. Here n is the length of the list a.",
+    "title": "Goes through the list again each time its step doubles. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def passes(a, n):",
      "    t = 0.0",
@@ -21170,7 +21170,7 @@ window.SCALEFABLES_BANK = {
    "label": "Memory",
    "kind": "curve",
    "lens": "memory",
-   "prompt": "As n grows, how does the extra memory it holds grow?",
+   "prompt": "As n grows, how does the extra memory it holds grow, not counting its input?",
    "choices": [
     {
      "cls": "n",
@@ -21204,7 +21204,7 @@ window.SCALEFABLES_BANK = {
    "level": 2,
    "context": {
     "kind": "code",
-    "title": "Makes a reversed copy of a list. Here n is the length of the list a.",
+    "title": "Makes a reversed copy of a list. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def flipped(a, n):",
      "    out = [0.0] * n",
@@ -21250,7 +21250,7 @@ window.SCALEFABLES_BANK = {
    "level": 2,
    "context": {
     "kind": "code",
-    "title": "Makes an n by n multiplication table.",
+    "title": "Makes an n by n multiplication table. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def times_table(a, n):",
      "    out = [0.0] * (n * n)",
@@ -21287,7 +21287,7 @@ window.SCALEFABLES_BANK = {
    "moral": "A table of every pair is n squared three times over.",
    "difficulty": 2,
    "serial": 80,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0081",
@@ -21297,7 +21297,7 @@ window.SCALEFABLES_BANK = {
    "level": 3,
    "context": {
     "kind": "code",
-    "title": "Adds up a list. Here n is the length of the list a.",
+    "title": "Adds up a list. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def add_up(a, n):",
      "    t = 0.0",
@@ -21336,7 +21336,7 @@ window.SCALEFABLES_BANK = {
    "level": 3,
    "context": {
     "kind": "code",
-    "title": "Finds a value in a sorted list. Here n is the length of the list a.",
+    "title": "Finds a value in a sorted list. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def find(a, n, want=0.5):",
      "    lo = 0",
@@ -21380,7 +21380,7 @@ window.SCALEFABLES_BANK = {
    "level": 3,
    "context": {
     "kind": "code",
-    "title": "Adds up the products of all pairs. Here n is the length of the list a.",
+    "title": "Adds up the products of all pairs. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def all_products(a, n):",
      "    t = 0.0",
@@ -21420,7 +21420,7 @@ window.SCALEFABLES_BANK = {
    "level": 3,
    "context": {
     "kind": "code",
-    "title": "Makes a reversed copy of a list. Here n is the length of the list a.",
+    "title": "Makes a reversed copy of a list. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def flipped(a, n):",
      "    out = [0.0] * n",
@@ -21459,7 +21459,7 @@ window.SCALEFABLES_BANK = {
    "level": 3,
    "context": {
     "kind": "code",
-    "title": "Repeats a formula n times on one number.",
+    "title": "Repeats a formula n times on one number. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def settle(a, n):",
      "    x = a[0]",
@@ -21488,7 +21488,7 @@ window.SCALEFABLES_BANK = {
    "moral": "A loop can be long and never touch memory.",
    "difficulty": 3,
    "serial": 85,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0086",
@@ -21498,7 +21498,7 @@ window.SCALEFABLES_BANK = {
    "level": 3,
    "context": {
     "kind": "code",
-    "title": "Adds the first item to the last. Here n is the length of the list a.",
+    "title": "Adds the first item to the last. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def ends(a, n):",
      "    return a[0] + a[n - 1]"
@@ -21534,7 +21534,7 @@ window.SCALEFABLES_BANK = {
    "level": 3,
    "context": {
     "kind": "code",
-    "title": "Goes through the list again each time its step doubles. Here n is the length of the list a.",
+    "title": "Goes through the list again each time its step doubles. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def passes(a, n):",
      "    t = 0.0",
@@ -21576,7 +21576,7 @@ window.SCALEFABLES_BANK = {
    "level": 3,
    "context": {
     "kind": "code",
-    "title": "Works out running totals, starting over for each. Here n is the length of the list a.",
+    "title": "Works out running totals, starting over for each. Input: a is a list of the n whole numbers 0, 1, …, n − 1.",
     "lines": [
      "def totals(a, n):",
      "    out = [0.0] * n",
@@ -22047,7 +22047,7 @@ window.SCALEFABLES_BANK = {
    "level": 1,
    "context": {
     "kind": "code",
-    "title": "Says whether a list holds the same value twice. Here n is the length of the list a. Two versions give the same answer:",
+    "title": "Says whether a list holds the same value twice. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
     "lines": [
      "def has_repeat_a(a, n):",
      "    for i in range(n):",
@@ -22102,7 +22102,7 @@ window.SCALEFABLES_BANK = {
    "level": 1,
    "context": {
     "kind": "code",
-    "title": "Adds up a list, serving its items first in, first out. Here n is the length of the list a. Two versions give the same answer:",
+    "title": "Adds up a list, serving its items first in, first out. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
     "lines": [
      "def serve_a(a, n):",
      "    q = a[:]",
@@ -22157,7 +22157,7 @@ window.SCALEFABLES_BANK = {
    "level": 1,
    "context": {
     "kind": "code",
-    "title": "Adds up the first k items, for every k from 1 to n. Two versions give the same answer:",
+    "title": "Adds up the first k items, for every k from 1 to n. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
     "lines": [
      "def first_sums_a(a, n):",
      "    out = make_list()",
@@ -22201,7 +22201,7 @@ window.SCALEFABLES_BANK = {
    "moral": "Keep the answer you already have.",
    "difficulty": 1,
    "serial": 102,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0103",
@@ -22211,7 +22211,7 @@ window.SCALEFABLES_BANK = {
    "level": 1,
    "context": {
     "kind": "code",
-    "title": "Adds up the squares of the items. Here n is the length of the list a. Two versions give the same answer:",
+    "title": "Adds up the squares of the items. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
     "lines": [
      "def square_sum_a(a, n):",
      "    sq = make_list()",
@@ -22263,7 +22263,7 @@ window.SCALEFABLES_BANK = {
    "level": 1,
    "context": {
     "kind": "code",
-    "title": "Says whether two different items add up to -1. Here n is the length of the list a. Two versions give the same answer:",
+    "title": "Says whether two different items add up to -1. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
     "lines": [
      "def pair_sum_a(a, n):",
      "    for i in range(n):",
@@ -22318,7 +22318,7 @@ window.SCALEFABLES_BANK = {
    "level": 2,
    "context": {
     "kind": "code",
-    "title": "Says whether a list holds the same value twice. Here n is the length of the list a. Two versions give the same answer:",
+    "title": "Says whether a list holds the same value twice. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
     "lines": [
      "def has_repeat_a(a, n):",
      "    for i in range(n):",
@@ -22339,7 +22339,7 @@ window.SCALEFABLES_BANK = {
    "label": "Memory",
    "kind": "curve",
    "lens": "memory",
-   "prompt": "As n grows, how does the extra memory version A holds grow?",
+   "prompt": "As n grows, how does the extra memory version A holds grow, not counting its input?",
    "choices": [
     {
      "cls": "n",
@@ -22373,7 +22373,7 @@ window.SCALEFABLES_BANK = {
    "level": 2,
    "context": {
     "kind": "code",
-    "title": "Counts how many of the list's items, taken from the end, are in the list. Here n is the length of the list a. Two versions give the same answer:",
+    "title": "Counts how many of the list's items, taken from the end, are in the list. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
     "lines": [
      "def count_in_a(a, n):",
      "    c = 0",
@@ -22394,7 +22394,7 @@ window.SCALEFABLES_BANK = {
    "label": "Memory",
    "kind": "curve",
    "lens": "memory",
-   "prompt": "As n grows, how does the extra memory version A holds grow?",
+   "prompt": "As n grows, how does the extra memory version A holds grow, not counting its input?",
    "choices": [
     {
      "cls": "1",
@@ -22428,7 +22428,7 @@ window.SCALEFABLES_BANK = {
    "level": 2,
    "context": {
     "kind": "code",
-    "title": "Counts how many of 0, 1, ..., n - 1 are in a sorted list. Two versions give the same answer:",
+    "title": "Counts how many of 0, 1, ..., n - 1 are in a sorted list. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
     "lines": [
      "def found_a(a, n):",
      "    c = 0",
@@ -22455,7 +22455,7 @@ window.SCALEFABLES_BANK = {
    "label": "Memory",
    "kind": "curve",
    "lens": "memory",
-   "prompt": "As n grows, how does the extra memory version A holds grow?",
+   "prompt": "As n grows, how does the extra memory version A holds grow, not counting its input?",
    "choices": [
     {
      "cls": "1",
@@ -22479,7 +22479,7 @@ window.SCALEFABLES_BANK = {
    "moral": "The cleverer method can lose on small inputs and still win where it matters.",
    "difficulty": 2,
    "serial": 107,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0108",
@@ -22489,7 +22489,7 @@ window.SCALEFABLES_BANK = {
    "level": 2,
    "context": {
     "kind": "code",
-    "title": "Raises 1.0001 to the power n. Two versions give the same answer:",
+    "title": "Raises 1.0001 to the power n. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
     "lines": [
      "def power_a(a, n):",
      "    r = 1.0",
@@ -22512,7 +22512,7 @@ window.SCALEFABLES_BANK = {
    "label": "Memory",
    "kind": "curve",
    "lens": "memory",
-   "prompt": "As n grows, how does the extra memory version A holds grow?",
+   "prompt": "As n grows, how does the extra memory version A holds grow, not counting its input?",
    "choices": [
     {
      "cls": "n log n",
@@ -22536,7 +22536,7 @@ window.SCALEFABLES_BANK = {
    "moral": "Halving the problem each pass beats chipping at it, once the problem is big enough.",
    "difficulty": 2,
    "serial": 108,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0109",
@@ -22546,7 +22546,7 @@ window.SCALEFABLES_BANK = {
    "level": 2,
    "context": {
     "kind": "code",
-    "title": "Raises 1.0001 to the power n. Two versions give the same answer:",
+    "title": "Raises 1.0001 to the power n. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
     "lines": [
      "def power_a(a, n):",
      "    r = 1.0",
@@ -22569,7 +22569,7 @@ window.SCALEFABLES_BANK = {
    "label": "Memory",
    "kind": "curve",
    "lens": "memory",
-   "prompt": "As n grows, how does the extra memory version B holds grow?",
+   "prompt": "As n grows, how does the extra memory version B holds grow, not counting its input?",
    "choices": [
     {
      "cls": "1",
@@ -22593,7 +22593,7 @@ window.SCALEFABLES_BANK = {
    "moral": "Halving the problem each pass beats chipping at it, once the problem is big enough.",
    "difficulty": 2,
    "serial": 109,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0110",
@@ -22603,7 +22603,7 @@ window.SCALEFABLES_BANK = {
    "level": 2,
    "context": {
     "kind": "code",
-    "title": "Counts how often each value appears in a list. Here n is the length of the list a. Two versions give the same answer:",
+    "title": "Counts how often each value appears in a list. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
     "lines": [
      "def tally_a(a, n):",
      "    counts = {}",
@@ -22621,7 +22621,7 @@ window.SCALEFABLES_BANK = {
    "label": "Memory",
    "kind": "curve",
    "lens": "memory",
-   "prompt": "As n grows, how does the extra memory version A holds grow?",
+   "prompt": "As n grows, how does the extra memory version A holds grow, not counting its input?",
    "choices": [
     {
      "cls": "n",
@@ -22655,7 +22655,7 @@ window.SCALEFABLES_BANK = {
    "level": 2,
    "context": {
     "kind": "code",
-    "title": "Makes a reversed copy of a list. Here n is the length of the list a. Two versions give the same answer:",
+    "title": "Makes a reversed copy of a list. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
     "lines": [
      "def reversed_a(a, n):",
      "    out = make_list()",
@@ -22673,7 +22673,7 @@ window.SCALEFABLES_BANK = {
    "label": "Memory",
    "kind": "curve",
    "lens": "memory",
-   "prompt": "As n grows, how does the extra memory version B holds grow?",
+   "prompt": "As n grows, how does the extra memory version B holds grow, not counting its input?",
    "choices": [
     {
      "cls": "1",
@@ -22707,7 +22707,7 @@ window.SCALEFABLES_BANK = {
    "level": 2,
    "context": {
     "kind": "code",
-    "title": "Finds the smallest and the largest value. Here n is the length of the list a. Two versions give the same answer:",
+    "title": "Finds the smallest and the largest value. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
     "lines": [
      "def extremes_a(a, n):",
      "    return min(a), max(a)",
@@ -22726,7 +22726,7 @@ window.SCALEFABLES_BANK = {
    "label": "Memory",
    "kind": "curve",
    "lens": "memory",
-   "prompt": "As n grows, how does the extra memory version A holds grow?",
+   "prompt": "As n grows, how does the extra memory version A holds grow, not counting its input?",
    "choices": [
     {
      "cls": "log n",
@@ -22760,7 +22760,7 @@ window.SCALEFABLES_BANK = {
    "level": 2,
    "context": {
     "kind": "code",
-    "title": "Finds the smallest and the largest value. Here n is the length of the list a. Two versions give the same answer:",
+    "title": "Finds the smallest and the largest value. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
     "lines": [
      "def extremes_a(a, n):",
      "    return min(a), max(a)",
@@ -22779,7 +22779,7 @@ window.SCALEFABLES_BANK = {
    "label": "Memory",
    "kind": "curve",
    "lens": "memory",
-   "prompt": "As n grows, how does the extra memory version B holds grow?",
+   "prompt": "As n grows, how does the extra memory version B holds grow, not counting its input?",
    "choices": [
     {
      "cls": "1",
@@ -22813,7 +22813,7 @@ window.SCALEFABLES_BANK = {
    "level": 2,
    "context": {
     "kind": "code",
-    "title": "Adds up the first k items, for every k from 1 to n. Two versions give the same answer:",
+    "title": "Adds up the first k items, for every k from 1 to n. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
     "lines": [
      "def first_sums_a(a, n):",
      "    out = make_list()",
@@ -22833,7 +22833,7 @@ window.SCALEFABLES_BANK = {
    "label": "Memory",
    "kind": "curve",
    "lens": "memory",
-   "prompt": "As n grows, how does the extra memory version A holds grow?",
+   "prompt": "As n grows, how does the extra memory version A holds grow, not counting its input?",
    "choices": [
     {
      "cls": "n",
@@ -22857,7 +22857,7 @@ window.SCALEFABLES_BANK = {
    "moral": "Keep the answer you already have.",
    "difficulty": 2,
    "serial": 114,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0115",
@@ -22867,7 +22867,7 @@ window.SCALEFABLES_BANK = {
    "level": 2,
    "context": {
     "kind": "code",
-    "title": "Finds where n // 2 sits in a sorted list. Two versions give the same answer:",
+    "title": "Finds where n // 2 sits in a sorted list. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
     "lines": [
      "def locate_a(a, n):",
      "    want = n // 2",
@@ -22891,7 +22891,7 @@ window.SCALEFABLES_BANK = {
    "label": "Memory",
    "kind": "curve",
    "lens": "memory",
-   "prompt": "As n grows, how does the extra memory version A holds grow?",
+   "prompt": "As n grows, how does the extra memory version A holds grow, not counting its input?",
    "choices": [
     {
      "cls": "log n",
@@ -22915,7 +22915,7 @@ window.SCALEFABLES_BANK = {
    "moral": "Sorted data is a promise; binary search collects on it.",
    "difficulty": 2,
    "serial": 115,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0116",
@@ -22925,7 +22925,7 @@ window.SCALEFABLES_BANK = {
    "level": 2,
    "context": {
     "kind": "code",
-    "title": "Finds where n // 2 sits in a sorted list. Two versions give the same answer:",
+    "title": "Finds where n // 2 sits in a sorted list. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
     "lines": [
      "def locate_a(a, n):",
      "    want = n // 2",
@@ -22949,7 +22949,7 @@ window.SCALEFABLES_BANK = {
    "label": "Memory",
    "kind": "curve",
    "lens": "memory",
-   "prompt": "As n grows, how does the extra memory version B holds grow?",
+   "prompt": "As n grows, how does the extra memory version B holds grow, not counting its input?",
    "choices": [
     {
      "cls": "1",
@@ -22973,7 +22973,7 @@ window.SCALEFABLES_BANK = {
    "moral": "Sorted data is a promise; binary search collects on it.",
    "difficulty": 2,
    "serial": 116,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0117",
@@ -22983,7 +22983,7 @@ window.SCALEFABLES_BANK = {
    "level": 2,
    "context": {
     "kind": "code",
-    "title": "Says whether a list is in order. Here n is the length of the list a. Two versions give the same answer:",
+    "title": "Says whether a list is in order. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
     "lines": [
      "def in_order_a(a, n):",
      "    for i in range(n):",
@@ -23002,7 +23002,7 @@ window.SCALEFABLES_BANK = {
    "label": "Memory",
    "kind": "curve",
    "lens": "memory",
-   "prompt": "As n grows, how does the extra memory version A holds grow?",
+   "prompt": "As n grows, how does the extra memory version A holds grow, not counting its input?",
    "choices": [
     {
      "cls": "n log n",
@@ -23036,7 +23036,7 @@ window.SCALEFABLES_BANK = {
    "level": 2,
    "context": {
     "kind": "code",
-    "title": "Says whether a list is in order. Here n is the length of the list a. Two versions give the same answer:",
+    "title": "Says whether a list is in order. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
     "lines": [
      "def in_order_a(a, n):",
      "    for i in range(n):",
@@ -23055,7 +23055,7 @@ window.SCALEFABLES_BANK = {
    "label": "Memory",
    "kind": "curve",
    "lens": "memory",
-   "prompt": "As n grows, how does the extra memory version B holds grow?",
+   "prompt": "As n grows, how does the extra memory version B holds grow, not counting its input?",
    "choices": [
     {
      "cls": "log n",
@@ -23089,7 +23089,7 @@ window.SCALEFABLES_BANK = {
    "level": 2,
    "context": {
     "kind": "code",
-    "title": "Says whether two different items add up to -1. Here n is the length of the list a. Two versions give the same answer:",
+    "title": "Says whether two different items add up to -1. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
     "lines": [
      "def pair_sum_a(a, n):",
      "    for i in range(n):",
@@ -23110,7 +23110,7 @@ window.SCALEFABLES_BANK = {
    "label": "Memory",
    "kind": "curve",
    "lens": "memory",
-   "prompt": "As n grows, how does the extra memory version A holds grow?",
+   "prompt": "As n grows, how does the extra memory version A holds grow, not counting its input?",
    "choices": [
     {
      "cls": "n",
@@ -23144,7 +23144,7 @@ window.SCALEFABLES_BANK = {
    "level": 2,
    "context": {
     "kind": "code",
-    "title": "Moves the first half of a list to the end. Here n is the length of the list a. Two versions give the same answer:",
+    "title": "Moves the first half of a list to the end. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
     "lines": [
      "def rotate_a(a, n):",
      "    q = a[:]",
@@ -23160,7 +23160,7 @@ window.SCALEFABLES_BANK = {
    "label": "Memory",
    "kind": "curve",
    "lens": "memory",
-   "prompt": "As n grows, how does the extra memory version B holds grow?",
+   "prompt": "As n grows, how does the extra memory version B holds grow, not counting its input?",
    "choices": [
     {
      "cls": "1",
@@ -23194,7 +23194,7 @@ window.SCALEFABLES_BANK = {
    "level": 3,
    "context": {
     "kind": "code",
-    "title": "Makes a reversed copy of a list. Here n is the length of the list a. Two versions give the same answer:",
+    "title": "Makes a reversed copy of a list. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
     "lines": [
      "def reversed_a(a, n):",
      "    out = make_list()",
@@ -23236,7 +23236,7 @@ window.SCALEFABLES_BANK = {
    "level": 3,
    "context": {
     "kind": "code",
-    "title": "Adds up a list, serving its items first in, first out. Here n is the length of the list a. Two versions give the same answer:",
+    "title": "Adds up a list, serving its items first in, first out. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
     "lines": [
      "def serve_a(a, n):",
      "    q = a[:]",
@@ -23281,7 +23281,7 @@ window.SCALEFABLES_BANK = {
    "level": 3,
    "context": {
     "kind": "code",
-    "title": "Adds up the squares of the items. Here n is the length of the list a. Two versions give the same answer:",
+    "title": "Adds up the squares of the items. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
     "lines": [
      "def square_sum_a(a, n):",
      "    sq = make_list()",
@@ -23323,7 +23323,7 @@ window.SCALEFABLES_BANK = {
    "level": 2,
    "context": {
     "kind": "code",
-    "title": "Adds up the top row. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+    "title": "Adds up the top row. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
     "lines": [
      "def top_row(a, n):",
      "    t = 0.0",
@@ -23335,7 +23335,7 @@ window.SCALEFABLES_BANK = {
    "label": "Memory",
    "kind": "curve",
    "lens": "memory",
-   "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow?",
+   "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow, not counting its input?",
    "choices": [
     {
      "cls": "1",
@@ -23359,7 +23359,7 @@ window.SCALEFABLES_BANK = {
    "moral": "One row of an n by n grid is only n cells.",
    "difficulty": 2,
    "serial": 124,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0125",
@@ -23369,7 +23369,7 @@ window.SCALEFABLES_BANK = {
    "level": 2,
    "context": {
     "kind": "code",
-    "title": "Adds up the cells on the diagonal, from top left to bottom right. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+    "title": "Adds up the cells on the diagonal, from top left to bottom right. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
     "lines": [
      "def diagonal(a, n):",
      "    t = 0.0",
@@ -23401,7 +23401,7 @@ window.SCALEFABLES_BANK = {
    "moral": "A line through a grid grows with its side, not its area.",
    "difficulty": 2,
    "serial": 125,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0126",
@@ -23411,7 +23411,7 @@ window.SCALEFABLES_BANK = {
    "level": 2,
    "context": {
     "kind": "code",
-    "title": "Adds up the cells on the four edges (corners count twice). The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+    "title": "Adds up the cells on the four edges (corners count twice). Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
     "lines": [
      "def border(a, n):",
      "    t = 0.0",
@@ -23443,7 +23443,7 @@ window.SCALEFABLES_BANK = {
    "moral": "The edge of a grid grows like its side.",
    "difficulty": 2,
    "serial": 126,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0127",
@@ -23453,7 +23453,7 @@ window.SCALEFABLES_BANK = {
    "level": 2,
    "context": {
     "kind": "code",
-    "title": "Finds the largest cell in each column. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+    "title": "Finds the largest cell in each column. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
     "lines": [
      "def column_max(a, n):",
      "    out = [0.0] * n",
@@ -23489,7 +23489,7 @@ window.SCALEFABLES_BANK = {
    "moral": "A small answer can take a whole grid of reading.",
    "difficulty": 2,
    "serial": 127,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0128",
@@ -23499,7 +23499,7 @@ window.SCALEFABLES_BANK = {
    "level": 2,
    "context": {
     "kind": "code",
-    "title": "Makes a new grid where each inside cell is the average of its four neighbors. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+    "title": "Makes a new grid where each inside cell is the average of its four neighbors. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
     "lines": [
      "def smooth(a, n):",
      "    out = [0.0] * (n * n)",
@@ -23513,7 +23513,7 @@ window.SCALEFABLES_BANK = {
    "label": "Memory",
    "kind": "curve",
    "lens": "memory",
-   "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow?",
+   "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow, not counting its input?",
    "choices": [
     {
      "cls": "n log n",
@@ -23537,7 +23537,7 @@ window.SCALEFABLES_BANK = {
    "moral": "Four neighbors is a constant; the grid is what grows.",
    "difficulty": 2,
    "serial": 128,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0129",
@@ -23547,7 +23547,7 @@ window.SCALEFABLES_BANK = {
    "level": 2,
    "context": {
     "kind": "code",
-    "title": "Makes a new grid where each inside cell is the average of its four neighbors. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+    "title": "Makes a new grid where each inside cell is the average of its four neighbors. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
     "lines": [
      "def smooth(a, n):",
      "    out = [0.0] * (n * n)",
@@ -23581,7 +23581,7 @@ window.SCALEFABLES_BANK = {
    "moral": "Four neighbors is a constant; the grid is what grows.",
    "difficulty": 2,
    "serial": 129,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0130",
@@ -23591,7 +23591,7 @@ window.SCALEFABLES_BANK = {
    "level": 2,
    "context": {
     "kind": "code",
-    "title": "Adds up the 3 by 3 block around every inside cell. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+    "title": "Adds up the 3 by 3 block around every inside cell. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
     "lines": [
      "def blocks(a, n):",
      "    t = 0.0",
@@ -23606,7 +23606,7 @@ window.SCALEFABLES_BANK = {
    "label": "Memory",
    "kind": "curve",
    "lens": "memory",
-   "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow?",
+   "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow, not counting its input?",
    "choices": [
     {
      "cls": "n",
@@ -23630,7 +23630,7 @@ window.SCALEFABLES_BANK = {
    "moral": "Count only the loops that grow.",
    "difficulty": 2,
    "serial": 130,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0131",
@@ -23640,7 +23640,7 @@ window.SCALEFABLES_BANK = {
    "level": 2,
    "context": {
     "kind": "code",
-    "title": "Finds the cell holding n × n ÷ 2, in a grid whose rows and columns are both in order. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+    "title": "Finds the cell holding n × n ÷ 2, in a grid whose rows and columns are both in order. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
     "lines": [
      "def staircase(a, n):",
      "    want = n * n // 2",
@@ -23659,7 +23659,7 @@ window.SCALEFABLES_BANK = {
    "label": "Memory",
    "kind": "curve",
    "lens": "memory",
-   "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow?",
+   "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow, not counting its input?",
    "choices": [
     {
      "cls": "log n",
@@ -23683,7 +23683,7 @@ window.SCALEFABLES_BANK = {
    "moral": "With two orders to lean on, a search walks one path, not the whole grid.",
    "difficulty": 2,
    "serial": 131,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0132",
@@ -23693,7 +23693,7 @@ window.SCALEFABLES_BANK = {
    "level": 2,
    "context": {
     "kind": "code",
-    "title": "Works out, for every cell, the total of its row up to that cell, starting over each time. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+    "title": "Works out, for every cell, the total of its row up to that cell, starting over each time. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
     "lines": [
      "def row_totals(a, n):",
      "    t = 0.0",
@@ -23707,7 +23707,7 @@ window.SCALEFABLES_BANK = {
    "label": "Memory",
    "kind": "curve",
    "lens": "memory",
-   "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow?",
+   "prompt": "n is the side of the grid. As n grows, how does the extra memory it holds grow, not counting its input?",
    "choices": [
     {
      "cls": "log n",
@@ -23731,7 +23731,7 @@ window.SCALEFABLES_BANK = {
    "moral": "Starting over for every cell turns a grid into a cube.",
    "difficulty": 2,
    "serial": 132,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0133",
@@ -23741,7 +23741,7 @@ window.SCALEFABLES_BANK = {
    "level": 3,
    "context": {
     "kind": "code",
-    "title": "Adds up the top row. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+    "title": "Adds up the top row. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
     "lines": [
      "def top_row(a, n):",
      "    t = 0.0",
@@ -23770,7 +23770,7 @@ window.SCALEFABLES_BANK = {
    "moral": "One row of an n by n grid is only n cells.",
    "difficulty": 3,
    "serial": 133,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0134",
@@ -23780,7 +23780,7 @@ window.SCALEFABLES_BANK = {
    "level": 3,
    "context": {
     "kind": "code",
-    "title": "Adds up the cells on the diagonal, from top left to bottom right. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+    "title": "Adds up the cells on the diagonal, from top left to bottom right. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
     "lines": [
      "def diagonal(a, n):",
      "    t = 0.0",
@@ -23809,7 +23809,7 @@ window.SCALEFABLES_BANK = {
    "moral": "A line through a grid grows with its side, not its area.",
    "difficulty": 3,
    "serial": 134,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0135",
@@ -23819,7 +23819,7 @@ window.SCALEFABLES_BANK = {
    "level": 3,
    "context": {
     "kind": "code",
-    "title": "Adds up the cells on the four edges (corners count twice). The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+    "title": "Adds up the cells on the four edges (corners count twice). Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
     "lines": [
      "def border(a, n):",
      "    t = 0.0",
@@ -23848,7 +23848,7 @@ window.SCALEFABLES_BANK = {
    "moral": "The edge of a grid grows like its side.",
    "difficulty": 3,
    "serial": 135,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0136",
@@ -23858,7 +23858,7 @@ window.SCALEFABLES_BANK = {
    "level": 3,
    "context": {
     "kind": "code",
-    "title": "Finds the largest cell in each column. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+    "title": "Finds the largest cell in each column. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
     "lines": [
      "def column_max(a, n):",
      "    out = [0.0] * n",
@@ -23891,7 +23891,7 @@ window.SCALEFABLES_BANK = {
    "moral": "A small answer can take a whole grid of reading.",
    "difficulty": 3,
    "serial": 136,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0137",
@@ -23901,7 +23901,7 @@ window.SCALEFABLES_BANK = {
    "level": 3,
    "context": {
     "kind": "code",
-    "title": "Adds up the 3 by 3 block around every inside cell. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+    "title": "Adds up the 3 by 3 block around every inside cell. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
     "lines": [
      "def blocks(a, n):",
      "    t = 0.0",
@@ -23933,7 +23933,7 @@ window.SCALEFABLES_BANK = {
    "moral": "Count only the loops that grow.",
    "difficulty": 3,
    "serial": 137,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0138",
@@ -23943,7 +23943,7 @@ window.SCALEFABLES_BANK = {
    "level": 3,
    "context": {
     "kind": "code",
-    "title": "Adds up, for every pair of rows, the products of their matching cells. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+    "title": "Adds up, for every pair of rows, the products of their matching cells. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
     "lines": [
      "def row_pairs(a, n):",
      "    t = 0.0",
@@ -23974,7 +23974,7 @@ window.SCALEFABLES_BANK = {
    "moral": "Pairs of rows are pairs times a row.",
    "difficulty": 3,
    "serial": 138,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0139",
@@ -23984,7 +23984,7 @@ window.SCALEFABLES_BANK = {
    "level": 3,
    "context": {
     "kind": "code",
-    "title": "Multiplies the grid by itself, as a matrix. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+    "title": "Multiplies the grid by itself, as a matrix. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
     "lines": [
      "def squared(a, n):",
      "    out = [0.0] * (n * n)",
@@ -24017,7 +24017,7 @@ window.SCALEFABLES_BANK = {
    "moral": "Each answer cell reads a whole row and a whole column.",
    "difficulty": 3,
    "serial": 139,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0140",
@@ -24027,7 +24027,7 @@ window.SCALEFABLES_BANK = {
    "level": 3,
    "context": {
     "kind": "code",
-    "title": "Finds where a value sits in each row, by halving. Each row is in order. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+    "title": "Finds where a value sits in each row, by halving. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. Each row is in order. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
     "lines": [
      "def find_in_rows(a, n):",
      "    t = 0",
@@ -24064,7 +24064,7 @@ window.SCALEFABLES_BANK = {
    "moral": "Order inside each row saves reading the whole grid.",
    "difficulty": 3,
    "serial": 140,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0141",
@@ -24074,7 +24074,7 @@ window.SCALEFABLES_BANK = {
    "level": 3,
    "context": {
     "kind": "code",
-    "title": "Finds the cell holding n × n ÷ 2, in a grid whose rows and columns are both in order. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+    "title": "Finds the cell holding n × n ÷ 2, in a grid whose rows and columns are both in order. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
     "lines": [
      "def staircase(a, n):",
      "    want = n * n // 2",
@@ -24110,7 +24110,7 @@ window.SCALEFABLES_BANK = {
    "moral": "With two orders to lean on, a search walks one path, not the whole grid.",
    "difficulty": 3,
    "serial": 141,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0142",
@@ -24120,7 +24120,7 @@ window.SCALEFABLES_BANK = {
    "level": 3,
    "context": {
     "kind": "code",
-    "title": "Makes a table where each cell holds the total of every cell above and to the left of it, itself included. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
+    "title": "Makes a table where each cell holds the total of every cell above and to the left of it, itself included. Input: a is a list of the n × n whole numbers 0, 1, …, n² − 1. The grid is n by n, stored row by row in a, so cell (i, j) is a[i * n + j].",
     "lines": [
      "def area_totals(a, n):",
      "    out = [0.0] * (n * n)",
@@ -24158,7 +24158,7 @@ window.SCALEFABLES_BANK = {
    "moral": "Reuse the totals you already have.",
    "difficulty": 3,
    "serial": 142,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   }
  ]
 };

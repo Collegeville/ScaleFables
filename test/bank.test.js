@@ -114,6 +114,18 @@ test('splitting a loop with a shared total or list says the parts are combined a
   }
 });
 
+test('every code puzzle says what its input holds, and memory questions leave the input out', () => {
+  const { describeInput } = require('../tools/build-bank.js');
+  assert.equal(describeInput('f(make_list(range(n)))', ['def f(items):']), 'Input: items is a list of the n whole numbers 0, 1, …, n − 1.');
+  assert.equal(describeInput('f(n)', ['def f(n):']), null);
+  for (const q of [...committed.daily.flatMap((d) => d.parts), ...committed.unlimited]) {
+    assert.ok(!('call' in (q.context ?? {})), `${q.id} leaks its call`);
+    if (q.lens === 'memory' && q.kind === 'curve') assert.match(q.prompt, /not counting its input/, q.id);
+  }
+  const d4 = committed.daily.find((d) => d.id === 'sf-d-0004');
+  assert.match(d4.parts[0].context.title, /Input: items is a list of the n whole numbers 0, 1, …, n − 1\./);
+});
+
 test('no scenario appears twice in the same week', () => {
   for (let w = 0; w < committed.daily.length / 7; w++) {
     const titles = committed.daily.slice(w * 7, w * 7 + 7).map((d) => d.parts[0].context).filter((c) => c.kind === 'code').map((c) => c.lines.slice(1).join('\n'));
