@@ -171,7 +171,7 @@ function plan({ rng, raw, harness, seed, weeks }) {
     [['locate', 'stepsA', 'large'], ['rotate', 'stepsB', 'large'], ['extremes', 'stepsB', 'small'], ['repeat', 'large', 'small'], ['search', 'stepsA', 'memB'], ['queue', 'stepsA', 'memB'], ['tally', 'stepsB', 'large', 'small']],
     [['sorted', 'stepsA', 'small'], ['squares', 'stepsA', 'memB'], ['pair-sum', 'stepsA', 'small'], ['reverse', 'stepsB', 'memA'], ['lookup', 'stepsB', 'small'], ['prefix', 'large', 'small'], ['rotate', 'stepsA', 'small', 'memA']],
   ];
-  const context = (s) => ({ kind: 'code', title: `${s.title} Two versions give the same answer:`, lines: [...s.a, '', ...s.b] });
+  const context = (s) => ({ kind: 'code', title: `${s.title} Two versions give the same answer:`, lines: [...s.a, '', ...s.b], call: call(s.a) });
   const days = WEEKS.slice(0, weeks).flatMap((week, w) => week.map(([key, ...asks], i) => {
     const s = by[key];
     const r = rng(`${seed}:${w}:${i}`);

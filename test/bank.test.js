@@ -7,7 +7,7 @@ const { readFileSync, mkdtempSync, rmSync } = require('node:fs');
 const { join } = require('node:path');
 const { tmpdir } = require('node:os');
 const Fables = require('../fables-core/fables.js');
-const { build, measureAll, harness, withoutMeasuredCounts } = require('../tools/build-bank.js');
+const { build, measureAll, harness, withoutMeasuredCounts, sharedUpdates } = require('../tools/build-bank.js');
 const { buildSite, loadBank } = require('../tools/build-site.js');
 
 const { POOLS } = require('../tools/pools/index.js');
@@ -44,6 +44,7 @@ test('the order check tells independent iterations from a chain', () => {
 const withoutCounts = withoutMeasuredCounts;
 
 // Everything published in the first edition must stay exactly as it was, IDs and numbers included.
+// A deliberate correction (such as issue #24's clarity passes) re-pins it; a new pool never may.
 test('adding pools never changes a puzzle that already exists', () => {
   const v1 = JSON.parse(readFileSync(join(__dirname, 'fixtures', 'bank-v1.json'), 'utf8'));
   assert.deepEqual(unversioned(committed.daily.slice(0, v1.daily.length)), v1.daily);
@@ -90,6 +91,39 @@ test('every question is well formed', () => {
     else assert.ok(Number.isInteger(q.answer) && q.answer < q.choices.length, q.id);
     if (q.choices) assert.equal(new Set(q.choices.map((c) => c.label ?? c.title)).size, q.choices.length, `${q.id} has duplicate choices`);
   }
+});
+
+test('every question about n says what n is', () => {
+  for (const q of [...committed.daily.flatMap((d) => d.parts), ...committed.unlimited]) {
+    if (!/\bn\b/.test(q.prompt)) continue;
+    if (q.context.kind === 'code') assert.match(q.context.title, /\bn\b/, q.id);
+    if (q.context.kind === 'snippets') for (const c of q.choices) assert.match(c.title, /\bn\b/, q.id);
+  }
+});
+
+test('splitting a loop with a shared total or list says the parts are combined at the end', () => {
+  assert.deepEqual(sharedUpdates(['def f(items):', '    count = 0', '    for a in items:', '        for b in items:', '            count += 1', '    return count'], 2), [{ name: 'count', how: 'sum' }]);
+  assert.deepEqual(sharedUpdates(['def f(a, n):', '    t = 0.0', '    for i in range(n):', '        t = t + a[i]', '    return t'], 2), [{ name: 't', how: 'sum' }]);
+  assert.deepEqual(sharedUpdates(['def f(a, b, n):', '    for i in range(n):', '        b[i] = 2 * a[i]'], 1), []);
+  for (const q of [...committed.daily.flatMap((d) => d.parts), ...committed.unlimited]) {
+    if (q.kind !== 'speedup' || !/do not depend on each other/.test(q.explanation)) continue;
+    if (sharedUpdates(q.context.lines, q.highlight).length) {
+      assert.match(q.prompt, /at the end/, q.id);
+      assert.match(q.explanation, /a race/, q.id);
+    }
+  }
+});
+
+test('every code puzzle says what its input holds, and memory questions leave the input out', () => {
+  const { describeInput } = require('../tools/build-bank.js');
+  assert.equal(describeInput('f(make_list(range(n)))', ['def f(items):']), 'Input: items is a list of the n whole numbers 0, 1, …, n − 1.');
+  assert.equal(describeInput('f(n)', ['def f(n):']), null);
+  for (const q of [...committed.daily.flatMap((d) => d.parts), ...committed.unlimited]) {
+    assert.ok(!('call' in (q.context ?? {})), `${q.id} leaks its call`);
+    if (q.lens === 'memory' && q.kind === 'curve') assert.match(q.prompt, /not counting its input/, q.id);
+  }
+  const d4 = committed.daily.find((d) => d.id === 'sf-d-0004');
+  assert.match(d4.parts[0].context.title, /Input: items is a list of the n whole numbers 0, 1, …, n − 1\./);
 });
 
 test('no scenario appears twice in the same week', () => {

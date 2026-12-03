@@ -93,11 +93,11 @@ function plan({ rng, raw, harness, seed, weeks }) {
     const r = rng(`${seed}:${w}:${i}`);
     const parts = asks.map((k) => Q[k](s, r));
     parts[parts.length - 1].moral = s.moral;
-    return { level: i + 1, context: { kind: 'code', title: s.title, lines: shown(s) }, parts };
+    return { level: i + 1, context: { kind: 'code', title: s.title, lines: shown(s), call: call(s) }, parts };
   }));
   const asked = new Set(WEEKS.flatMap((week) => week.flatMap(([key, ...asks]) => asks.map((k) => `${key}|${k}`))));
   const r = rng(`${seed}:u`);
-  const unlimited = S.flatMap((s) => ['compute', 'memory', 'data', 'gap'].filter((k) => !asked.has(`${s.key}|${k}`)).map((k, i) => ({ level: k === 'gap' ? 3 : k === 'data' ? 2 : 1, context: { kind: 'code', title: s.title, lines: shown(s) }, question: Q[k](s, r), moral: s.moral })));
+  const unlimited = S.flatMap((s) => ['compute', 'memory', 'data', 'gap'].filter((k) => !asked.has(`${s.key}|${k}`)).map((k, i) => ({ level: k === 'gap' ? 3 : k === 'data' ? 2 : 1, context: { kind: 'code', title: s.title, lines: shown(s), call: call(s) }, question: Q[k](s, r), moral: s.moral })));
   return { days, unlimited };
 }
 
