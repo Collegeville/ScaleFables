@@ -117,7 +117,8 @@
       svg('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `Task diagram: ${describe}.` },
         svg('defs', {}, svg('marker', { id: 'sf-head', viewBox: '0 0 8 8', refX: 7, refY: 4, markerWidth: 6, markerHeight: 6, orient: 'auto' }, svg('path', { d: 'M0,0 L8,4 L0,8 z', class: 'sf-head' }))),
         arrows, boxes),
-      el('figcaption', {}, 'Each box is a task and its time. An arrow means the task on the right must wait for the one on the left.'),
+      el('figcaption', {}, 'Each box is a task and its time. An arrow means the task on the right must wait for the one on the left. '
+        + 'Each task runs on one processor and always takes its time: it cannot be split up, so extra processors help only by running tasks that do not wait on each other at the same time.'),
       el('p', { class: 'sf-tasklist' }, `${describe}.`));
   }
 
@@ -235,6 +236,7 @@
           <li><strong>Data:</strong> how many bytes does it move for each bit of arithmetic, and when do more cores stop helping because memory cannot keep up?</li>
           <li><strong>Speedup:</strong> what would more processors do: keep speeding it up, help and then level off, or not help at all?</li>
         </ul>
+        <p>In a diagram of tasks, each task runs on one processor and always takes the time shown. A task cannot be split, so more processors help only by running tasks that do not wait on each other at the same time.</p>
         <p>Every answer is tap only, and you get two tries. Every growth rate was measured by running the code at several sizes, so the answers are checked, not asserted.</p>
         <p>ScaleFables is part of the Fables family of games, which keep people sharp at the skills AI now does quickly, so they can still judge its work.</p>`,
       about: `
