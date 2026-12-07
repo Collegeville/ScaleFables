@@ -22,6 +22,9 @@ const L = (...ls) => ls;
 
 // ---------------------------------------------------------------- growth rates
 
+// Further reading for loops that are chains as written but can be rebuilt as a parallel prefix sum (issue #30).
+const SCAN = { text: 'Prefix sum (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Prefix_sum' };
+
 add({
   key: 'sum-all', concept: 'growth', level: 1,
   make: (r) => {
@@ -125,8 +128,12 @@ add({
     lines: L('def prefix_sums(values):', '    out = list(values)', '    for i in range(1, len(out)):', '        out[i] = out[i - 1] + out[i]', '    return out'),
     call: 'prefix_sums(make_list(range(n)))', compute: 'n', memory: 'n',
     parallel: { line: 2, kind: 'chain' },
-    why: { compute: 'One pass: linear.', memory: 'It builds a new list as long as the input.', parallel: 'Each total needs the one before it, so as written the loop is a chain: more processors cannot help.' },
-    moral: 'A loop where each step needs the last one is a chain, and chains do not split.',
+    why: {
+      compute: 'One pass: linear.', memory: 'It builds a new list as long as the input.', parallel: 'Each total needs the one before it, so as written the loop is a chain: more processors cannot help.',
+      further: 'A different algorithm can. Running totals are a prefix sum, and because addition can be regrouped, a parallel prefix sum (a scan) splits the list into chunks, totals each chunk at once, then passes the chunk totals along in about log n rounds. It does about twice the work, but with p processors it takes roughly n/p + log p steps instead of n.',
+    },
+    learnMore: SCAN,
+    moral: 'A loop where each step needs the last one is a chain, and a chain does not split as written; sometimes a different algorithm can.',
   }),
 });
 
@@ -139,8 +146,12 @@ add({
       lines: L('def balance_after(years):', '    balance = 100.0', '    for year in range(years):', `        balance = balance * ${rate} + year`, '    return balance'),
       call: 'balance_after(n)', compute: 'n', memory: '1',
       parallel: { line: 2, kind: 'chain' },
-      why: { compute: 'One step per year.', memory: 'Only the balance is kept.', parallel: 'Each year starts from the balance the year before ended with, so the years form a chain: extra processors have nothing to do.' },
-      moral: 'If every step needs the last result, the work cannot be shared out.',
+      why: {
+        compute: 'One step per year.', memory: 'Only the balance is kept.', parallel: 'Each year starts from the balance the year before ended with, so the years form a chain: extra processors have nothing to do.',
+        further: 'A different algorithm can put them to work. Each year is "multiply, then add", and two years in a row make one "multiply, then add" of the same kind. A parallel prefix sum (a scan) uses this: processors combine blocks of years at once, then pass the block results along, finishing every year\'s balance in about log n rounds at roughly twice the work.',
+      },
+      learnMore: SCAN,
+      moral: 'If every step needs the last result, sharing out the loop as written cannot help; a different algorithm sometimes can.',
     };
   },
 });
@@ -154,7 +165,11 @@ add({
       lines: L('def fingerprint(values):', '    h = 7', '    for i in range(len(values)):', `        h = (h * ${base} + values[i]) % 1000003`, '    return h'),
       call: 'fingerprint(make_list(range(n)))', compute: 'n', memory: '1',
       parallel: { line: 2, kind: 'chain' },
-      why: { compute: 'One step per number.', memory: 'Only h is kept.', parallel: 'Each new h is built from the previous h, so the order matters and the loop is a chain.' },
+      why: {
+        compute: 'One step per number.', memory: 'Only h is kept.', parallel: 'Each new h is built from the previous h, so the order matters and the loop is a chain.',
+        further: 'Order matters, but grouping does not: each step is "multiply, then add", and two such steps make one of the same kind. So a parallel prefix sum (a scan) or a tree of combined chunks can rebuild the loop to use many processors.',
+      },
+      learnMore: SCAN,
       moral: 'Order-dependent mixing is a chain, however simple each step looks.',
     };
   },
