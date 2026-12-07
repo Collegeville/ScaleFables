@@ -81,8 +81,12 @@ window.SCALEFABLES_BANK = {
      ],
      "answer": 1,
      "highlight": 2,
-     "explanation": "Each year starts from the balance the year before ended with, so the years form a chain: extra processors have nothing to do. Checked by running the loop's iterations in a shuffled order: the result changed, so each iteration depends on the one before.",
-     "moral": "If every step needs the last result, the work cannot be shared out."
+     "explanation": "Each year starts from the balance the year before ended with, so the years form a chain: extra processors have nothing to do. Checked by running the loop's iterations in a shuffled order: the result changed, so each iteration depends on the one before. A different algorithm can put them to work. Each year is \"multiply, then add\", and two years in a row make one \"multiply, then add\" of the same kind. A parallel prefix sum (a scan) uses this: processors combine blocks of years at once, then pass the block results along, finishing every year's balance in about log n rounds at roughly twice the work.",
+     "learnMore": {
+      "text": "Prefix sum (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Prefix_sum"
+     },
+     "moral": "If every step needs the last result, sharing out the loop as written cannot help; a different algorithm sometimes can."
     }
    ],
    "difficulty": 1.6,
@@ -101,7 +105,7 @@ window.SCALEFABLES_BANK = {
    "date": "2026-11-23",
    "level": 1,
    "serial": 1,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0002",
@@ -1792,8 +1796,12 @@ window.SCALEFABLES_BANK = {
      ],
      "answer": 1,
      "highlight": 2,
-     "explanation": "Each year starts from the balance the year before ended with, so the years form a chain: extra processors have nothing to do. Checked by running the loop's iterations in a shuffled order: the result changed, so each iteration depends on the one before.",
-     "moral": "If every step needs the last result, the work cannot be shared out."
+     "explanation": "Each year starts from the balance the year before ended with, so the years form a chain: extra processors have nothing to do. Checked by running the loop's iterations in a shuffled order: the result changed, so each iteration depends on the one before. A different algorithm can put them to work. Each year is \"multiply, then add\", and two years in a row make one \"multiply, then add\" of the same kind. A parallel prefix sum (a scan) uses this: processors combine blocks of years at once, then pass the block results along, finishing every year's balance in about log n rounds at roughly twice the work.",
+     "learnMore": {
+      "text": "Prefix sum (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Prefix_sum"
+     },
+     "moral": "If every step needs the last result, sharing out the loop as written cannot help; a different algorithm sometimes can."
     }
    ],
    "difficulty": 1.6,
@@ -1812,7 +1820,7 @@ window.SCALEFABLES_BANK = {
    "date": "2026-12-07",
    "level": 1,
    "serial": 15,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0016",
@@ -2125,7 +2133,11 @@ window.SCALEFABLES_BANK = {
      ],
      "answer": 2,
      "highlight": 2,
-     "explanation": "Each new h is built from the previous h, so the order matters and the loop is a chain. Checked by running the loop's iterations in a shuffled order: the result changed, so each iteration depends on the one before.",
+     "explanation": "Each new h is built from the previous h, so the order matters and the loop is a chain. Checked by running the loop's iterations in a shuffled order: the result changed, so each iteration depends on the one before. Order matters, but grouping does not: each step is \"multiply, then add\", and two such steps make one of the same kind. So a parallel prefix sum (a scan) or a tree of combined chunks can rebuild the loop to use many processors.",
+     "learnMore": {
+      "text": "Prefix sum (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Prefix_sum"
+     },
      "moral": "Order-dependent mixing is a chain, however simple each step looks."
     }
    ],
@@ -2145,7 +2157,7 @@ window.SCALEFABLES_BANK = {
    "date": "2026-12-10",
    "level": 4,
    "serial": 18,
-   "puzzleVersion": 2
+   "puzzleVersion": 3
   },
   {
    "id": "sf-d-0019",
@@ -2984,8 +2996,12 @@ window.SCALEFABLES_BANK = {
      ],
      "answer": 0,
      "highlight": 2,
-     "explanation": "Each total needs the one before it, so as written the loop is a chain: more processors cannot help. Checked by running the loop's iterations in a shuffled order: the result changed, so each iteration depends on the one before.",
-     "moral": "A loop where each step needs the last one is a chain, and chains do not split."
+     "explanation": "Each total needs the one before it, so as written the loop is a chain: more processors cannot help. Checked by running the loop's iterations in a shuffled order: the result changed, so each iteration depends on the one before. A different algorithm can. Running totals are a prefix sum, and because addition can be regrouped, a parallel prefix sum (a scan) splits the list into chunks, totals each chunk at once, then passes the chunk totals along in about log n rounds. It does about twice the work, but with p processors it takes roughly n/p + log p steps instead of n.",
+     "learnMore": {
+      "text": "Prefix sum (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Prefix_sum"
+     },
+     "moral": "A loop where each step needs the last one is a chain, and a chain does not split as written; sometimes a different algorithm can."
     }
    ],
    "difficulty": 4.8,
@@ -3004,7 +3020,7 @@ window.SCALEFABLES_BANK = {
    "date": "2026-12-17",
    "level": 4,
    "serial": 25,
-   "puzzleVersion": 2
+   "puzzleVersion": 3
   },
   {
    "id": "sf-d-0026",
@@ -17149,10 +17165,10 @@ window.SCALEFABLES_BANK = {
    ],
    "answer": 0,
    "explanation": "One step per year. That is O(n), linear. Measured: n = 64 took 132 steps, n = 1,024 took 2,052 (×16 for ×16 the input).",
-   "moral": "If every step needs the last result, the work cannot be shared out.",
+   "moral": "If every step needs the last result, sharing out the loop as written cannot help; a different algorithm sometimes can.",
    "difficulty": 1,
    "serial": 4,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0005",
@@ -17328,10 +17344,10 @@ window.SCALEFABLES_BANK = {
    ],
    "answer": 3,
    "explanation": "Only the balance is kept. That is O(1). Measured: it never needed more than 28 extra bytes, from n = 1,000 to n = 16,000.",
-   "moral": "If every step needs the last result, the work cannot be shared out.",
+   "moral": "If every step needs the last result, sharing out the loop as written cannot help; a different algorithm sometimes can.",
    "difficulty": 1,
    "serial": 8,
-   "puzzleVersion": 2
+   "puzzleVersion": 3
   },
   {
    "id": "sf-u-0009",
@@ -17465,10 +17481,10 @@ window.SCALEFABLES_BANK = {
    ],
    "answer": 1,
    "explanation": "One pass: linear. That is O(n), linear. Measured: n = 64 took 194 steps, n = 1,024 took 3,074 (×16 for ×16 the input).",
-   "moral": "A loop where each step needs the last one is a chain, and chains do not split.",
+   "moral": "A loop where each step needs the last one is a chain, and a chain does not split as written; sometimes a different algorithm can.",
    "difficulty": 2,
    "serial": 11,
-   "puzzleVersion": 2
+   "puzzleVersion": 3
   },
   {
    "id": "sf-u-0012",
@@ -17601,10 +17617,10 @@ window.SCALEFABLES_BANK = {
    ],
    "answer": 2,
    "explanation": "It builds a new list as long as the input. That is O(n). Measured: n = 1,000 took 35,328 bytes at most, n = 16,000 took 575,328 (×16 for ×16 the input).",
-   "moral": "A loop where each step needs the last one is a chain, and chains do not split.",
+   "moral": "A loop where each step needs the last one is a chain, and a chain does not split as written; sometimes a different algorithm can.",
    "difficulty": 2,
    "serial": 14,
-   "puzzleVersion": 2
+   "puzzleVersion": 3
   },
   {
    "id": "sf-u-0015",
@@ -18909,11 +18925,15 @@ window.SCALEFABLES_BANK = {
    ],
    "answer": 0,
    "highlight": 2,
-   "explanation": "Each year starts from the balance the year before ended with, so the years form a chain: extra processors have nothing to do. Checked by running the loop's iterations in a shuffled order: the result changed, so each iteration depends on the one before.",
-   "moral": "If every step needs the last result, the work cannot be shared out.",
+   "explanation": "Each year starts from the balance the year before ended with, so the years form a chain: extra processors have nothing to do. Checked by running the loop's iterations in a shuffled order: the result changed, so each iteration depends on the one before. A different algorithm can put them to work. Each year is \"multiply, then add\", and two years in a row make one \"multiply, then add\" of the same kind. A parallel prefix sum (a scan) uses this: processors combine blocks of years at once, then pass the block results along, finishing every year's balance in about log n rounds at roughly twice the work.",
+   "learnMore": {
+    "text": "Prefix sum (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Prefix_sum"
+   },
+   "moral": "If every step needs the last result, sharing out the loop as written cannot help; a different algorithm sometimes can.",
    "difficulty": 1,
    "serial": 42,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0043",
@@ -18951,11 +18971,15 @@ window.SCALEFABLES_BANK = {
    ],
    "answer": 0,
    "highlight": 2,
-   "explanation": "Each new h is built from the previous h, so the order matters and the loop is a chain. Checked by running the loop's iterations in a shuffled order: the result changed, so each iteration depends on the one before.",
+   "explanation": "Each new h is built from the previous h, so the order matters and the loop is a chain. Checked by running the loop's iterations in a shuffled order: the result changed, so each iteration depends on the one before. Order matters, but grouping does not: each step is \"multiply, then add\", and two such steps make one of the same kind. So a parallel prefix sum (a scan) or a tree of combined chunks can rebuild the loop to use many processors.",
+   "learnMore": {
+    "text": "Prefix sum (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Prefix_sum"
+   },
    "moral": "Order-dependent mixing is a chain, however simple each step looks.",
    "difficulty": 2,
    "serial": 43,
-   "puzzleVersion": 2
+   "puzzleVersion": 3
   },
   {
    "id": "sf-u-0044",

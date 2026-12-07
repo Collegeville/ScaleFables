@@ -44,7 +44,7 @@ test('the order check tells independent iterations from a chain', () => {
 const withoutCounts = withoutMeasuredCounts;
 
 // Everything published in the first edition must stay exactly as it was, IDs and numbers included.
-// A deliberate correction (such as issue #24's clarity passes) re-pins it; a new pool never may.
+// A deliberate correction (such as issue #24's clarity passes or issue #30's prefix-sum notes) re-pins it; a new pool never may.
 test('adding pools never changes a puzzle that already exists', () => {
   const v1 = JSON.parse(readFileSync(join(__dirname, 'fixtures', 'bank-v1.json'), 'utf8'));
   assert.deepEqual(unversioned(committed.daily.slice(0, v1.daily.length)), v1.daily);

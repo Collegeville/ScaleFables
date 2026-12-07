@@ -33,6 +33,7 @@ Clarity passes then run over every question (issues #5 and #24):
 - **The input:** every code puzzle says what it is given, worded from the exact call used to measure it, so the words and the measurement can't disagree: "Input: items is a list of the n whole numbers 0, 1, …, n − 1." Memory questions ask about the extra memory, not counting the input, since memory is measured after the input is built.
 - **What n is:** any question that asks how something grows with n says what n is. Code with no input line, whose title does not already say, gets one sentence from its parameters, such as "Here n is len(items), the number of items in the list."
 - **Shared totals:** a loop that adds to one total or count, or appends to one list, is only safe to split across processors as a reduction: each keeps its own partial result and the parts are combined at the end. Questions about splitting such a loop say so in the prompt, and the explanation says why updating one shared total from every processor would be a race.
+- **Chains that a different algorithm can split** (issue #30): running totals, compound growth and rolling hashes are chains as written, so sharing out the loop gains nothing, which is the answer. Their explanations then say how a parallel prefix sum (a scan) rebuilds them to use many processors, and link to further reading, which FablesCore 0.14.0 and later shows after the moral.
 
 Each explanation quotes the measurement, for example "n = 64 took 132 steps, n = 1,024 took 2,052 (×16 for ×16 the input)".
 

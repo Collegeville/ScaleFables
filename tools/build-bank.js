@@ -212,7 +212,9 @@ const Q = {
     return {
       label: 'Speedup', kind: 'speedup', lens: 'parallel', prompt: `If the loop on line ${d.spec.parallel.line + 1} were shared across more and more processors, what would happen for a big n?`,
       choices: order.map((k) => ({ shape: k, label: SPEEDUP_SHAPES[k] })), answer: order.indexOf(correct), highlight: d.spec.parallel.line,
-      explanation: `${d.spec.why.parallel} Checked by running the loop's iterations in a shuffled order: the result ${correct === 'linear' ? 'stayed the same, so they do not depend on each other' : 'changed, so each iteration depends on the one before'}.`,
+      explanation: `${d.spec.why.parallel} Checked by running the loop's iterations in a shuffled order: the result ${correct === 'linear' ? 'stayed the same, so they do not depend on each other' : 'changed, so each iteration depends on the one before'}.${d.spec.why.further ? ` ${d.spec.why.further}` : ''}`,
+      // Further reading, shown after the moral by FablesCore 0.14.0 and later (issue #30).
+      ...(d.spec.learnMore ? { learnMore: d.spec.learnMore } : {}),
     };
   },
 };
