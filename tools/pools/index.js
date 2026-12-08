@@ -13,5 +13,6 @@ const POOLS = [
   require('./cache.js'),
   require('./two-ways.js'),
   require('./grids.js'),
+  require('./sorting.js'),
 ];
 module.exports = { POOLS };

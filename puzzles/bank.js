@@ -16988,6 +16988,1717 @@ window.SCALEFABLES_BANK = {
    "level": "capstone",
    "serial": 154,
    "puzzleVersion": 2
+  },
+  {
+   "id": "sf-d-0155",
+   "parts": [
+    {
+     "id": "sf-d-0155a",
+     "context": {
+      "kind": "code",
+      "title": "Selection sort, run on the list [14, 9, 20, 10, 19]:",
+      "lines": [
+       "def selection_sort(a):",
+       "    n = len(a)",
+       "    for i in range(n - 1):",
+       "        smallest = i",
+       "        for j in range(i + 1, n):",
+       "            if a[j] < a[smallest]:",
+       "                smallest = j",
+       "        a[i], a[smallest] = a[smallest], a[i]",
+       "    return a"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Trace",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "What is the list after the first pass of the outer loop?",
+     "choices": [
+      {
+       "label": "[9, 10, 14, 19, 20]"
+      },
+      {
+       "label": "[9, 14, 20, 10, 19]"
+      },
+      {
+       "label": "[9, 14, 10, 19, 20]"
+      },
+      {
+       "label": "[14, 9, 20, 10, 19]"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Each pass finds the smallest of the items not yet placed and swaps it into the next position. Run on [14, 9, 20, 10, 19], one pass gives [9, 14, 20, 10, 19]. Sorted would be [9, 10, 14, 19, 20]."
+    },
+    {
+     "id": "sf-d-0155b",
+     "context": {
+      "kind": "code",
+      "title": "Selection sort, run on the list [14, 9, 20, 10, 19]:",
+      "lines": [
+       "def selection_sort(a):",
+       "    n = len(a)",
+       "    for i in range(n - 1):",
+       "        smallest = i",
+       "        for j in range(i + 1, n):",
+       "            if a[j] < a[smallest]:",
+       "                smallest = j",
+       "        a[i], a[smallest] = a[smallest], a[i]",
+       "    return a"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Trace",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "What is the list after two passes of the outer loop?",
+     "choices": [
+      {
+       "label": "[9, 10, 14, 19, 20]"
+      },
+      {
+       "label": "[14, 9, 20, 10, 19]"
+      },
+      {
+       "label": "[9, 14, 20, 10, 19]"
+      },
+      {
+       "label": "[9, 10, 20, 14, 19]"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Each pass finds the smallest of the items not yet placed and swaps it into the next position. Run on [14, 9, 20, 10, 19], two passes give [9, 10, 20, 14, 19]. Sorted would be [9, 10, 14, 19, 20].",
+     "moral": "Selection sort fixes one position per pass, from the front."
+    }
+   ],
+   "difficulty": 1.3,
+   "difficultyInputs": {
+    "level": 1,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "sorting"
+   ],
+   "capstone": false,
+   "pool": "sorting",
+   "date": "2027-04-26",
+   "level": 1,
+   "serial": 155,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0156",
+   "parts": [
+    {
+     "id": "sf-d-0156a",
+     "context": {
+      "kind": "code",
+      "title": "Sorts a list that happens to be in order already. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
+      "lines": [
+       "def sort_a(a, n):",
+       "    for i in range(1, n):",
+       "        x = a[i]",
+       "        j = i - 1",
+       "        while j >= 0 and a[j] > x:",
+       "            a[j + 1] = a[j]",
+       "            j -= 1",
+       "        a[j + 1] = x",
+       "    return a",
+       "",
+       "def sort_b(a, n):",
+       "    for i in range(n - 1):",
+       "        smallest = i",
+       "        for j in range(i + 1, n):",
+       "            if a[j] < a[smallest]:",
+       "                smallest = j",
+       "        a[i], a[smallest] = a[smallest], a[i]",
+       "    return a"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how do the steps of version A grow?",
+     "choices": [
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Each item is already bigger than the one before it, so the inner loop stops at once: one check per item. That is O(n). Measured: n = 64 took 318 steps, n = 1,024 took 5,118 (×16 for ×16 the input)."
+    },
+    {
+     "id": "sf-d-0156b",
+     "context": {
+      "kind": "code",
+      "title": "Sorts a list that happens to be in order already. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
+      "lines": [
+       "def sort_a(a, n):",
+       "    for i in range(1, n):",
+       "        x = a[i]",
+       "        j = i - 1",
+       "        while j >= 0 and a[j] > x:",
+       "            a[j + 1] = a[j]",
+       "            j -= 1",
+       "        a[j + 1] = x",
+       "    return a",
+       "",
+       "def sort_b(a, n):",
+       "    for i in range(n - 1):",
+       "        smallest = i",
+       "        for j in range(i + 1, n):",
+       "            if a[j] < a[smallest]:",
+       "                smallest = j",
+       "        a[i], a[smallest] = a[smallest], a[i]",
+       "    return a"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how do the steps of version B grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Selection sort still scans the whole unsorted part for every position, sorted or not. That is O(n²). Measured: n = 32 took 1,119 steps, n = 256 took 66,303 (×59 for ×8 the input).",
+     "moral": "Insertion sort is quick on data that is already nearly in order."
+    }
+   ],
+   "difficulty": 2.3,
+   "difficultyInputs": {
+    "level": 2,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "sorting"
+   ],
+   "capstone": false,
+   "pool": "sorting",
+   "date": "2027-04-27",
+   "level": 2,
+   "serial": 156,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0157",
+   "parts": [
+    {
+     "id": "sf-d-0157a",
+     "context": {
+      "kind": "code",
+      "title": "Sorts a list into increasing order. Input: a is a list of the n whole numbers 0, 1, …, n − 1 in a scrambled order. Two versions give the same answer:",
+      "lines": [
+       "def sort_a(a, n):",
+       "    for i in range(n - 1):",
+       "        smallest = i",
+       "        for j in range(i + 1, n):",
+       "            if a[j] < a[smallest]:",
+       "                smallest = j",
+       "        a[i], a[smallest] = a[smallest], a[i]",
+       "    return a",
+       "",
+       "def sort_b(a, n):",
+       "    if n < 2:",
+       "        return a",
+       "    mid = n // 2",
+       "    left = sort_b(a[:mid], mid)",
+       "    right = sort_b(a[mid:], n - mid)",
+       "    out = make_list()",
+       "    i = j = 0",
+       "    while i < len(left) and j < len(right):",
+       "        if left[i] <= right[j]:",
+       "            out.append(left[i])",
+       "            i += 1",
+       "        else:",
+       "            out.append(right[j])",
+       "            j += 1",
+       "    return out + left[i:] + right[j:]"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how do the steps of version A grow?",
+     "choices": [
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Selection sort scans everything not yet sorted to find the smallest, once for every position. That is O(n²). Measured: n = 32 took 1,183 steps, n = 256 took 67,373 (×57 for ×8 the input)."
+    },
+    {
+     "id": "sf-d-0157b",
+     "context": {
+      "kind": "code",
+      "title": "Sorts a list into increasing order. Input: a is a list of the n whole numbers 0, 1, …, n − 1 in a scrambled order. Two versions give the same answer:",
+      "lines": [
+       "def sort_a(a, n):",
+       "    for i in range(n - 1):",
+       "        smallest = i",
+       "        for j in range(i + 1, n):",
+       "            if a[j] < a[smallest]:",
+       "                smallest = j",
+       "        a[i], a[smallest] = a[smallest], a[i]",
+       "    return a",
+       "",
+       "def sort_b(a, n):",
+       "    if n < 2:",
+       "        return a",
+       "    mid = n // 2",
+       "    left = sort_b(a[:mid], mid)",
+       "    right = sort_b(a[mid:], n - mid)",
+       "    out = make_list()",
+       "    i = j = 0",
+       "    while i < len(left) and j < len(right):",
+       "        if left[i] <= right[j]:",
+       "            out.append(left[i])",
+       "            i += 1",
+       "        else:",
+       "            out.append(right[j])",
+       "            j += 1",
+       "    return out + left[i:] + right[j:]"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how do the steps of version B grow?",
+     "choices": [
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Merge sort halves the list until the pieces are single items (log n levels), then merges each level in n steps. That is O(n log n). Measured: n = 64 took 3,035 steps, n = 1,024 took 77,433 (×26 for ×16 the input).",
+     "moral": "Splitting the work in half, again and again, beats scanning everything for every item."
+    }
+   ],
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "sorting"
+   ],
+   "capstone": false,
+   "pool": "sorting",
+   "date": "2027-04-28",
+   "level": 3,
+   "serial": 157,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0158",
+   "parts": [
+    {
+     "id": "sf-d-0158a",
+     "context": {
+      "kind": "code",
+      "title": "Binary search on the sorted list a = [3, 6, 9, 12, 21, 24, 27, 30, 33, 36, 42, 48, 51, 57, 60]:",
+      "lines": [
+       "def binary_search(a, want):",
+       "    lo, hi = 0, len(a)",
+       "    loops = 0",
+       "    while lo < hi:",
+       "        loops += 1",
+       "        mid = (lo + hi) // 2",
+       "        if a[mid] == want:",
+       "            return loops",
+       "        if a[mid] < want:",
+       "            lo = mid + 1",
+       "        else:",
+       "            hi = mid",
+       "    return loops"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Trace",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "How many times does the while loop run for binary_search(a, 42)?",
+     "choices": [
+      {
+       "label": "1"
+      },
+      {
+       "label": "15"
+      },
+      {
+       "label": "11"
+      },
+      {
+       "label": "4"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Each pass looks at the middle of what is left and throws away the half that can't hold 42. Running it, the loop runs 4 times. Walking from the front would have taken 11."
+    },
+    {
+     "id": "sf-d-0158b",
+     "context": {
+      "kind": "code",
+      "title": "Binary search on the sorted list a = [3, 6, 9, 12, 21, 24, 27, 30, 33, 36, 42, 48, 51, 57, 60]:",
+      "lines": [
+       "def binary_search(a, want):",
+       "    lo, hi = 0, len(a)",
+       "    loops = 0",
+       "    while lo < hi:",
+       "        loops += 1",
+       "        mid = (lo + hi) // 2",
+       "        if a[mid] == want:",
+       "            return loops",
+       "        if a[mid] < want:",
+       "            lo = mid + 1",
+       "        else:",
+       "            hi = mid",
+       "    return loops"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Trace",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "How many times does the while loop run for binary_search(a, 25)?",
+     "choices": [
+      {
+       "label": "4"
+      },
+      {
+       "label": "15"
+      },
+      {
+       "label": "1"
+      },
+      {
+       "label": "8"
+      }
+     ],
+     "answer": 0,
+     "explanation": "25 isn't in the list, so the search halves the range until nothing is left. Running it, the loop runs 4 times: about log₂ 15, not 15.",
+     "moral": "Binary search halves what is left each time: 15 items take at most 4 looks."
+    }
+   ],
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "sorting"
+   ],
+   "capstone": false,
+   "pool": "sorting",
+   "date": "2027-04-29",
+   "level": 4,
+   "serial": 158,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0159",
+   "parts": [
+    {
+     "id": "sf-d-0159a",
+     "context": {
+      "kind": "code",
+      "title": "Finds the three largest numbers, smallest first. Input: a is a list of the n whole numbers 0, 1, …, n − 1 in a scrambled order. Two versions give the same answer:",
+      "lines": [
+       "def top3_a(a, n):",
+       "    return sorted(a)[-3:]",
+       "",
+       "def top3_b(a, n):",
+       "    best = make_list([-1, -1, -1])",
+       "    for x in a:",
+       "        if x > best[0]:",
+       "            best[0] = x",
+       "            best.sort()",
+       "    return best"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how do the steps of version A grow?",
+     "choices": [
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "It sorts the whole list to keep three items. That is O(n log n). Measured: n = 64 took 374 steps, n = 1,024 took 9,967 (×27 for ×16 the input)."
+    },
+    {
+     "id": "sf-d-0159b",
+     "context": {
+      "kind": "code",
+      "title": "Finds the three largest numbers, smallest first. Input: a is a list of the n whole numbers 0, 1, …, n − 1 in a scrambled order. Two versions give the same answer:",
+      "lines": [
+       "def top3_a(a, n):",
+       "    return sorted(a)[-3:]",
+       "",
+       "def top3_b(a, n):",
+       "    best = make_list([-1, -1, -1])",
+       "    for x in a:",
+       "        if x > best[0]:",
+       "            best[0] = x",
+       "            best.sort()",
+       "    return best"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Versus",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "For a very large n, which version takes fewer steps?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      },
+      {
+       "label": "About the same"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Version B grows as O(n) and version A as O(n log n), so for large n version B wins, by more and more. Measured at n = 256: version A took 1,985 steps and version B took 829.",
+     "moral": "Don't sort everything when you need only a few."
+    }
+   ],
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "sorting"
+   ],
+   "capstone": false,
+   "pool": "sorting",
+   "date": "2027-04-30",
+   "level": 5,
+   "serial": 159,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0160",
+   "parts": [
+    {
+     "id": "sf-d-0160a",
+     "context": {
+      "kind": "code",
+      "title": "Sorts a list into increasing order. Input: a is a list of the n whole numbers 0, 1, …, n − 1 in a scrambled order. Two versions give the same answer:",
+      "lines": [
+       "def sort_a(a, n):",
+       "    for i in range(1, n):",
+       "        x = a[i]",
+       "        j = i - 1",
+       "        while j >= 0 and a[j] > x:",
+       "            a[j + 1] = a[j]",
+       "            j -= 1",
+       "        a[j + 1] = x",
+       "    return a",
+       "",
+       "def sort_b(a, n):",
+       "    return sorted(a)"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how do the steps of version B grow?",
+     "choices": [
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Python's sorted() (Timsort, a cousin of merge sort) makes about n log n comparisons; here each comparison is counted as a step. That is O(n log n). Measured: n = 64 took 371 steps, n = 1,024 took 9,964 (×27 for ×16 the input)."
+    },
+    {
+     "id": "sf-d-0160b",
+     "context": {
+      "kind": "code",
+      "title": "Sorts a list into increasing order. Input: a is a list of the n whole numbers 0, 1, …, n − 1 in a scrambled order. Two versions give the same answer:",
+      "lines": [
+       "def sort_a(a, n):",
+       "    for i in range(1, n):",
+       "        x = a[i]",
+       "        j = i - 1",
+       "        while j >= 0 and a[j] > x:",
+       "            a[j + 1] = a[j]",
+       "            j -= 1",
+       "        a[j + 1] = x",
+       "    return a",
+       "",
+       "def sort_b(a, n):",
+       "    return sorted(a)"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Memory",
+     "kind": "curve",
+     "lens": "memory",
+     "prompt": "As n grows, how does the extra memory version B holds grow, not counting its input?",
+     "choices": [
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "sorted() builds a new list of all n items. That is O(n). Measured: n = 1,000 took 11,952 bytes, n = 16,000 took 191,960 (×16 for ×16 the input).",
+     "moral": "Use the built-in sort: it is the n log n you would otherwise have to write."
+    }
+   ],
+   "difficulty": 6.4,
+   "difficultyInputs": {
+    "level": 6,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "sorting"
+   ],
+   "capstone": false,
+   "pool": "sorting",
+   "date": "2027-05-01",
+   "level": 6,
+   "serial": 160,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0161",
+   "parts": [
+    {
+     "id": "sf-d-0161a",
+     "context": {
+      "kind": "code",
+      "title": "Counts how many of the n numbers 0, 2, 4, … are in the list. Input: a is a list of the n whole numbers 0, 1, …, n − 1 in a scrambled order. Two versions give the same answer:",
+      "lines": [
+       "def found_a(a, n):",
+       "    c = 0",
+       "    for i in range(n):",
+       "        if 2 * i in a:",
+       "            c += 1",
+       "    return c",
+       "",
+       "def found_b(a, n):",
+       "    s = sorted(a)",
+       "    c = 0",
+       "    for i in range(n):",
+       "        want = 2 * i",
+       "        lo, hi = 0, n",
+       "        while lo < hi:",
+       "            mid = (lo + hi) // 2",
+       "            if s[mid] < want:",
+       "                lo = mid + 1",
+       "            else:",
+       "                hi = mid",
+       "        if lo < n and s[lo] == want:",
+       "            c += 1",
+       "    return c"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how do the steps of version A grow?",
+     "choices": [
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "“in” on an unsorted list walks it from the front, once for each of n numbers. That is O(n²). Measured: n = 32 took 883 steps, n = 256 took 50,596 (×57 for ×8 the input)."
+    },
+    {
+     "id": "sf-d-0161b",
+     "context": {
+      "kind": "code",
+      "title": "Counts how many of the n numbers 0, 2, 4, … are in the list. Input: a is a list of the n whole numbers 0, 1, …, n − 1 in a scrambled order. Two versions give the same answer:",
+      "lines": [
+       "def found_a(a, n):",
+       "    c = 0",
+       "    for i in range(n):",
+       "        if 2 * i in a:",
+       "            c += 1",
+       "    return c",
+       "",
+       "def found_b(a, n):",
+       "    s = sorted(a)",
+       "    c = 0",
+       "    for i in range(n):",
+       "        want = 2 * i",
+       "        lo, hi = 0, n",
+       "        while lo < hi:",
+       "            mid = (lo + hi) // 2",
+       "            if s[mid] < want:",
+       "                lo = mid + 1",
+       "            else:",
+       "                hi = mid",
+       "        if lo < n and s[lo] == want:",
+       "            c += 1",
+       "    return c"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how do the steps of version B grow?",
+     "choices": [
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Sorting once costs n log n; after that, each binary search halves the list: log n steps, n times. That is O(n log n). Measured: n = 64 took 2,266 steps, n = 1,024 took 56,563 (×25 for ×16 the input)."
+    },
+    {
+     "id": "sf-d-0161c",
+     "context": {
+      "kind": "code",
+      "title": "Counts how many of the n numbers 0, 2, 4, … are in the list. Input: a is a list of the n whole numbers 0, 1, …, n − 1 in a scrambled order. Two versions give the same answer:",
+      "lines": [
+       "def found_a(a, n):",
+       "    c = 0",
+       "    for i in range(n):",
+       "        if 2 * i in a:",
+       "            c += 1",
+       "    return c",
+       "",
+       "def found_b(a, n):",
+       "    s = sorted(a)",
+       "    c = 0",
+       "    for i in range(n):",
+       "        want = 2 * i",
+       "        lo, hi = 0, n",
+       "        while lo < hi:",
+       "            mid = (lo + hi) // 2",
+       "            if s[mid] < want:",
+       "                lo = mid + 1",
+       "            else:",
+       "                hi = mid",
+       "        if lo < n and s[lo] == want:",
+       "            c += 1",
+       "    return c"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Versus",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "For a very large n, which version takes fewer steps?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      },
+      {
+       "label": "About the same"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Version B grows as O(n log n) and version A as O(n²), so for large n version B wins, by more and more. Measured at n = 256: version A took 50,596 steps and version B took 11,589.",
+     "moral": "Sort once, search many times."
+    }
+   ],
+   "difficulty": 8.4,
+   "difficultyInputs": {
+    "level": 8,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 3,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "sorting"
+   ],
+   "capstone": true,
+   "pool": "sorting",
+   "date": "2027-05-02",
+   "level": "capstone",
+   "serial": 161,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0162",
+   "parts": [
+    {
+     "id": "sf-d-0162a",
+     "context": {
+      "kind": "code",
+      "title": "Insertion sort, run on the list [17, 2, 6, 15, 13]:",
+      "lines": [
+       "def insertion_sort(a):",
+       "    for i in range(1, len(a)):",
+       "        x = a[i]",
+       "        j = i - 1",
+       "        while j >= 0 and a[j] > x:",
+       "            a[j + 1] = a[j]",
+       "            j -= 1",
+       "        a[j + 1] = x",
+       "    return a"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Trace",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "What is the list after the first pass of the outer loop?",
+     "choices": [
+      {
+       "label": "[2, 6, 13, 15, 17]"
+      },
+      {
+       "label": "[2, 17, 6, 15, 13]"
+      },
+      {
+       "label": "[2, 6, 17, 15, 13]"
+      },
+      {
+       "label": "[17, 2, 6, 15, 13]"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Each pass takes the next item and slides it left into place among the items before it, which are already in order. Run on [17, 2, 6, 15, 13], one pass gives [2, 17, 6, 15, 13]. Sorted would be [2, 6, 13, 15, 17]."
+    },
+    {
+     "id": "sf-d-0162b",
+     "context": {
+      "kind": "code",
+      "title": "Insertion sort, run on the list [17, 2, 6, 15, 13]:",
+      "lines": [
+       "def insertion_sort(a):",
+       "    for i in range(1, len(a)):",
+       "        x = a[i]",
+       "        j = i - 1",
+       "        while j >= 0 and a[j] > x:",
+       "            a[j + 1] = a[j]",
+       "            j -= 1",
+       "        a[j + 1] = x",
+       "    return a"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Trace",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "What is the list after two passes of the outer loop?",
+     "choices": [
+      {
+       "label": "[2, 6, 13, 15, 17]"
+      },
+      {
+       "label": "[17, 2, 6, 15, 13]"
+      },
+      {
+       "label": "[2, 17, 6, 15, 13]"
+      },
+      {
+       "label": "[2, 6, 17, 15, 13]"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Each pass takes the next item and slides it left into place among the items before it, which are already in order. Run on [17, 2, 6, 15, 13], two passes give [2, 6, 17, 15, 13]. Sorted would be [2, 6, 13, 15, 17].",
+     "moral": "Insertion sort grows a sorted part at the front, one item per pass."
+    }
+   ],
+   "difficulty": 1.3,
+   "difficultyInputs": {
+    "level": 1,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "sorting"
+   ],
+   "capstone": false,
+   "pool": "sorting",
+   "date": "2027-05-03",
+   "level": 1,
+   "serial": 162,
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-d-0163",
+   "parts": [
+    {
+     "id": "sf-d-0163a",
+     "context": {
+      "kind": "code",
+      "title": "Sorts a list that happens to be in order already. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
+      "lines": [
+       "def sort_a(a, n):",
+       "    for i in range(n - 1):",
+       "        for j in range(n - 1 - i):",
+       "            if a[j] > a[j + 1]:",
+       "                a[j], a[j + 1] = a[j + 1], a[j]",
+       "    return a",
+       "",
+       "def sort_b(a, n):",
+       "    for i in range(n - 1):",
+       "        swapped = False",
+       "        for j in range(n - 1 - i):",
+       "            if a[j] > a[j + 1]:",
+       "                a[j], a[j + 1] = a[j + 1], a[j]",
+       "                swapped = True",
+       "        if not swapped:",
+       "            return a",
+       "    return a"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how do the steps of version A grow?",
+     "choices": [
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "It makes every pass, comparing neighbors each time, even when nothing moves. That is O(n²). Measured: n = 32 took 1,057 steps, n = 256 took 65,793 (×62 for ×8 the input)."
+    },
+    {
+     "id": "sf-d-0163b",
+     "context": {
+      "kind": "code",
+      "title": "Sorts a list that happens to be in order already. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
+      "lines": [
+       "def sort_a(a, n):",
+       "    for i in range(n - 1):",
+       "        for j in range(n - 1 - i):",
+       "            if a[j] > a[j + 1]:",
+       "                a[j], a[j + 1] = a[j + 1], a[j]",
+       "    return a",
+       "",
+       "def sort_b(a, n):",
+       "    for i in range(n - 1):",
+       "        swapped = False",
+       "        for j in range(n - 1 - i):",
+       "            if a[j] > a[j + 1]:",
+       "                a[j], a[j + 1] = a[j + 1], a[j]",
+       "                swapped = True",
+       "        if not swapped:",
+       "            return a",
+       "    return a"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how do the steps of version B grow?",
+     "choices": [
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "One pass with no swaps proves the list is in order, so it stops after a single pass. That is O(n). Measured: n = 64 took 132 steps, n = 1,024 took 2,052 (×16 for ×16 the input).",
+     "moral": "Stop as soon as you know you are done."
+    }
+   ],
+   "difficulty": 2.3,
+   "difficultyInputs": {
+    "level": 2,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "sorting"
+   ],
+   "capstone": false,
+   "pool": "sorting",
+   "date": "2027-05-04",
+   "level": 2,
+   "serial": 163,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0164",
+   "parts": [
+    {
+     "id": "sf-d-0164a",
+     "context": {
+      "kind": "code",
+      "title": "Finds the middle value: the one with exactly n // 2 values below it. Input: a is a list of the n whole numbers 0, 1, …, n − 1 in a scrambled order. Two versions give the same answer:",
+      "lines": [
+       "def middle_a(a, n):",
+       "    return sorted(a)[n // 2]",
+       "",
+       "def middle_b(a, n):",
+       "    for x in a:",
+       "        smaller = 0",
+       "        for y in a:",
+       "            if y < x:",
+       "                smaller += 1",
+       "        if smaller == n // 2:",
+       "            return x"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how do the steps of version B grow?",
+     "choices": [
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "For each candidate it counts every smaller value: a loop inside a loop, until it hits the middle one. That is O(n²). Measured: n = 32 took 2,343 steps, n = 256 took 83,273 (×36 for ×8 the input)."
+    },
+    {
+     "id": "sf-d-0164b",
+     "context": {
+      "kind": "code",
+      "title": "Finds the middle value: the one with exactly n // 2 values below it. Input: a is a list of the n whole numbers 0, 1, …, n − 1 in a scrambled order. Two versions give the same answer:",
+      "lines": [
+       "def middle_a(a, n):",
+       "    return sorted(a)[n // 2]",
+       "",
+       "def middle_b(a, n):",
+       "    for x in a:",
+       "        smaller = 0",
+       "        for y in a:",
+       "            if y < x:",
+       "                smaller += 1",
+       "        if smaller == n // 2:",
+       "            return x"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Versus",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "For a very large n, which version takes fewer steps?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      },
+      {
+       "label": "About the same"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Version A grows as O(n log n) and version B as O(n²), so for large n version A wins, by more and more. Measured at n = 256: version A took 1,982 steps and version B took 83,273.",
+     "moral": "Counting against every item is a loop inside a loop; sorting first is cheaper."
+    }
+   ],
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "sorting"
+   ],
+   "capstone": false,
+   "pool": "sorting",
+   "date": "2027-05-05",
+   "level": 3,
+   "serial": 164,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0165",
+   "parts": [
+    {
+     "id": "sf-d-0165a",
+     "context": {
+      "kind": "code",
+      "title": "Bubble sort, run on the list [11, 20, 4, 17, 5]:",
+      "lines": [
+       "def bubble_sort(a):",
+       "    n = len(a)",
+       "    for i in range(n - 1):",
+       "        for j in range(n - 1 - i):",
+       "            if a[j] > a[j + 1]:",
+       "                a[j], a[j + 1] = a[j + 1], a[j]",
+       "    return a"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Trace",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "What is the list after the first pass of the outer loop?",
+     "choices": [
+      {
+       "label": "[11, 20, 4, 17, 5]"
+      },
+      {
+       "label": "[4, 5, 11, 17, 20]"
+      },
+      {
+       "label": "[11, 4, 17, 5, 20]"
+      },
+      {
+       "label": "[4, 20, 11, 17, 5]"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Each pass compares neighbors left to right and swaps any out of order, so the largest remaining item ends up at the end. Run on [11, 20, 4, 17, 5], one pass gives [11, 4, 17, 5, 20]. Sorted would be [4, 5, 11, 17, 20]."
+    },
+    {
+     "id": "sf-d-0165b",
+     "context": {
+      "kind": "code",
+      "title": "Bubble sort, run on the list [11, 20, 4, 17, 5]:",
+      "lines": [
+       "def bubble_sort(a):",
+       "    n = len(a)",
+       "    for i in range(n - 1):",
+       "        for j in range(n - 1 - i):",
+       "            if a[j] > a[j + 1]:",
+       "                a[j], a[j + 1] = a[j + 1], a[j]",
+       "    return a"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Trace",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "What is the list after two passes of the outer loop?",
+     "choices": [
+      {
+       "label": "[4, 5, 11, 17, 20]"
+      },
+      {
+       "label": "[11, 4, 17, 5, 20]"
+      },
+      {
+       "label": "[11, 20, 4, 17, 5]"
+      },
+      {
+       "label": "[4, 11, 5, 17, 20]"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Each pass compares neighbors left to right and swaps any out of order, so the largest remaining item ends up at the end. Run on [11, 20, 4, 17, 5], two passes give [4, 11, 5, 17, 20]. Sorted would be [4, 5, 11, 17, 20].",
+     "moral": "Bubble sort fixes one position per pass, from the back."
+    }
+   ],
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "sorting"
+   ],
+   "capstone": false,
+   "pool": "sorting",
+   "date": "2027-05-06",
+   "level": 4,
+   "serial": 165,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0166",
+   "parts": [
+    {
+     "id": "sf-d-0166a",
+     "context": {
+      "kind": "code",
+      "title": "Sorts a list into increasing order. Input: a is a list of the n whole numbers 0, 1, …, n − 1 in a scrambled order. Two versions give the same answer:",
+      "lines": [
+       "def sort_a(a, n):",
+       "    for i in range(n - 1):",
+       "        smallest = i",
+       "        for j in range(i + 1, n):",
+       "            if a[j] < a[smallest]:",
+       "                smallest = j",
+       "        a[i], a[smallest] = a[smallest], a[i]",
+       "    return a",
+       "",
+       "def sort_b(a, n):",
+       "    if n < 2:",
+       "        return a",
+       "    mid = n // 2",
+       "    left = sort_b(a[:mid], mid)",
+       "    right = sort_b(a[mid:], n - mid)",
+       "    out = make_list()",
+       "    i = j = 0",
+       "    while i < len(left) and j < len(right):",
+       "        if left[i] <= right[j]:",
+       "            out.append(left[i])",
+       "            i += 1",
+       "        else:",
+       "            out.append(right[j])",
+       "            j += 1",
+       "    return out + left[i:] + right[j:]"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Versus",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "For a very large n, which version takes fewer steps?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      },
+      {
+       "label": "About the same"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Version B grows as O(n log n) and version A as O(n²), so for large n version B wins, by more and more. Measured at n = 256: version A took 67,373 steps and version B took 15,775."
+    },
+    {
+     "id": "sf-d-0166b",
+     "context": {
+      "kind": "code",
+      "title": "Sorts a list into increasing order. Input: a is a list of the n whole numbers 0, 1, …, n − 1 in a scrambled order. Two versions give the same answer:",
+      "lines": [
+       "def sort_a(a, n):",
+       "    for i in range(n - 1):",
+       "        smallest = i",
+       "        for j in range(i + 1, n):",
+       "            if a[j] < a[smallest]:",
+       "                smallest = j",
+       "        a[i], a[smallest] = a[smallest], a[i]",
+       "    return a",
+       "",
+       "def sort_b(a, n):",
+       "    if n < 2:",
+       "        return a",
+       "    mid = n // 2",
+       "    left = sort_b(a[:mid], mid)",
+       "    right = sort_b(a[mid:], n - mid)",
+       "    out = make_list()",
+       "    i = j = 0",
+       "    while i < len(left) and j < len(right):",
+       "        if left[i] <= right[j]:",
+       "            out.append(left[i])",
+       "            i += 1",
+       "        else:",
+       "            out.append(right[j])",
+       "            j += 1",
+       "    return out + left[i:] + right[j:]"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Memory",
+     "kind": "curve",
+     "lens": "memory",
+     "prompt": "As n grows, how does the extra memory version B holds grow, not counting its input?",
+     "choices": [
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 2,
+     "explanation": "The halves and the merged lists are new lists, about n items at a time. That is O(n). Measured: n = 1,000 took 35,752 bytes, n = 16,000 took 521,680 (×15 for ×16 the input).",
+     "moral": "Splitting the work in half, again and again, beats scanning everything for every item."
+    }
+   ],
+   "difficulty": 5.4,
+   "difficultyInputs": {
+    "level": 5,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "sorting"
+   ],
+   "capstone": false,
+   "pool": "sorting",
+   "date": "2027-05-07",
+   "level": 5,
+   "serial": 166,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0167",
+   "parts": [
+    {
+     "id": "sf-d-0167a",
+     "context": {
+      "kind": "code",
+      "title": "Sorts a list into increasing order. Input: a is a list of the n whole numbers 0, 1, …, n − 1 in a scrambled order. Two versions give the same answer:",
+      "lines": [
+       "def sort_a(a, n):",
+       "    for i in range(1, n):",
+       "        x = a[i]",
+       "        j = i - 1",
+       "        while j >= 0 and a[j] > x:",
+       "            a[j + 1] = a[j]",
+       "            j -= 1",
+       "        a[j + 1] = x",
+       "    return a",
+       "",
+       "def sort_b(a, n):",
+       "    return sorted(a)"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how do the steps of version A grow?",
+     "choices": [
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "n^3",
+       "label": "O(n³)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      },
+      {
+       "cls": "n^2",
+       "label": "O(n²)"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Insertion sort slides each item left past every larger one; in a scrambled list that is about half of those before it. That is O(n²). Measured: n = 32 took 908 steps, n = 256 took 52,338 (×58 for ×8 the input)."
+    },
+    {
+     "id": "sf-d-0167b",
+     "context": {
+      "kind": "code",
+      "title": "Sorts a list into increasing order. Input: a is a list of the n whole numbers 0, 1, …, n − 1 in a scrambled order. Two versions give the same answer:",
+      "lines": [
+       "def sort_a(a, n):",
+       "    for i in range(1, n):",
+       "        x = a[i]",
+       "        j = i - 1",
+       "        while j >= 0 and a[j] > x:",
+       "            a[j + 1] = a[j]",
+       "            j -= 1",
+       "        a[j + 1] = x",
+       "    return a",
+       "",
+       "def sort_b(a, n):",
+       "    return sorted(a)"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Versus",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "For a very large n, which version takes fewer steps?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      },
+      {
+       "label": "About the same"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Version B grows as O(n log n) and version A as O(n²), so for large n version B wins, by more and more. Measured at n = 256: version A took 52,338 steps and version B took 1,982.",
+     "moral": "Use the built-in sort: it is the n log n you would otherwise have to write."
+    }
+   ],
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "lenses": 1,
+    "parallel": 0,
+    "questions": 2,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "sorting"
+   ],
+   "capstone": false,
+   "pool": "sorting",
+   "date": "2027-05-08",
+   "level": 6,
+   "serial": 167,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0168",
+   "parts": [
+    {
+     "id": "sf-d-0168a",
+     "context": {
+      "kind": "code",
+      "title": "Finds the three largest numbers, smallest first. Input: a is a list of the n whole numbers 0, 1, …, n − 1 in a scrambled order. Two versions give the same answer:",
+      "lines": [
+       "def top3_a(a, n):",
+       "    return sorted(a)[-3:]",
+       "",
+       "def top3_b(a, n):",
+       "    best = make_list([-1, -1, -1])",
+       "    for x in a:",
+       "        if x > best[0]:",
+       "            best[0] = x",
+       "            best.sort()",
+       "    return best"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Big-O",
+     "kind": "curve",
+     "lens": "compute",
+     "prompt": "As n grows, how do the steps of version B grow?",
+     "choices": [
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "One pass, keeping only the best three so far; sorting three items is a few steps. That is O(n). Measured: n = 64 took 281 steps, n = 1,024 took 3,183 (×11 for ×16 the input)."
+    },
+    {
+     "id": "sf-d-0168b",
+     "context": {
+      "kind": "code",
+      "title": "Finds the three largest numbers, smallest first. Input: a is a list of the n whole numbers 0, 1, …, n − 1 in a scrambled order. Two versions give the same answer:",
+      "lines": [
+       "def top3_a(a, n):",
+       "    return sorted(a)[-3:]",
+       "",
+       "def top3_b(a, n):",
+       "    best = make_list([-1, -1, -1])",
+       "    for x in a:",
+       "        if x > best[0]:",
+       "            best[0] = x",
+       "            best.sort()",
+       "    return best"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Memory",
+     "kind": "curve",
+     "lens": "memory",
+     "prompt": "As n grows, how does the extra memory version A holds grow, not counting its input?",
+     "choices": [
+      {
+       "cls": "log n",
+       "label": "O(log n)"
+      },
+      {
+       "cls": "n",
+       "label": "O(n)"
+      },
+      {
+       "cls": "1",
+       "label": "O(1)"
+      },
+      {
+       "cls": "n log n",
+       "label": "O(n log n)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "A sorted copy of all n items. That is O(n). Measured: n = 1,000 took 11,952 bytes, n = 16,000 took 191,960 (×16 for ×16 the input)."
+    },
+    {
+     "id": "sf-d-0168c",
+     "context": {
+      "kind": "code",
+      "title": "Finds the three largest numbers, smallest first. Input: a is a list of the n whole numbers 0, 1, …, n − 1 in a scrambled order. Two versions give the same answer:",
+      "lines": [
+       "def top3_a(a, n):",
+       "    return sorted(a)[-3:]",
+       "",
+       "def top3_b(a, n):",
+       "    best = make_list([-1, -1, -1])",
+       "    for x in a:",
+       "        if x > best[0]:",
+       "            best[0] = x",
+       "            best.sort()",
+       "    return best"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Small n",
+     "kind": "number",
+     "lens": "compute",
+     "prompt": "At n = 4, which version takes fewer steps?",
+     "choices": [
+      {
+       "label": "Version A"
+      },
+      {
+       "label": "Version B"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Measured at n = 4: version A took 16 steps and version B took 37. Growth is not the whole story: version A has less work to start with, so it wins while n is small, even though it loses for large n.",
+     "moral": "Don't sort everything when you need only a few."
+    }
+   ],
+   "difficulty": 8.5,
+   "difficultyInputs": {
+    "level": 8,
+    "lenses": 2,
+    "parallel": 0,
+    "questions": 3,
+    "nesting": 0,
+    "hidden": 0
+   },
+   "concepts": [
+    "sorting"
+   ],
+   "capstone": true,
+   "pool": "sorting",
+   "date": "2027-05-09",
+   "level": "capstone",
+   "serial": 168,
+   "puzzleVersion": 1
   }
  ],
  "unlimited": [
@@ -24183,6 +25894,2202 @@ window.SCALEFABLES_BANK = {
    "difficulty": 3,
    "serial": 142,
    "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-0143",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Selection sort, run on the list [5, 14, 4, 10, 2]:",
+    "lines": [
+     "def selection_sort(a):",
+     "    n = len(a)",
+     "    for i in range(n - 1):",
+     "        smallest = i",
+     "        for j in range(i + 1, n):",
+     "            if a[j] < a[smallest]:",
+     "                smallest = j",
+     "        a[i], a[smallest] = a[smallest], a[i]",
+     "    return a"
+    ]
+   },
+   "label": "Trace",
+   "kind": "number",
+   "lens": "compute",
+   "prompt": "What is the list after the first pass of the outer loop?",
+   "choices": [
+    {
+     "label": "[2, 4, 5, 10, 14]"
+    },
+    {
+     "label": "[5, 14, 4, 10, 2]"
+    },
+    {
+     "label": "[2, 14, 4, 10, 5]"
+    },
+    {
+     "label": "[5, 4, 10, 2, 14]"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Each pass finds the smallest of the items not yet placed and swaps it into the next position. Run on [5, 14, 4, 10, 2], one pass gives [2, 14, 4, 10, 5]. Sorted would be [2, 4, 5, 10, 14].",
+   "moral": "Selection sort fixes one position per pass, from the front.",
+   "difficulty": 1,
+   "serial": 143,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0144",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Selection sort, run on the list [5, 14, 4, 10, 2]:",
+    "lines": [
+     "def selection_sort(a):",
+     "    n = len(a)",
+     "    for i in range(n - 1):",
+     "        smallest = i",
+     "        for j in range(i + 1, n):",
+     "            if a[j] < a[smallest]:",
+     "                smallest = j",
+     "        a[i], a[smallest] = a[smallest], a[i]",
+     "    return a"
+    ]
+   },
+   "label": "Trace",
+   "kind": "number",
+   "lens": "compute",
+   "prompt": "What is the list after two passes of the outer loop?",
+   "choices": [
+    {
+     "label": "[2, 4, 14, 10, 5]"
+    },
+    {
+     "label": "[4, 5, 2, 10, 14]"
+    },
+    {
+     "label": "[5, 14, 4, 10, 2]"
+    },
+    {
+     "label": "[2, 4, 5, 10, 14]"
+    }
+   ],
+   "answer": 0,
+   "explanation": "Each pass finds the smallest of the items not yet placed and swaps it into the next position. Run on [5, 14, 4, 10, 2], two passes give [2, 4, 14, 10, 5]. Sorted would be [2, 4, 5, 10, 14].",
+   "moral": "Selection sort fixes one position per pass, from the front.",
+   "difficulty": 1,
+   "serial": 144,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0145",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Selection sort, run on the list [11, 19, 8, 17, 6]:",
+    "lines": [
+     "def selection_sort(a):",
+     "    n = len(a)",
+     "    for i in range(n - 1):",
+     "        smallest = i",
+     "        for j in range(i + 1, n):",
+     "            if a[j] < a[smallest]:",
+     "                smallest = j",
+     "        a[i], a[smallest] = a[smallest], a[i]",
+     "    return a"
+    ]
+   },
+   "label": "Trace",
+   "kind": "number",
+   "lens": "compute",
+   "prompt": "What is the list after the first pass of the outer loop?",
+   "choices": [
+    {
+     "label": "[11, 8, 17, 6, 19]"
+    },
+    {
+     "label": "[11, 19, 8, 17, 6]"
+    },
+    {
+     "label": "[6, 19, 8, 17, 11]"
+    },
+    {
+     "label": "[6, 8, 11, 17, 19]"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Each pass finds the smallest of the items not yet placed and swaps it into the next position. Run on [11, 19, 8, 17, 6], one pass gives [6, 19, 8, 17, 11]. Sorted would be [6, 8, 11, 17, 19].",
+   "moral": "Selection sort fixes one position per pass, from the front.",
+   "difficulty": 1,
+   "serial": 145,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0146",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Selection sort, run on the list [11, 19, 8, 17, 6]:",
+    "lines": [
+     "def selection_sort(a):",
+     "    n = len(a)",
+     "    for i in range(n - 1):",
+     "        smallest = i",
+     "        for j in range(i + 1, n):",
+     "            if a[j] < a[smallest]:",
+     "                smallest = j",
+     "        a[i], a[smallest] = a[smallest], a[i]",
+     "    return a"
+    ]
+   },
+   "label": "Trace",
+   "kind": "number",
+   "lens": "compute",
+   "prompt": "What is the list after two passes of the outer loop?",
+   "choices": [
+    {
+     "label": "[6, 8, 19, 17, 11]"
+    },
+    {
+     "label": "[6, 8, 11, 17, 19]"
+    },
+    {
+     "label": "[8, 11, 6, 17, 19]"
+    },
+    {
+     "label": "[11, 19, 8, 17, 6]"
+    }
+   ],
+   "answer": 0,
+   "explanation": "Each pass finds the smallest of the items not yet placed and swaps it into the next position. Run on [11, 19, 8, 17, 6], two passes give [6, 8, 19, 17, 11]. Sorted would be [6, 8, 11, 17, 19].",
+   "moral": "Selection sort fixes one position per pass, from the front.",
+   "difficulty": 1,
+   "serial": 146,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0147",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Selection sort, run on the list [14, 20, 10, 16, 17]:",
+    "lines": [
+     "def selection_sort(a):",
+     "    n = len(a)",
+     "    for i in range(n - 1):",
+     "        smallest = i",
+     "        for j in range(i + 1, n):",
+     "            if a[j] < a[smallest]:",
+     "                smallest = j",
+     "        a[i], a[smallest] = a[smallest], a[i]",
+     "    return a"
+    ]
+   },
+   "label": "Trace",
+   "kind": "number",
+   "lens": "compute",
+   "prompt": "What is the list after the first pass of the outer loop?",
+   "choices": [
+    {
+     "label": "[14, 20, 10, 16, 17]"
+    },
+    {
+     "label": "[10, 20, 14, 16, 17]"
+    },
+    {
+     "label": "[10, 14, 16, 17, 20]"
+    },
+    {
+     "label": "[14, 10, 16, 17, 20]"
+    }
+   ],
+   "answer": 1,
+   "explanation": "Each pass finds the smallest of the items not yet placed and swaps it into the next position. Run on [14, 20, 10, 16, 17], one pass gives [10, 20, 14, 16, 17]. Sorted would be [10, 14, 16, 17, 20].",
+   "moral": "Selection sort fixes one position per pass, from the front.",
+   "difficulty": 1,
+   "serial": 147,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0148",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Selection sort, run on the list [14, 20, 10, 16, 17]:",
+    "lines": [
+     "def selection_sort(a):",
+     "    n = len(a)",
+     "    for i in range(n - 1):",
+     "        smallest = i",
+     "        for j in range(i + 1, n):",
+     "            if a[j] < a[smallest]:",
+     "                smallest = j",
+     "        a[i], a[smallest] = a[smallest], a[i]",
+     "    return a"
+    ]
+   },
+   "label": "Trace",
+   "kind": "number",
+   "lens": "compute",
+   "prompt": "What is the list after two passes of the outer loop?",
+   "choices": [
+    {
+     "label": "[10, 14, 16, 17, 20]"
+    },
+    {
+     "label": "[10, 20, 14, 16, 17]"
+    },
+    {
+     "label": "[10, 14, 20, 16, 17]"
+    },
+    {
+     "label": "[14, 20, 10, 16, 17]"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Each pass finds the smallest of the items not yet placed and swaps it into the next position. Run on [14, 20, 10, 16, 17], two passes give [10, 14, 20, 16, 17]. Sorted would be [10, 14, 16, 17, 20].",
+   "moral": "Selection sort fixes one position per pass, from the front.",
+   "difficulty": 1,
+   "serial": 148,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0149",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Insertion sort, run on the list [20, 13, 7, 3, 9]:",
+    "lines": [
+     "def insertion_sort(a):",
+     "    for i in range(1, len(a)):",
+     "        x = a[i]",
+     "        j = i - 1",
+     "        while j >= 0 and a[j] > x:",
+     "            a[j + 1] = a[j]",
+     "            j -= 1",
+     "        a[j + 1] = x",
+     "    return a"
+    ]
+   },
+   "label": "Trace",
+   "kind": "number",
+   "lens": "compute",
+   "prompt": "What is the list after the first pass of the outer loop?",
+   "choices": [
+    {
+     "label": "[13, 20, 7, 3, 9]"
+    },
+    {
+     "label": "[20, 13, 7, 3, 9]"
+    },
+    {
+     "label": "[3, 13, 7, 20, 9]"
+    },
+    {
+     "label": "[3, 7, 9, 13, 20]"
+    }
+   ],
+   "answer": 0,
+   "explanation": "Each pass takes the next item and slides it left into place among the items before it, which are already in order. Run on [20, 13, 7, 3, 9], one pass gives [13, 20, 7, 3, 9]. Sorted would be [3, 7, 9, 13, 20].",
+   "moral": "Insertion sort grows a sorted part at the front, one item per pass.",
+   "difficulty": 1,
+   "serial": 149,
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-0150",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Insertion sort, run on the list [20, 13, 7, 3, 9]:",
+    "lines": [
+     "def insertion_sort(a):",
+     "    for i in range(1, len(a)):",
+     "        x = a[i]",
+     "        j = i - 1",
+     "        while j >= 0 and a[j] > x:",
+     "            a[j + 1] = a[j]",
+     "            j -= 1",
+     "        a[j + 1] = x",
+     "    return a"
+    ]
+   },
+   "label": "Trace",
+   "kind": "number",
+   "lens": "compute",
+   "prompt": "What is the list after two passes of the outer loop?",
+   "choices": [
+    {
+     "label": "[7, 13, 20, 3, 9]"
+    },
+    {
+     "label": "[3, 7, 9, 13, 20]"
+    },
+    {
+     "label": "[3, 7, 13, 20, 9]"
+    },
+    {
+     "label": "[20, 13, 7, 3, 9]"
+    }
+   ],
+   "answer": 0,
+   "explanation": "Each pass takes the next item and slides it left into place among the items before it, which are already in order. Run on [20, 13, 7, 3, 9], two passes give [7, 13, 20, 3, 9]. Sorted would be [3, 7, 9, 13, 20].",
+   "moral": "Insertion sort grows a sorted part at the front, one item per pass.",
+   "difficulty": 1,
+   "serial": 150,
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-0151",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Insertion sort, run on the list [20, 7, 8, 9, 19]:",
+    "lines": [
+     "def insertion_sort(a):",
+     "    for i in range(1, len(a)):",
+     "        x = a[i]",
+     "        j = i - 1",
+     "        while j >= 0 and a[j] > x:",
+     "            a[j + 1] = a[j]",
+     "            j -= 1",
+     "        a[j + 1] = x",
+     "    return a"
+    ]
+   },
+   "label": "Trace",
+   "kind": "number",
+   "lens": "compute",
+   "prompt": "What is the list after the first pass of the outer loop?",
+   "choices": [
+    {
+     "label": "[7, 8, 9, 19, 20]"
+    },
+    {
+     "label": "[7, 8, 20, 9, 19]"
+    },
+    {
+     "label": "[7, 20, 8, 9, 19]"
+    },
+    {
+     "label": "[20, 7, 8, 9, 19]"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Each pass takes the next item and slides it left into place among the items before it, which are already in order. Run on [20, 7, 8, 9, 19], one pass gives [7, 20, 8, 9, 19]. Sorted would be [7, 8, 9, 19, 20].",
+   "moral": "Insertion sort grows a sorted part at the front, one item per pass.",
+   "difficulty": 1,
+   "serial": 151,
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-0152",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Insertion sort, run on the list [20, 7, 8, 9, 19]:",
+    "lines": [
+     "def insertion_sort(a):",
+     "    for i in range(1, len(a)):",
+     "        x = a[i]",
+     "        j = i - 1",
+     "        while j >= 0 and a[j] > x:",
+     "            a[j + 1] = a[j]",
+     "            j -= 1",
+     "        a[j + 1] = x",
+     "    return a"
+    ]
+   },
+   "label": "Trace",
+   "kind": "number",
+   "lens": "compute",
+   "prompt": "What is the list after two passes of the outer loop?",
+   "choices": [
+    {
+     "label": "[20, 7, 8, 9, 19]"
+    },
+    {
+     "label": "[7, 8, 20, 9, 19]"
+    },
+    {
+     "label": "[7, 20, 8, 9, 19]"
+    },
+    {
+     "label": "[7, 8, 9, 19, 20]"
+    }
+   ],
+   "answer": 1,
+   "explanation": "Each pass takes the next item and slides it left into place among the items before it, which are already in order. Run on [20, 7, 8, 9, 19], two passes give [7, 8, 20, 9, 19]. Sorted would be [7, 8, 9, 19, 20].",
+   "moral": "Insertion sort grows a sorted part at the front, one item per pass.",
+   "difficulty": 1,
+   "serial": 152,
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-0153",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Insertion sort, run on the list [18, 14, 1, 2, 11]:",
+    "lines": [
+     "def insertion_sort(a):",
+     "    for i in range(1, len(a)):",
+     "        x = a[i]",
+     "        j = i - 1",
+     "        while j >= 0 and a[j] > x:",
+     "            a[j + 1] = a[j]",
+     "            j -= 1",
+     "        a[j + 1] = x",
+     "    return a"
+    ]
+   },
+   "label": "Trace",
+   "kind": "number",
+   "lens": "compute",
+   "prompt": "What is the list after the first pass of the outer loop?",
+   "choices": [
+    {
+     "label": "[1, 2, 11, 14, 18]"
+    },
+    {
+     "label": "[1, 14, 18, 2, 11]"
+    },
+    {
+     "label": "[18, 14, 1, 2, 11]"
+    },
+    {
+     "label": "[14, 18, 1, 2, 11]"
+    }
+   ],
+   "answer": 3,
+   "explanation": "Each pass takes the next item and slides it left into place among the items before it, which are already in order. Run on [18, 14, 1, 2, 11], one pass gives [14, 18, 1, 2, 11]. Sorted would be [1, 2, 11, 14, 18].",
+   "moral": "Insertion sort grows a sorted part at the front, one item per pass.",
+   "difficulty": 1,
+   "serial": 153,
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-0154",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Insertion sort, run on the list [18, 14, 1, 2, 11]:",
+    "lines": [
+     "def insertion_sort(a):",
+     "    for i in range(1, len(a)):",
+     "        x = a[i]",
+     "        j = i - 1",
+     "        while j >= 0 and a[j] > x:",
+     "            a[j + 1] = a[j]",
+     "            j -= 1",
+     "        a[j + 1] = x",
+     "    return a"
+    ]
+   },
+   "label": "Trace",
+   "kind": "number",
+   "lens": "compute",
+   "prompt": "What is the list after two passes of the outer loop?",
+   "choices": [
+    {
+     "label": "[1, 2, 11, 14, 18]"
+    },
+    {
+     "label": "[1, 2, 18, 14, 11]"
+    },
+    {
+     "label": "[1, 14, 18, 2, 11]"
+    },
+    {
+     "label": "[18, 14, 1, 2, 11]"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Each pass takes the next item and slides it left into place among the items before it, which are already in order. Run on [18, 14, 1, 2, 11], two passes give [1, 14, 18, 2, 11]. Sorted would be [1, 2, 11, 14, 18].",
+   "moral": "Insertion sort grows a sorted part at the front, one item per pass.",
+   "difficulty": 1,
+   "serial": 154,
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-0155",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Bubble sort, run on the list [14, 15, 8, 9, 7]:",
+    "lines": [
+     "def bubble_sort(a):",
+     "    n = len(a)",
+     "    for i in range(n - 1):",
+     "        for j in range(n - 1 - i):",
+     "            if a[j] > a[j + 1]:",
+     "                a[j], a[j + 1] = a[j + 1], a[j]",
+     "    return a"
+    ]
+   },
+   "label": "Trace",
+   "kind": "number",
+   "lens": "compute",
+   "prompt": "What is the list after the first pass of the outer loop?",
+   "choices": [
+    {
+     "label": "[7, 15, 8, 9, 14]"
+    },
+    {
+     "label": "[14, 8, 9, 7, 15]"
+    },
+    {
+     "label": "[14, 15, 8, 9, 7]"
+    },
+    {
+     "label": "[7, 8, 9, 14, 15]"
+    }
+   ],
+   "answer": 1,
+   "explanation": "Each pass compares neighbors left to right and swaps any out of order, so the largest remaining item ends up at the end. Run on [14, 15, 8, 9, 7], one pass gives [14, 8, 9, 7, 15]. Sorted would be [7, 8, 9, 14, 15].",
+   "moral": "Bubble sort fixes one position per pass, from the back.",
+   "difficulty": 1,
+   "serial": 155,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0156",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Bubble sort, run on the list [14, 15, 8, 9, 7]:",
+    "lines": [
+     "def bubble_sort(a):",
+     "    n = len(a)",
+     "    for i in range(n - 1):",
+     "        for j in range(n - 1 - i):",
+     "            if a[j] > a[j + 1]:",
+     "                a[j], a[j + 1] = a[j + 1], a[j]",
+     "    return a"
+    ]
+   },
+   "label": "Trace",
+   "kind": "number",
+   "lens": "compute",
+   "prompt": "What is the list after two passes of the outer loop?",
+   "choices": [
+    {
+     "label": "[14, 15, 8, 9, 7]"
+    },
+    {
+     "label": "[7, 8, 9, 14, 15]"
+    },
+    {
+     "label": "[7, 8, 15, 9, 14]"
+    },
+    {
+     "label": "[8, 9, 7, 14, 15]"
+    }
+   ],
+   "answer": 3,
+   "explanation": "Each pass compares neighbors left to right and swaps any out of order, so the largest remaining item ends up at the end. Run on [14, 15, 8, 9, 7], two passes give [8, 9, 7, 14, 15]. Sorted would be [7, 8, 9, 14, 15].",
+   "moral": "Bubble sort fixes one position per pass, from the back.",
+   "difficulty": 1,
+   "serial": 156,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0157",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Bubble sort, run on the list [15, 18, 6, 12, 4]:",
+    "lines": [
+     "def bubble_sort(a):",
+     "    n = len(a)",
+     "    for i in range(n - 1):",
+     "        for j in range(n - 1 - i):",
+     "            if a[j] > a[j + 1]:",
+     "                a[j], a[j + 1] = a[j + 1], a[j]",
+     "    return a"
+    ]
+   },
+   "label": "Trace",
+   "kind": "number",
+   "lens": "compute",
+   "prompt": "What is the list after the first pass of the outer loop?",
+   "choices": [
+    {
+     "label": "[4, 18, 6, 12, 15]"
+    },
+    {
+     "label": "[15, 6, 12, 4, 18]"
+    },
+    {
+     "label": "[4, 6, 12, 15, 18]"
+    },
+    {
+     "label": "[15, 18, 6, 12, 4]"
+    }
+   ],
+   "answer": 1,
+   "explanation": "Each pass compares neighbors left to right and swaps any out of order, so the largest remaining item ends up at the end. Run on [15, 18, 6, 12, 4], one pass gives [15, 6, 12, 4, 18]. Sorted would be [4, 6, 12, 15, 18].",
+   "moral": "Bubble sort fixes one position per pass, from the back.",
+   "difficulty": 1,
+   "serial": 157,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0158",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Bubble sort, run on the list [15, 18, 6, 12, 4]:",
+    "lines": [
+     "def bubble_sort(a):",
+     "    n = len(a)",
+     "    for i in range(n - 1):",
+     "        for j in range(n - 1 - i):",
+     "            if a[j] > a[j + 1]:",
+     "                a[j], a[j + 1] = a[j + 1], a[j]",
+     "    return a"
+    ]
+   },
+   "label": "Trace",
+   "kind": "number",
+   "lens": "compute",
+   "prompt": "What is the list after two passes of the outer loop?",
+   "choices": [
+    {
+     "label": "[6, 12, 4, 15, 18]"
+    },
+    {
+     "label": "[4, 6, 12, 15, 18]"
+    },
+    {
+     "label": "[15, 18, 6, 12, 4]"
+    },
+    {
+     "label": "[4, 6, 18, 12, 15]"
+    }
+   ],
+   "answer": 0,
+   "explanation": "Each pass compares neighbors left to right and swaps any out of order, so the largest remaining item ends up at the end. Run on [15, 18, 6, 12, 4], two passes give [6, 12, 4, 15, 18]. Sorted would be [4, 6, 12, 15, 18].",
+   "moral": "Bubble sort fixes one position per pass, from the back.",
+   "difficulty": 1,
+   "serial": 158,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0159",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Bubble sort, run on the list [19, 10, 1, 3, 2]:",
+    "lines": [
+     "def bubble_sort(a):",
+     "    n = len(a)",
+     "    for i in range(n - 1):",
+     "        for j in range(n - 1 - i):",
+     "            if a[j] > a[j + 1]:",
+     "                a[j], a[j + 1] = a[j + 1], a[j]",
+     "    return a"
+    ]
+   },
+   "label": "Trace",
+   "kind": "number",
+   "lens": "compute",
+   "prompt": "What is the list after the first pass of the outer loop?",
+   "choices": [
+    {
+     "label": "[1, 10, 19, 3, 2]"
+    },
+    {
+     "label": "[1, 2, 3, 10, 19]"
+    },
+    {
+     "label": "[10, 1, 3, 2, 19]"
+    },
+    {
+     "label": "[19, 10, 1, 3, 2]"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Each pass compares neighbors left to right and swaps any out of order, so the largest remaining item ends up at the end. Run on [19, 10, 1, 3, 2], one pass gives [10, 1, 3, 2, 19]. Sorted would be [1, 2, 3, 10, 19].",
+   "moral": "Bubble sort fixes one position per pass, from the back.",
+   "difficulty": 1,
+   "serial": 159,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0160",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Bubble sort, run on the list [19, 10, 1, 3, 2]:",
+    "lines": [
+     "def bubble_sort(a):",
+     "    n = len(a)",
+     "    for i in range(n - 1):",
+     "        for j in range(n - 1 - i):",
+     "            if a[j] > a[j + 1]:",
+     "                a[j], a[j + 1] = a[j + 1], a[j]",
+     "    return a"
+    ]
+   },
+   "label": "Trace",
+   "kind": "number",
+   "lens": "compute",
+   "prompt": "What is the list after two passes of the outer loop?",
+   "choices": [
+    {
+     "label": "[1, 2, 3, 10, 19]"
+    },
+    {
+     "label": "[1, 2, 19, 3, 10]"
+    },
+    {
+     "label": "[1, 3, 2, 10, 19]"
+    },
+    {
+     "label": "[19, 10, 1, 3, 2]"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Each pass compares neighbors left to right and swaps any out of order, so the largest remaining item ends up at the end. Run on [19, 10, 1, 3, 2], two passes give [1, 3, 2, 10, 19]. Sorted would be [1, 2, 3, 10, 19].",
+   "moral": "Bubble sort fixes one position per pass, from the back.",
+   "difficulty": 1,
+   "serial": 160,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0161",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Binary search on the sorted list a = [3, 9, 12, 15, 18, 21, 27, 30, 33, 36, 42, 45, 51, 54, 57]:",
+    "lines": [
+     "def binary_search(a, want):",
+     "    lo, hi = 0, len(a)",
+     "    loops = 0",
+     "    while lo < hi:",
+     "        loops += 1",
+     "        mid = (lo + hi) // 2",
+     "        if a[mid] == want:",
+     "            return loops",
+     "        if a[mid] < want:",
+     "            lo = mid + 1",
+     "        else:",
+     "            hi = mid",
+     "    return loops"
+    ]
+   },
+   "label": "Trace",
+   "kind": "number",
+   "lens": "compute",
+   "prompt": "How many times does the while loop run for binary_search(a, 12)?",
+   "choices": [
+    {
+     "label": "15"
+    },
+    {
+     "label": "4"
+    },
+    {
+     "label": "3"
+    },
+    {
+     "label": "1"
+    }
+   ],
+   "answer": 1,
+   "explanation": "Each pass looks at the middle of what is left and throws away the half that can't hold 12. Running it, the loop runs 4 times. Walking from the front would have taken 3.",
+   "moral": "Binary search halves what is left each time: 15 items take at most 4 looks.",
+   "difficulty": 1,
+   "serial": 161,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0162",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Binary search on the sorted list a = [3, 6, 9, 12, 15, 18, 27, 30, 33, 36, 45, 48, 54, 57, 60]:",
+    "lines": [
+     "def binary_search(a, want):",
+     "    lo, hi = 0, len(a)",
+     "    loops = 0",
+     "    while lo < hi:",
+     "        loops += 1",
+     "        mid = (lo + hi) // 2",
+     "        if a[mid] == want:",
+     "            return loops",
+     "        if a[mid] < want:",
+     "            lo = mid + 1",
+     "        else:",
+     "            hi = mid",
+     "    return loops"
+    ]
+   },
+   "label": "Trace",
+   "kind": "number",
+   "lens": "compute",
+   "prompt": "How many times does the while loop run for binary_search(a, 27)?",
+   "choices": [
+    {
+     "label": "4"
+    },
+    {
+     "label": "1"
+    },
+    {
+     "label": "15"
+    },
+    {
+     "label": "7"
+    }
+   ],
+   "answer": 0,
+   "explanation": "Each pass looks at the middle of what is left and throws away the half that can't hold 27. Running it, the loop runs 4 times. Walking from the front would have taken 7.",
+   "moral": "Binary search halves what is left each time: 15 items take at most 4 looks.",
+   "difficulty": 1,
+   "serial": 162,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0163",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Binary search on the sorted list a = [3, 6, 9, 12, 18, 21, 24, 30, 33, 36, 39, 45, 48, 51, 54]:",
+    "lines": [
+     "def binary_search(a, want):",
+     "    lo, hi = 0, len(a)",
+     "    loops = 0",
+     "    while lo < hi:",
+     "        loops += 1",
+     "        mid = (lo + hi) // 2",
+     "        if a[mid] == want:",
+     "            return loops",
+     "        if a[mid] < want:",
+     "            lo = mid + 1",
+     "        else:",
+     "            hi = mid",
+     "    return loops"
+    ]
+   },
+   "label": "Trace",
+   "kind": "number",
+   "lens": "compute",
+   "prompt": "How many times does the while loop run for binary_search(a, 51)?",
+   "choices": [
+    {
+     "label": "14"
+    },
+    {
+     "label": "1"
+    },
+    {
+     "label": "3"
+    },
+    {
+     "label": "15"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Each pass looks at the middle of what is left and throws away the half that can't hold 51. Running it, the loop runs 3 times. Walking from the front would have taken 14.",
+   "moral": "Binary search halves what is left each time: 15 items take at most 4 looks.",
+   "difficulty": 1,
+   "serial": 163,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0164",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 1,
+   "context": {
+    "kind": "code",
+    "title": "Finds the middle value: the one with exactly n // 2 values below it. Input: a is a list of the n whole numbers 0, 1, …, n − 1 in a scrambled order. Two versions give the same answer:",
+    "lines": [
+     "def middle_a(a, n):",
+     "    return sorted(a)[n // 2]",
+     "",
+     "def middle_b(a, n):",
+     "    for x in a:",
+     "        smaller = 0",
+     "        for y in a:",
+     "            if y < x:",
+     "                smaller += 1",
+     "        if smaller == n // 2:",
+     "            return x"
+    ]
+   },
+   "label": "Big-O",
+   "kind": "curve",
+   "lens": "compute",
+   "prompt": "As n grows, how do the steps of version A grow?",
+   "choices": [
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    },
+    {
+     "cls": "n^2",
+     "label": "O(n²)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "n",
+     "label": "O(n)"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Sorting puts the middle value at position n // 2. That is O(n log n). Measured: n = 64 took 371 steps, n = 1,024 took 9,964 (×27 for ×16 the input).",
+   "moral": "Counting against every item is a loop inside a loop; sorting first is cheaper.",
+   "difficulty": 1,
+   "serial": 164,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0165",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Binary search on the sorted list a = [3, 9, 12, 15, 18, 21, 27, 30, 33, 36, 42, 45, 51, 54, 57]:",
+    "lines": [
+     "def binary_search(a, want):",
+     "    lo, hi = 0, len(a)",
+     "    loops = 0",
+     "    while lo < hi:",
+     "        loops += 1",
+     "        mid = (lo + hi) // 2",
+     "        if a[mid] == want:",
+     "            return loops",
+     "        if a[mid] < want:",
+     "            lo = mid + 1",
+     "        else:",
+     "            hi = mid",
+     "    return loops"
+    ]
+   },
+   "label": "Trace",
+   "kind": "number",
+   "lens": "compute",
+   "prompt": "How many times does the while loop run for binary_search(a, 46)?",
+   "choices": [
+    {
+     "label": "4"
+    },
+    {
+     "label": "1"
+    },
+    {
+     "label": "15"
+    },
+    {
+     "label": "8"
+    }
+   ],
+   "answer": 0,
+   "explanation": "46 isn't in the list, so the search halves the range until nothing is left. Running it, the loop runs 4 times: about log₂ 15, not 15.",
+   "moral": "Binary search halves what is left each time: 15 items take at most 4 looks.",
+   "difficulty": 2,
+   "serial": 165,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0166",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Binary search on the sorted list a = [3, 6, 9, 12, 15, 18, 27, 30, 33, 36, 45, 48, 54, 57, 60]:",
+    "lines": [
+     "def binary_search(a, want):",
+     "    lo, hi = 0, len(a)",
+     "    loops = 0",
+     "    while lo < hi:",
+     "        loops += 1",
+     "        mid = (lo + hi) // 2",
+     "        if a[mid] == want:",
+     "            return loops",
+     "        if a[mid] < want:",
+     "            lo = mid + 1",
+     "        else:",
+     "            hi = mid",
+     "    return loops"
+    ]
+   },
+   "label": "Trace",
+   "kind": "number",
+   "lens": "compute",
+   "prompt": "How many times does the while loop run for binary_search(a, 55)?",
+   "choices": [
+    {
+     "label": "1"
+    },
+    {
+     "label": "15"
+    },
+    {
+     "label": "4"
+    },
+    {
+     "label": "8"
+    }
+   ],
+   "answer": 2,
+   "explanation": "55 isn't in the list, so the search halves the range until nothing is left. Running it, the loop runs 4 times: about log₂ 15, not 15.",
+   "moral": "Binary search halves what is left each time: 15 items take at most 4 looks.",
+   "difficulty": 2,
+   "serial": 166,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0167",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Binary search on the sorted list a = [3, 6, 9, 12, 18, 21, 24, 30, 33, 36, 39, 45, 48, 51, 54]:",
+    "lines": [
+     "def binary_search(a, want):",
+     "    lo, hi = 0, len(a)",
+     "    loops = 0",
+     "    while lo < hi:",
+     "        loops += 1",
+     "        mid = (lo + hi) // 2",
+     "        if a[mid] == want:",
+     "            return loops",
+     "        if a[mid] < want:",
+     "            lo = mid + 1",
+     "        else:",
+     "            hi = mid",
+     "    return loops"
+    ]
+   },
+   "label": "Trace",
+   "kind": "number",
+   "lens": "compute",
+   "prompt": "How many times does the while loop run for binary_search(a, 4)?",
+   "choices": [
+    {
+     "label": "4"
+    },
+    {
+     "label": "15"
+    },
+    {
+     "label": "1"
+    },
+    {
+     "label": "8"
+    }
+   ],
+   "answer": 0,
+   "explanation": "4 isn't in the list, so the search halves the range until nothing is left. Running it, the loop runs 4 times: about log₂ 15, not 15.",
+   "moral": "Binary search halves what is left each time: 15 items take at most 4 looks.",
+   "difficulty": 2,
+   "serial": 167,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0168",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Sorts a list into increasing order. Input: a is a list of the n whole numbers 0, 1, …, n − 1 in a scrambled order. Two versions give the same answer:",
+    "lines": [
+     "def sort_a(a, n):",
+     "    for i in range(n - 1):",
+     "        smallest = i",
+     "        for j in range(i + 1, n):",
+     "            if a[j] < a[smallest]:",
+     "                smallest = j",
+     "        a[i], a[smallest] = a[smallest], a[i]",
+     "    return a",
+     "",
+     "def sort_b(a, n):",
+     "    if n < 2:",
+     "        return a",
+     "    mid = n // 2",
+     "    left = sort_b(a[:mid], mid)",
+     "    right = sort_b(a[mid:], n - mid)",
+     "    out = make_list()",
+     "    i = j = 0",
+     "    while i < len(left) and j < len(right):",
+     "        if left[i] <= right[j]:",
+     "            out.append(left[i])",
+     "            i += 1",
+     "        else:",
+     "            out.append(right[j])",
+     "            j += 1",
+     "    return out + left[i:] + right[j:]"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory version A holds grow, not counting its input?",
+   "choices": [
+    {
+     "cls": "1",
+     "label": "O(1)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    }
+   ],
+   "answer": 0,
+   "explanation": "It swaps items in place, keeping a few counters. That is O(1). Measured: never more than 2 KB extra, from n = 64 to n = 512.",
+   "moral": "Splitting the work in half, again and again, beats scanning everything for every item.",
+   "difficulty": 2,
+   "serial": 168,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0169",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Sorts a list into increasing order. Input: a is a list of the n whole numbers 0, 1, …, n − 1 in a scrambled order. Two versions give the same answer:",
+    "lines": [
+     "def sort_a(a, n):",
+     "    for i in range(1, n):",
+     "        x = a[i]",
+     "        j = i - 1",
+     "        while j >= 0 and a[j] > x:",
+     "            a[j + 1] = a[j]",
+     "            j -= 1",
+     "        a[j + 1] = x",
+     "    return a",
+     "",
+     "def sort_b(a, n):",
+     "    return sorted(a)"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory version A holds grow, not counting its input?",
+   "choices": [
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    },
+    {
+     "cls": "1",
+     "label": "O(1)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "n",
+     "label": "O(n)"
+    }
+   ],
+   "answer": 1,
+   "explanation": "It moves items within the list, keeping a few numbers. That is O(1). Measured: never more than 2 KB extra, from n = 64 to n = 512.",
+   "moral": "Use the built-in sort: it is the n log n you would otherwise have to write.",
+   "difficulty": 2,
+   "serial": 169,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0170",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Sorts a list that happens to be in order already. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
+    "lines": [
+     "def sort_a(a, n):",
+     "    for i in range(1, n):",
+     "        x = a[i]",
+     "        j = i - 1",
+     "        while j >= 0 and a[j] > x:",
+     "            a[j + 1] = a[j]",
+     "            j -= 1",
+     "        a[j + 1] = x",
+     "    return a",
+     "",
+     "def sort_b(a, n):",
+     "    for i in range(n - 1):",
+     "        smallest = i",
+     "        for j in range(i + 1, n):",
+     "            if a[j] < a[smallest]:",
+     "                smallest = j",
+     "        a[i], a[smallest] = a[smallest], a[i]",
+     "    return a"
+    ]
+   },
+   "label": "Versus",
+   "kind": "number",
+   "lens": "compute",
+   "prompt": "For a very large n, which version takes fewer steps?",
+   "choices": [
+    {
+     "label": "Version A"
+    },
+    {
+     "label": "Version B"
+    },
+    {
+     "label": "About the same"
+    }
+   ],
+   "answer": 0,
+   "explanation": "Version A grows as O(n) and version B as O(n²), so for large n version A wins, by more and more. Measured at n = 256: version A took 1,278 steps and version B took 66,303.",
+   "moral": "Insertion sort is quick on data that is already nearly in order.",
+   "difficulty": 2,
+   "serial": 170,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0171",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Sorts a list that happens to be in order already. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
+    "lines": [
+     "def sort_a(a, n):",
+     "    for i in range(1, n):",
+     "        x = a[i]",
+     "        j = i - 1",
+     "        while j >= 0 and a[j] > x:",
+     "            a[j + 1] = a[j]",
+     "            j -= 1",
+     "        a[j + 1] = x",
+     "    return a",
+     "",
+     "def sort_b(a, n):",
+     "    for i in range(n - 1):",
+     "        smallest = i",
+     "        for j in range(i + 1, n):",
+     "            if a[j] < a[smallest]:",
+     "                smallest = j",
+     "        a[i], a[smallest] = a[smallest], a[i]",
+     "    return a"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory version A holds grow, not counting its input?",
+   "choices": [
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "1",
+     "label": "O(1)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    }
+   ],
+   "answer": 1,
+   "explanation": "A few numbers. That is O(1). Measured: never more than 2 KB extra, from n = 1,000 to n = 16,000.",
+   "moral": "Insertion sort is quick on data that is already nearly in order.",
+   "difficulty": 2,
+   "serial": 171,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0172",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Sorts a list that happens to be in order already. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
+    "lines": [
+     "def sort_a(a, n):",
+     "    for i in range(1, n):",
+     "        x = a[i]",
+     "        j = i - 1",
+     "        while j >= 0 and a[j] > x:",
+     "            a[j + 1] = a[j]",
+     "            j -= 1",
+     "        a[j + 1] = x",
+     "    return a",
+     "",
+     "def sort_b(a, n):",
+     "    for i in range(n - 1):",
+     "        smallest = i",
+     "        for j in range(i + 1, n):",
+     "            if a[j] < a[smallest]:",
+     "                smallest = j",
+     "        a[i], a[smallest] = a[smallest], a[i]",
+     "    return a"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory version B holds grow, not counting its input?",
+   "choices": [
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "1",
+     "label": "O(1)"
+    },
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    }
+   ],
+   "answer": 2,
+   "explanation": "A few numbers. That is O(1). Measured: never more than 2 KB extra, from n = 64 to n = 512.",
+   "moral": "Insertion sort is quick on data that is already nearly in order.",
+   "difficulty": 2,
+   "serial": 172,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0173",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Sorts a list that happens to be in order already. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
+    "lines": [
+     "def sort_a(a, n):",
+     "    for i in range(n - 1):",
+     "        for j in range(n - 1 - i):",
+     "            if a[j] > a[j + 1]:",
+     "                a[j], a[j + 1] = a[j + 1], a[j]",
+     "    return a",
+     "",
+     "def sort_b(a, n):",
+     "    for i in range(n - 1):",
+     "        swapped = False",
+     "        for j in range(n - 1 - i):",
+     "            if a[j] > a[j + 1]:",
+     "                a[j], a[j + 1] = a[j + 1], a[j]",
+     "                swapped = True",
+     "        if not swapped:",
+     "            return a",
+     "    return a"
+    ]
+   },
+   "label": "Versus",
+   "kind": "number",
+   "lens": "compute",
+   "prompt": "For a very large n, which version takes fewer steps?",
+   "choices": [
+    {
+     "label": "Version A"
+    },
+    {
+     "label": "Version B"
+    },
+    {
+     "label": "About the same"
+    }
+   ],
+   "answer": 1,
+   "explanation": "Version B grows as O(n) and version A as O(n²), so for large n version B wins, by more and more. Measured at n = 256: version A took 65,793 steps and version B took 516.",
+   "moral": "Stop as soon as you know you are done.",
+   "difficulty": 2,
+   "serial": 173,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0174",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Sorts a list that happens to be in order already. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
+    "lines": [
+     "def sort_a(a, n):",
+     "    for i in range(n - 1):",
+     "        for j in range(n - 1 - i):",
+     "            if a[j] > a[j + 1]:",
+     "                a[j], a[j + 1] = a[j + 1], a[j]",
+     "    return a",
+     "",
+     "def sort_b(a, n):",
+     "    for i in range(n - 1):",
+     "        swapped = False",
+     "        for j in range(n - 1 - i):",
+     "            if a[j] > a[j + 1]:",
+     "                a[j], a[j + 1] = a[j + 1], a[j]",
+     "                swapped = True",
+     "        if not swapped:",
+     "            return a",
+     "    return a"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory version A holds grow, not counting its input?",
+   "choices": [
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "1",
+     "label": "O(1)"
+    }
+   ],
+   "answer": 3,
+   "explanation": "Two counters. That is O(1). Measured: never more than 2 KB extra, from n = 64 to n = 512.",
+   "moral": "Stop as soon as you know you are done.",
+   "difficulty": 2,
+   "serial": 174,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0175",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Sorts a list that happens to be in order already. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
+    "lines": [
+     "def sort_a(a, n):",
+     "    for i in range(n - 1):",
+     "        for j in range(n - 1 - i):",
+     "            if a[j] > a[j + 1]:",
+     "                a[j], a[j + 1] = a[j + 1], a[j]",
+     "    return a",
+     "",
+     "def sort_b(a, n):",
+     "    for i in range(n - 1):",
+     "        swapped = False",
+     "        for j in range(n - 1 - i):",
+     "            if a[j] > a[j + 1]:",
+     "                a[j], a[j + 1] = a[j + 1], a[j]",
+     "                swapped = True",
+     "        if not swapped:",
+     "            return a",
+     "    return a"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory version B holds grow, not counting its input?",
+   "choices": [
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "1",
+     "label": "O(1)"
+    },
+    {
+     "cls": "n",
+     "label": "O(n)"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Two counters and a flag. That is O(1). Measured: never more than 2 KB extra, from n = 1,000 to n = 16,000.",
+   "moral": "Stop as soon as you know you are done.",
+   "difficulty": 2,
+   "serial": 175,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0176",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Counts how many of the n numbers 0, 2, 4, … are in the list. Input: a is a list of the n whole numbers 0, 1, …, n − 1 in a scrambled order. Two versions give the same answer:",
+    "lines": [
+     "def found_a(a, n):",
+     "    c = 0",
+     "    for i in range(n):",
+     "        if 2 * i in a:",
+     "            c += 1",
+     "    return c",
+     "",
+     "def found_b(a, n):",
+     "    s = sorted(a)",
+     "    c = 0",
+     "    for i in range(n):",
+     "        want = 2 * i",
+     "        lo, hi = 0, n",
+     "        while lo < hi:",
+     "            mid = (lo + hi) // 2",
+     "            if s[mid] < want:",
+     "                lo = mid + 1",
+     "            else:",
+     "                hi = mid",
+     "        if lo < n and s[lo] == want:",
+     "            c += 1",
+     "    return c"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory version A holds grow, not counting its input?",
+   "choices": [
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "1",
+     "label": "O(1)"
+    },
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    },
+    {
+     "cls": "n",
+     "label": "O(n)"
+    }
+   ],
+   "answer": 1,
+   "explanation": "One count. That is O(1). Measured: never more than 2 KB extra, from n = 64 to n = 512.",
+   "moral": "Sort once, search many times.",
+   "difficulty": 2,
+   "serial": 176,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0177",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Counts how many of the n numbers 0, 2, 4, … are in the list. Input: a is a list of the n whole numbers 0, 1, …, n − 1 in a scrambled order. Two versions give the same answer:",
+    "lines": [
+     "def found_a(a, n):",
+     "    c = 0",
+     "    for i in range(n):",
+     "        if 2 * i in a:",
+     "            c += 1",
+     "    return c",
+     "",
+     "def found_b(a, n):",
+     "    s = sorted(a)",
+     "    c = 0",
+     "    for i in range(n):",
+     "        want = 2 * i",
+     "        lo, hi = 0, n",
+     "        while lo < hi:",
+     "            mid = (lo + hi) // 2",
+     "            if s[mid] < want:",
+     "                lo = mid + 1",
+     "            else:",
+     "                hi = mid",
+     "        if lo < n and s[lo] == want:",
+     "            c += 1",
+     "    return c"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory version B holds grow, not counting its input?",
+   "choices": [
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "1",
+     "label": "O(1)"
+    },
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    }
+   ],
+   "answer": 2,
+   "explanation": "A sorted copy of all n items. That is O(n). Measured: n = 1,000 took 11,936 bytes, n = 16,000 took 191,944 (×16 for ×16 the input).",
+   "moral": "Sort once, search many times.",
+   "difficulty": 2,
+   "serial": 177,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0178",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Finds the three largest numbers, smallest first. Input: a is a list of the n whole numbers 0, 1, …, n − 1 in a scrambled order. Two versions give the same answer:",
+    "lines": [
+     "def top3_a(a, n):",
+     "    return sorted(a)[-3:]",
+     "",
+     "def top3_b(a, n):",
+     "    best = make_list([-1, -1, -1])",
+     "    for x in a:",
+     "        if x > best[0]:",
+     "            best[0] = x",
+     "            best.sort()",
+     "    return best"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory version B holds grow, not counting its input?",
+   "choices": [
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "1",
+     "label": "O(1)"
+    },
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Three numbers. That is O(1). Measured: never more than 2 KB extra, from n = 1,000 to n = 16,000.",
+   "moral": "Don't sort everything when you need only a few.",
+   "difficulty": 2,
+   "serial": 178,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0179",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Finds the middle value: the one with exactly n // 2 values below it. Input: a is a list of the n whole numbers 0, 1, …, n − 1 in a scrambled order. Two versions give the same answer:",
+    "lines": [
+     "def middle_a(a, n):",
+     "    return sorted(a)[n // 2]",
+     "",
+     "def middle_b(a, n):",
+     "    for x in a:",
+     "        smaller = 0",
+     "        for y in a:",
+     "            if y < x:",
+     "                smaller += 1",
+     "        if smaller == n // 2:",
+     "            return x"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory version A holds grow, not counting its input?",
+   "choices": [
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    },
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    },
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "1",
+     "label": "O(1)"
+    }
+   ],
+   "answer": 2,
+   "explanation": "A sorted copy of all n items. That is O(n). Measured: n = 1,000 took 11,952 bytes, n = 16,000 took 191,960 (×16 for ×16 the input).",
+   "moral": "Counting against every item is a loop inside a loop; sorting first is cheaper.",
+   "difficulty": 2,
+   "serial": 179,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0180",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 2,
+   "context": {
+    "kind": "code",
+    "title": "Finds the middle value: the one with exactly n // 2 values below it. Input: a is a list of the n whole numbers 0, 1, …, n − 1 in a scrambled order. Two versions give the same answer:",
+    "lines": [
+     "def middle_a(a, n):",
+     "    return sorted(a)[n // 2]",
+     "",
+     "def middle_b(a, n):",
+     "    for x in a:",
+     "        smaller = 0",
+     "        for y in a:",
+     "            if y < x:",
+     "                smaller += 1",
+     "        if smaller == n // 2:",
+     "            return x"
+    ]
+   },
+   "label": "Memory",
+   "kind": "curve",
+   "lens": "memory",
+   "prompt": "As n grows, how does the extra memory version B holds grow, not counting its input?",
+   "choices": [
+    {
+     "cls": "n",
+     "label": "O(n)"
+    },
+    {
+     "cls": "1",
+     "label": "O(1)"
+    },
+    {
+     "cls": "log n",
+     "label": "O(log n)"
+    },
+    {
+     "cls": "n log n",
+     "label": "O(n log n)"
+    }
+   ],
+   "answer": 1,
+   "explanation": "Two numbers. That is O(1). Measured: never more than 2 KB extra, from n = 64 to n = 512.",
+   "moral": "Counting against every item is a loop inside a loop; sorting first is cheaper.",
+   "difficulty": 2,
+   "serial": 180,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0181",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Sorts a list into increasing order. Input: a is a list of the n whole numbers 0, 1, …, n − 1 in a scrambled order. Two versions give the same answer:",
+    "lines": [
+     "def sort_a(a, n):",
+     "    for i in range(n - 1):",
+     "        smallest = i",
+     "        for j in range(i + 1, n):",
+     "            if a[j] < a[smallest]:",
+     "                smallest = j",
+     "        a[i], a[smallest] = a[smallest], a[i]",
+     "    return a",
+     "",
+     "def sort_b(a, n):",
+     "    if n < 2:",
+     "        return a",
+     "    mid = n // 2",
+     "    left = sort_b(a[:mid], mid)",
+     "    right = sort_b(a[mid:], n - mid)",
+     "    out = make_list()",
+     "    i = j = 0",
+     "    while i < len(left) and j < len(right):",
+     "        if left[i] <= right[j]:",
+     "            out.append(left[i])",
+     "            i += 1",
+     "        else:",
+     "            out.append(right[j])",
+     "            j += 1",
+     "    return out + left[i:] + right[j:]"
+    ]
+   },
+   "label": "Small n",
+   "kind": "number",
+   "lens": "compute",
+   "prompt": "At n = 4, which version takes fewer steps?",
+   "choices": [
+    {
+     "label": "Version A"
+    },
+    {
+     "label": "Version B"
+    }
+   ],
+   "answer": 0,
+   "explanation": "Measured at n = 4: version A took 30 steps and version B took 79. Growth is not the whole story: version A has less work to start with, so it wins while n is small, even though it loses for large n.",
+   "moral": "Splitting the work in half, again and again, beats scanning everything for every item.",
+   "difficulty": 3,
+   "serial": 181,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0182",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Sorts a list into increasing order. Input: a is a list of the n whole numbers 0, 1, …, n − 1 in a scrambled order. Two versions give the same answer:",
+    "lines": [
+     "def sort_a(a, n):",
+     "    for i in range(1, n):",
+     "        x = a[i]",
+     "        j = i - 1",
+     "        while j >= 0 and a[j] > x:",
+     "            a[j + 1] = a[j]",
+     "            j -= 1",
+     "        a[j + 1] = x",
+     "    return a",
+     "",
+     "def sort_b(a, n):",
+     "    return sorted(a)"
+    ]
+   },
+   "label": "Small n",
+   "kind": "number",
+   "lens": "compute",
+   "prompt": "At n = 4, which version takes fewer steps?",
+   "choices": [
+    {
+     "label": "Version A"
+    },
+    {
+     "label": "Version B"
+    }
+   ],
+   "answer": 1,
+   "explanation": "Measured at n = 4: version A took 30 steps and version B took 13. Version B wins here too, as it does for large n.",
+   "moral": "Use the built-in sort: it is the n log n you would otherwise have to write.",
+   "difficulty": 3,
+   "serial": 182,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0183",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Sorts a list that happens to be in order already. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
+    "lines": [
+     "def sort_a(a, n):",
+     "    for i in range(1, n):",
+     "        x = a[i]",
+     "        j = i - 1",
+     "        while j >= 0 and a[j] > x:",
+     "            a[j + 1] = a[j]",
+     "            j -= 1",
+     "        a[j + 1] = x",
+     "    return a",
+     "",
+     "def sort_b(a, n):",
+     "    for i in range(n - 1):",
+     "        smallest = i",
+     "        for j in range(i + 1, n):",
+     "            if a[j] < a[smallest]:",
+     "                smallest = j",
+     "        a[i], a[smallest] = a[smallest], a[i]",
+     "    return a"
+    ]
+   },
+   "label": "Small n",
+   "kind": "number",
+   "lens": "compute",
+   "prompt": "At n = 4, which version takes fewer steps?",
+   "choices": [
+    {
+     "label": "Version A"
+    },
+    {
+     "label": "Version B"
+    }
+   ],
+   "answer": 0,
+   "explanation": "Measured at n = 4: version A took 18 steps and version B took 27. Version A wins here too, as it does for large n.",
+   "moral": "Insertion sort is quick on data that is already nearly in order.",
+   "difficulty": 3,
+   "serial": 183,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0184",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Sorts a list that happens to be in order already. Input: a is a list of the n whole numbers 0, 1, …, n − 1. Two versions give the same answer:",
+    "lines": [
+     "def sort_a(a, n):",
+     "    for i in range(n - 1):",
+     "        for j in range(n - 1 - i):",
+     "            if a[j] > a[j + 1]:",
+     "                a[j], a[j + 1] = a[j + 1], a[j]",
+     "    return a",
+     "",
+     "def sort_b(a, n):",
+     "    for i in range(n - 1):",
+     "        swapped = False",
+     "        for j in range(n - 1 - i):",
+     "            if a[j] > a[j + 1]:",
+     "                a[j], a[j + 1] = a[j + 1], a[j]",
+     "                swapped = True",
+     "        if not swapped:",
+     "            return a",
+     "    return a"
+    ]
+   },
+   "label": "Small n",
+   "kind": "number",
+   "lens": "compute",
+   "prompt": "At n = 4, which version takes fewer steps?",
+   "choices": [
+    {
+     "label": "Version A"
+    },
+    {
+     "label": "Version B"
+    }
+   ],
+   "answer": 1,
+   "explanation": "Measured at n = 4: version A took 21 steps and version B took 12. Version B wins here too, as it does for large n.",
+   "moral": "Stop as soon as you know you are done.",
+   "difficulty": 3,
+   "serial": 184,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0185",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Counts how many of the n numbers 0, 2, 4, … are in the list. Input: a is a list of the n whole numbers 0, 1, …, n − 1 in a scrambled order. Two versions give the same answer:",
+    "lines": [
+     "def found_a(a, n):",
+     "    c = 0",
+     "    for i in range(n):",
+     "        if 2 * i in a:",
+     "            c += 1",
+     "    return c",
+     "",
+     "def found_b(a, n):",
+     "    s = sorted(a)",
+     "    c = 0",
+     "    for i in range(n):",
+     "        want = 2 * i",
+     "        lo, hi = 0, n",
+     "        while lo < hi:",
+     "            mid = (lo + hi) // 2",
+     "            if s[mid] < want:",
+     "                lo = mid + 1",
+     "            else:",
+     "                hi = mid",
+     "        if lo < n and s[lo] == want:",
+     "            c += 1",
+     "    return c"
+    ]
+   },
+   "label": "Small n",
+   "kind": "number",
+   "lens": "compute",
+   "prompt": "At n = 4, which version takes fewer steps?",
+   "choices": [
+    {
+     "label": "Version A"
+    },
+    {
+     "label": "Version B"
+    }
+   ],
+   "answer": 0,
+   "explanation": "Measured at n = 4: version A took 29 steps and version B took 74. Growth is not the whole story: version A has less work to start with, so it wins while n is small, even though it loses for large n.",
+   "moral": "Sort once, search many times.",
+   "difficulty": 3,
+   "serial": 185,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-0186",
+   "maxAttempts": 2,
+   "concept": "sorting",
+   "pool": "sorting",
+   "level": 3,
+   "context": {
+    "kind": "code",
+    "title": "Finds the middle value: the one with exactly n // 2 values below it. Input: a is a list of the n whole numbers 0, 1, …, n − 1 in a scrambled order. Two versions give the same answer:",
+    "lines": [
+     "def middle_a(a, n):",
+     "    return sorted(a)[n // 2]",
+     "",
+     "def middle_b(a, n):",
+     "    for x in a:",
+     "        smaller = 0",
+     "        for y in a:",
+     "            if y < x:",
+     "                smaller += 1",
+     "        if smaller == n // 2:",
+     "            return x"
+    ]
+   },
+   "label": "Small n",
+   "kind": "number",
+   "lens": "compute",
+   "prompt": "At n = 4, which version takes fewer steps?",
+   "choices": [
+    {
+     "label": "Version A"
+    },
+    {
+     "label": "Version B"
+    }
+   ],
+   "answer": 0,
+   "explanation": "Measured at n = 4: version A took 13 steps and version B took 76. Version A wins here too, as it does for large n.",
+   "moral": "Counting against every item is a loop inside a loop; sorting first is cheaper.",
+   "difficulty": 3,
+   "serial": 186,
+   "puzzleVersion": 1
   }
  ]
 };

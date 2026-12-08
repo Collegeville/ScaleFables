@@ -3,10 +3,11 @@
 Every growth rate, memory class and parallel claim in the bank comes from here, by running the
 code, never from a hand-written answer.
 
-Input (JSON on stdin): [{"key", "code", "sizes", "measure": "ops" | "mem" | "order" | "data"}]
+Input (JSON on stdin): [{"key", "code", "sizes", "measure": "ops" | "mem" | "order" | "data" | "result"}]
   The code defines work(n). "ops" counts the steps work(n) takes at each size; "mem" measures its
   peak memory; "order" runs it with its loop in the given order and in a shuffled order and says
-  whether the result changed (which is what decides if the iterations could run in parallel).
+  whether the result changed (which is what decides if the iterations could run in parallel);
+  "result" runs it once and reports what it returns (for tracing questions).
 
 Output (JSON): {key: {"values": [...], "class": "n^2", "fit": {...}} or {"same": true/false}}
 
@@ -14,7 +15,8 @@ Counting steps: every Python line run inside the snippet counts one, and the hid
 list operations counts too. Snippets build their lists with make_list(...), a list that counts
 each element it touches when searched (in, index, count), copied (slices), shifted (insert,
 pop(0)) or walked by a builtin (max, min, sum). That is how "x in items" inside a loop shows up
-as quadratic, as it really is.
+as quadratic, as it really is. Python's own sort (sorted(), list.sort) counts each comparison it
+makes.
 """
 import json
 import math
@@ -75,9 +77,35 @@ class CountingList(list):
         self._touch(len(self) + len(other))
         return CountingList(list.__add__(self, other))
 
+    def sort(self, key=None, reverse=False):
+        list.sort(self, key=_compared(key), reverse=reverse)
+
 
 def make_list(items=()):
     return CountingList(items)
+
+
+# Python's own sort runs in C, out of sight of the line counter, so its comparisons are counted
+# directly: every item is wrapped in a key that counts each comparison the sort makes (pool
+# "sorting", 2026-12-08). sorted() is replaced by a version that does this; list.sort above too.
+class _Counted:
+    __slots__ = ("v",)
+
+    def __init__(self, v):
+        self.v = v
+
+    def __lt__(self, other):
+        OPS[0] += 1
+        return self.v < other.v
+
+
+def _compared(key):
+    return lambda x: _Counted(key(x) if key else x)
+
+
+def counting_sorted(seq, key=None, reverse=False):
+    items = [x for x in seq]  # walking a counted list counts each item
+    return CountingList(sorted(items, key=_compared(key), reverse=reverse))
 
 
 # ---------- data movement: list items that count each read and write, and numbers that count each
@@ -222,7 +250,10 @@ def prepare(code, n, order=None, plain=False):
     """Runs the code's definitions and builds its input, outside any measurement. The snippet's
     input is not part of its cost: only what target(*args) does is counted. `plain` uses ordinary
     lists (memory and order checks need no step counting, and counting would slow them down)."""
-    env = {"make_list": list if plain else make_list, "blank": (lambda k: [0.0] * k), "__name__": "__puzzle__", "ORDER": order or (lambda seq: seq)}
+    env = {"make_list": list if plain else make_list, "blank": (lambda k: [0.0] * k), "__name__": "__puzzle__", "ORDER": order or (lambda seq: seq),
+           "scrambled": scrambled}
+    if not plain:
+        env["sorted"] = counting_sorted
     exec(compile(code, "<puzzle>", "exec"), env)
     return env["target"], env["setup"](n)
 
@@ -270,6 +301,11 @@ def shuffled(seq):
     return items
 
 
+def scrambled(n):
+    """The whole numbers 0 to n - 1 in a fixed scrambled order: the input for sorting puzzles."""
+    return shuffled(range(n))
+
+
 def main():
     sys.setrecursionlimit(10000)
     out = {}
@@ -292,6 +328,10 @@ def main():
             per = {k: (b[k] - a[k]) / (large - small) for k in b}
             assert all(v == int(v) for v in per.values()), (job["key"], per)
             out[job["key"]] = {**{k: int(v) for k, v in per.items()}, "result": result}
+            continue
+        if job["measure"] == "result":
+            target, args = prepare(job["code"], 0, plain=True)
+            out[job["key"]] = {"result": repr(target(*args))}
             continue
         if job["measure"] == "cache":
             out[job["key"]] = run_cache(job["code"], *sizes)

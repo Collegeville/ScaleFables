@@ -49,6 +49,17 @@ test('adding pools never changes a puzzle that already exists', () => {
   const v1 = JSON.parse(readFileSync(join(__dirname, 'fixtures', 'bank-v1.json'), 'utf8'));
   assert.deepEqual(unversioned(committed.daily.slice(0, v1.daily.length)), v1.daily);
   assert.deepEqual(unversioned(committed.unlimited.slice(0, v1.unlimited.length)), v1.unlimited);
+  // bank-v2 pins every pool through grids, before the searching and sorting pool was added.
+  const v2 = JSON.parse(readFileSync(join(__dirname, 'fixtures', 'bank-v2.json'), 'utf8'));
+  assert.deepEqual(withoutCounts(unversioned(committed.daily.slice(0, v2.daily.length))), withoutCounts(v2.daily));
+  assert.deepEqual(withoutCounts(unversioned(committed.unlimited.slice(0, v2.unlimited.length))), withoutCounts(v2.unlimited));
+});
+
+test("Python's own sort counts its comparisons, so sorted() measures as n log n", () => {
+  const code = harness(['def f(a):', '    return sorted(a)'], 'f(make_list(scrambled(n)))');
+  const out = measureAll([{ key: 's', code, sizes: [64, 128, 256, 512, 1024], measure: 'ops' }, { key: 'r', code: harness(['def g(a):', '    return a[0]'], 'g(make_list([7, 3]))'), sizes: [0], measure: 'result' }]);
+  assert.equal(out.s.class, 'n log n');
+  assert.equal(out.r.result, '7');
 });
 
 test('a pool adds whole weeks and never asks the same question twice', () => {
