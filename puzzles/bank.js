@@ -17516,7 +17516,7 @@ window.SCALEFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "It sorts the whole list to keep three items. That is O(n log n). Measured: n = 64 took 374 steps, n = 1,024 took 9,967 (×27 for ×16 the input)."
+     "explanation": "It sorts the whole list to keep three items. That is O(n log n). Measured: n = 64 took 372 steps, n = 1,024 took 9,922 (×27 for ×16 the input)."
     },
     {
      "id": "sf-d-0159b",
@@ -17553,7 +17553,7 @@ window.SCALEFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "Version B grows as O(n) and version A as O(n log n), so for large n version B wins, by more and more. Measured at n = 256: version A took 1,985 steps and version B took 829.",
+     "explanation": "Version B grows as O(n) and version A as O(n log n), so for large n version B wins, by more and more. Measured at n = 256: version A took 1,975 steps and version B took 820.",
      "moral": "Don't sort everything when you need only a few."
     }
    ],
@@ -17623,7 +17623,7 @@ window.SCALEFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "Python's sorted() (Timsort, a cousin of merge sort) makes about n log n comparisons; here each comparison is counted as a step. That is O(n log n). Measured: n = 64 took 371 steps, n = 1,024 took 9,964 (×27 for ×16 the input)."
+     "explanation": "Python's sorted() (Timsort, a cousin of merge sort) makes about n log n comparisons; here each comparison is counted as a step. That is O(n log n). Measured: n = 64 took 369 steps, n = 1,024 took 9,919 (×27 for ×16 the input)."
     },
     {
      "id": "sf-d-0160b",
@@ -17669,7 +17669,7 @@ window.SCALEFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "sorted() builds a new list of all n items. That is O(n). Measured: n = 1,000 took 11,952 bytes, n = 16,000 took 191,960 (×16 for ×16 the input).",
+     "explanation": "sorted() builds a new list of all n items. That is O(n). Measured: n = 1,000 took 11,936 bytes, n = 16,000 took 191,440 (×16 for ×16 the input).",
      "moral": "Use the built-in sort: it is the n log n you would otherwise have to write."
     }
    ],
@@ -17805,7 +17805,7 @@ window.SCALEFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "Sorting once costs n log n; after that, each binary search halves the list: log n steps, n times. That is O(n log n). Measured: n = 64 took 2,266 steps, n = 1,024 took 56,563 (×25 for ×16 the input)."
+     "explanation": "Sorting once costs n log n; after that, each binary search halves the list: log n steps, n times. That is O(n log n). Measured: n = 64 took 2,264 steps, n = 1,024 took 56,518 (×25 for ×16 the input)."
     },
     {
      "id": "sf-d-0161c",
@@ -17854,7 +17854,7 @@ window.SCALEFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "Version B grows as O(n log n) and version A as O(n²), so for large n version B wins, by more and more. Measured at n = 256: version A took 50,596 steps and version B took 11,589.",
+     "explanation": "Version B grows as O(n log n) and version A as O(n²), so for large n version B wins, by more and more. Measured at n = 256: version A took 50,596 steps and version B took 11,579.",
      "moral": "Sort once, search many times."
     }
    ],
@@ -17977,7 +17977,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-05-03",
    "level": 1,
    "serial": 162,
-   "puzzleVersion": 2
+   "puzzleVersion": 1
   },
   {
    "id": "sf-d-0163",
@@ -18189,7 +18189,7 @@ window.SCALEFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "Version A grows as O(n log n) and version B as O(n²), so for large n version A wins, by more and more. Measured at n = 256: version A took 1,982 steps and version B took 83,273.",
+     "explanation": "Version A grows as O(n log n) and version B as O(n²), so for large n version A wins, by more and more. Measured at n = 256: version A took 1,972 steps and version B took 83,273.",
      "moral": "Counting against every item is a loop inside a loop; sorting first is cheaper."
     }
    ],
@@ -18422,7 +18422,7 @@ window.SCALEFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "The halves and the merged lists are new lists, about n items at a time. That is O(n). Measured: n = 1,000 took 35,752 bytes, n = 16,000 took 521,680 (×15 for ×16 the input).",
+     "explanation": "The halves and the merged lists are new lists, about n items at a time. That is O(n). Measured: n = 1,000 took 40,307 bytes, n = 16,000 took 524,011 (×13 for ×16 the input).",
      "moral": "Splitting the work in half, again and again, beats scanning everything for every item."
     }
    ],
@@ -18531,7 +18531,7 @@ window.SCALEFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "Version B grows as O(n log n) and version A as O(n²), so for large n version B wins, by more and more. Measured at n = 256: version A took 52,338 steps and version B took 1,982.",
+     "explanation": "Version B grows as O(n log n) and version A as O(n²), so for large n version B wins, by more and more. Measured at n = 256: version A took 52,338 steps and version B took 1,972.",
      "moral": "Use the built-in sort: it is the n log n you would otherwise have to write."
     }
    ],
@@ -18599,7 +18599,7 @@ window.SCALEFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "One pass, keeping only the best three so far; sorting three items is a few steps. That is O(n). Measured: n = 64 took 281 steps, n = 1,024 took 3,183 (×11 for ×16 the input)."
+     "explanation": "One pass, keeping only the best three so far; sorting three items is a few steps. That is O(n). Measured: n = 64 took 264 steps, n = 1,024 took 3,165 (×12 for ×16 the input)."
     },
     {
      "id": "sf-d-0168b",
@@ -18643,7 +18643,7 @@ window.SCALEFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "A sorted copy of all n items. That is O(n). Measured: n = 1,000 took 11,952 bytes, n = 16,000 took 191,960 (×16 for ×16 the input)."
+     "explanation": "A sorted copy of all n items. That is O(n). Measured: n = 1,000 took 11,936 bytes, n = 16,000 took 191,440 (×16 for ×16 the input)."
     },
     {
      "id": "sf-d-0168c",
@@ -18677,7 +18677,7 @@ window.SCALEFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "Measured at n = 4: version A took 16 steps and version B took 37. Growth is not the whole story: version A has less work to start with, so it wins while n is small, even though it loses for large n.",
+     "explanation": "Measured at n = 4: version A took 14 steps and version B took 36. Growth is not the whole story: version A has less work to start with, so it wins while n is small, even though it loses for large n.",
      "moral": "Don't sort everything when you need only a few."
     }
    ],
@@ -26215,7 +26215,7 @@ window.SCALEFABLES_BANK = {
    "moral": "Insertion sort grows a sorted part at the front, one item per pass.",
    "difficulty": 1,
    "serial": 149,
-   "puzzleVersion": 2
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0150",
@@ -26261,7 +26261,7 @@ window.SCALEFABLES_BANK = {
    "moral": "Insertion sort grows a sorted part at the front, one item per pass.",
    "difficulty": 1,
    "serial": 150,
-   "puzzleVersion": 2
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0151",
@@ -26307,7 +26307,7 @@ window.SCALEFABLES_BANK = {
    "moral": "Insertion sort grows a sorted part at the front, one item per pass.",
    "difficulty": 1,
    "serial": 151,
-   "puzzleVersion": 2
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0152",
@@ -26353,7 +26353,7 @@ window.SCALEFABLES_BANK = {
    "moral": "Insertion sort grows a sorted part at the front, one item per pass.",
    "difficulty": 1,
    "serial": 152,
-   "puzzleVersion": 2
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0153",
@@ -26399,7 +26399,7 @@ window.SCALEFABLES_BANK = {
    "moral": "Insertion sort grows a sorted part at the front, one item per pass.",
    "difficulty": 1,
    "serial": 153,
-   "puzzleVersion": 2
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0154",
@@ -26445,7 +26445,7 @@ window.SCALEFABLES_BANK = {
    "moral": "Insertion sort grows a sorted part at the front, one item per pass.",
    "difficulty": 1,
    "serial": 154,
-   "puzzleVersion": 2
+   "puzzleVersion": 1
   },
   {
    "id": "sf-u-0155",
@@ -26907,7 +26907,7 @@ window.SCALEFABLES_BANK = {
     }
    ],
    "answer": 2,
-   "explanation": "Sorting puts the middle value at position n // 2. That is O(n log n). Measured: n = 64 took 371 steps, n = 1,024 took 9,964 (×27 for ×16 the input).",
+   "explanation": "Sorting puts the middle value at position n // 2. That is O(n log n). Measured: n = 64 took 369 steps, n = 1,024 took 9,919 (×27 for ×16 the input).",
    "moral": "Counting against every item is a loop inside a loop; sorting first is cheaper.",
    "difficulty": 1,
    "serial": 164,
@@ -27639,7 +27639,7 @@ window.SCALEFABLES_BANK = {
     }
    ],
    "answer": 2,
-   "explanation": "A sorted copy of all n items. That is O(n). Measured: n = 1,000 took 11,936 bytes, n = 16,000 took 191,944 (×16 for ×16 the input).",
+   "explanation": "A sorted copy of all n items. That is O(n). Measured: n = 1,000 took 11,912 bytes, n = 16,000 took 191,416 (×16 for ×16 the input).",
    "moral": "Sort once, search many times.",
    "difficulty": 2,
    "serial": 177,
@@ -27742,7 +27742,7 @@ window.SCALEFABLES_BANK = {
     }
    ],
    "answer": 2,
-   "explanation": "A sorted copy of all n items. That is O(n). Measured: n = 1,000 took 11,952 bytes, n = 16,000 took 191,960 (×16 for ×16 the input).",
+   "explanation": "A sorted copy of all n items. That is O(n). Measured: n = 1,000 took 11,936 bytes, n = 16,000 took 191,440 (×16 for ×16 the input).",
    "moral": "Counting against every item is a loop inside a loop; sorting first is cheaper.",
    "difficulty": 2,
    "serial": 179,
@@ -27893,7 +27893,7 @@ window.SCALEFABLES_BANK = {
     }
    ],
    "answer": 1,
-   "explanation": "Measured at n = 4: version A took 30 steps and version B took 13. Version B wins here too, as it does for large n.",
+   "explanation": "Measured at n = 4: version A took 30 steps and version B took 11. Version B wins here too, as it does for large n.",
    "moral": "Use the built-in sort: it is the n log n you would otherwise have to write.",
    "difficulty": 3,
    "serial": 182,
@@ -28043,7 +28043,7 @@ window.SCALEFABLES_BANK = {
     }
    ],
    "answer": 0,
-   "explanation": "Measured at n = 4: version A took 29 steps and version B took 74. Growth is not the whole story: version A has less work to start with, so it wins while n is small, even though it loses for large n.",
+   "explanation": "Measured at n = 4: version A took 29 steps and version B took 72. Growth is not the whole story: version A has less work to start with, so it wins while n is small, even though it loses for large n.",
    "moral": "Sort once, search many times.",
    "difficulty": 3,
    "serial": 185,
@@ -28085,7 +28085,7 @@ window.SCALEFABLES_BANK = {
     }
    ],
    "answer": 0,
-   "explanation": "Measured at n = 4: version A took 13 steps and version B took 76. Version A wins here too, as it does for large n.",
+   "explanation": "Measured at n = 4: version A took 11 steps and version B took 76. Version A wins here too, as it does for large n.",
    "moral": "Counting against every item is a loop inside a loop; sorting first is cheaper.",
    "difficulty": 3,
    "serial": 186,
