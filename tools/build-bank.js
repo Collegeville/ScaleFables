@@ -581,6 +581,7 @@ function describeArg(arg) {
     if (!top || !count) throw new Error(`describeInput: no wording for ${arg}`);
     return `a list of the ${count} whole numbers ${lo}, ${Number(lo) + 1}, …, ${top}`;
   }
+  if (arg === 'make_list(scrambled(n))') return 'a list of the n whole numbers 0, 1, …, n − 1 in a scrambled order';
   if (arg === 'make_list([i // 2 for i in range(n)])') return 'a list of n whole numbers in which each value appears twice in a row (0, 0, 1, 1, 2, 2, and so on)';
   throw new Error(`describeInput: no wording for ${arg}`);
 }

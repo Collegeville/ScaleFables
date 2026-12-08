@@ -226,6 +226,7 @@
         cache: 'Cache effects',
         'two-ways': 'Two ways to do it',
         grids: 'Grids',
+        sorting: 'Searching and sorting',
       },
       help: `
         <h2>How to play</h2>
