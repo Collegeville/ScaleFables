@@ -137,6 +137,20 @@ test('every code puzzle says what its input holds, and memory questions leave th
   assert.match(d4.parts[0].context.title, /Input: items is a list of the n whole numbers 0, 1, …, n − 1\./);
 });
 
+test('bytes-for-each-step questions show where the bytes and steps come from (issue #43)', () => {
+  const asked = [...committed.daily.flatMap((d) => d.parts), ...committed.unlimited].filter((q) => /How many bytes does it move for each arithmetic step/.test(q.prompt));
+  assert.ok(asked.length);
+  for (const q of asked) {
+    assert.match(q.prompt, /\(\+, −, ×, ÷\)/, q.id);
+    assert.match(q.explanation, /^Each pass reads \w+\[.+ list items? × 8 bytes = \d+ bytes\./, q.id);
+    assert.match(q.explanation, /The arithmetic is \d .+: \d steps?/, q.id);
+  }
+  const cubic = committed.daily.find((d) => d.id === 'sf-d-0032').parts[1];
+  assert.match(cubic.explanation, /reads a\[i\] and writes b\[i\]: 2 list items/);
+  assert.match(cubic.explanation, /x is a plain variable/);
+  assert.match(cubic.explanation, /3 multiplications and 3 additions: 6 steps/);
+});
+
 test('no scenario appears twice in the same week', () => {
   for (let w = 0; w < committed.daily.length / 7; w++) {
     const titles = committed.daily.slice(w * 7, w * 7 + 7).map((d) => d.parts[0].context).filter((c) => c.kind === 'code').map((c) => c.lines.slice(1).join('\n'));
