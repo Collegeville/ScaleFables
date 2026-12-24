@@ -3587,7 +3587,7 @@ window.SCALEFABLES_BANK = {
      "label": "Data",
      "kind": "number",
      "lens": "data",
-     "prompt": "How many bytes does it move for each arithmetic step?",
+     "prompt": "How many bytes does it move for each arithmetic step (+, −, ×, ÷)?",
      "choices": [
       {
        "value": 6,
@@ -3607,7 +3607,7 @@ window.SCALEFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "Counted by running it: each pass reads 2 and writes 1 list items, 24 bytes, and does 2 arithmetic steps. That is 24 ÷ 2 = 12 bytes for each step."
+     "explanation": "Each pass reads a[i] and b[i] and writes c[i]: 3 list items × 8 bytes = 24 bytes. The arithmetic is 1 multiplication and 1 addition: 2 steps, the same as counted by running it. That is 24 ÷ 2 = 12 bytes for each step."
     },
     {
      "id": "sf-d-0030b",
@@ -3659,7 +3659,7 @@ window.SCALEFABLES_BANK = {
    "date": "2026-12-22",
    "level": 2,
    "serial": 30,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0031",
@@ -3820,7 +3820,7 @@ window.SCALEFABLES_BANK = {
      "label": "Data",
      "kind": "number",
      "lens": "data",
-     "prompt": "How many bytes does it move for each arithmetic step?",
+     "prompt": "How many bytes does it move for each arithmetic step (+, −, ×, ÷)?",
      "choices": [
       {
        "value": 2.6666666666666665,
@@ -3840,7 +3840,7 @@ window.SCALEFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "Counted by running it: each pass reads 1 and writes 1 list items, 16 bytes, and does 6 arithmetic steps. That is 16 ÷ 6 = 2.67 bytes for each step.",
+     "explanation": "Each pass reads a[i] and writes b[i]: 2 list items × 8 bytes = 16 bytes. x is a plain variable, not a list item, so using it again moves nothing more. The arithmetic is 3 multiplications and 3 additions: 6 steps, the same as counted by running it. That is 16 ÷ 6 = 2.67 bytes for each step.",
      "moral": "The busiest-looking loop is not always the one that moves the most."
     }
    ],
@@ -3861,7 +3861,7 @@ window.SCALEFABLES_BANK = {
    "date": "2026-12-24",
    "level": 4,
    "serial": 32,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0033",
@@ -4091,7 +4091,7 @@ window.SCALEFABLES_BANK = {
      "label": "Data",
      "kind": "number",
      "lens": "data",
-     "prompt": "How many bytes does it move for each arithmetic step?",
+     "prompt": "How many bytes does it move for each arithmetic step (+, −, ×, ÷)?",
      "choices": [
       {
        "value": 4.8,
@@ -4111,7 +4111,7 @@ window.SCALEFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "Counted by running it: each pass reads 2 and writes 1 list items, 24 bytes, and does 5 arithmetic steps. That is 24 ÷ 5 = 4.8 bytes for each step."
+     "explanation": "Each pass reads x[i] and y[i] and writes d[i]: 3 list items × 8 bytes = 24 bytes. dx and dy are plain variables, not list items, so using them again moves nothing more. The arithmetic is 2 multiplications, 1 addition and 2 subtractions: 5 steps, the same as counted by running it. That is 24 ÷ 5 = 4.8 bytes for each step."
     },
     {
      "id": "sf-d-0035b",
@@ -4201,7 +4201,7 @@ window.SCALEFABLES_BANK = {
    "date": "2026-12-27",
    "level": "capstone",
    "serial": 35,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0036",
@@ -4324,7 +4324,7 @@ window.SCALEFABLES_BANK = {
      "label": "Data",
      "kind": "number",
      "lens": "data",
-     "prompt": "How many bytes does it move for each arithmetic step?",
+     "prompt": "How many bytes does it move for each arithmetic step (+, −, ×, ÷)?",
      "choices": [
       {
        "value": 4,
@@ -4344,7 +4344,7 @@ window.SCALEFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "Counted by running it: each pass reads 2 and writes 0 list items, 16 bytes, and does 2 arithmetic steps. That is 16 ÷ 2 = 8 bytes for each step."
+     "explanation": "Each pass reads a[i] and b[i]: 2 list items × 8 bytes = 16 bytes. The arithmetic is 1 multiplication and 1 addition: 2 steps, the same as counted by running it. That is 16 ÷ 2 = 8 bytes for each step."
     },
     {
      "id": "sf-d-0037b",
@@ -4398,7 +4398,7 @@ window.SCALEFABLES_BANK = {
    "date": "2026-12-29",
    "level": 2,
    "serial": 37,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0038",
@@ -4561,7 +4561,7 @@ window.SCALEFABLES_BANK = {
      "label": "Data",
      "kind": "number",
      "lens": "data",
-     "prompt": "How many bytes does it move for each arithmetic step?",
+     "prompt": "How many bytes does it move for each arithmetic step (+, −, ×, ÷)?",
      "choices": [
       {
        "value": 4,
@@ -4581,7 +4581,7 @@ window.SCALEFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "Counted by running it: each pass reads 1 and writes 0 list items, 8 bytes, and does 2 arithmetic steps. That is 8 ÷ 2 = 4 bytes for each step.",
+     "explanation": "Each pass reads a[i]: 1 list item × 8 bytes = 8 bytes. x is a plain variable, not a list item, so using it again moves nothing more. The arithmetic is 1 multiplication and 1 addition: 2 steps, the same as counted by running it. That is 8 ÷ 2 = 4 bytes for each step.",
      "moral": "The busiest-looking loop is not always the one that moves the most."
     }
    ],
@@ -4602,7 +4602,7 @@ window.SCALEFABLES_BANK = {
    "date": "2026-12-31",
    "level": 4,
    "serial": 39,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0040",
@@ -4842,7 +4842,7 @@ window.SCALEFABLES_BANK = {
      "label": "Data",
      "kind": "number",
      "lens": "data",
-     "prompt": "How many bytes does it move for each arithmetic step?",
+     "prompt": "How many bytes does it move for each arithmetic step (+, −, ×, ÷)?",
      "choices": [
       {
        "value": 21.333333333333332,
@@ -4862,7 +4862,7 @@ window.SCALEFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "Counted by running it: each pass reads 3 and writes 1 list items, 32 bytes, and does 3 arithmetic steps. That is 32 ÷ 3 = 10.67 bytes for each step."
+     "explanation": "Each pass reads a[i - 1], a[i] and a[i + 1] and writes b[i]: 4 list items × 8 bytes = 32 bytes. The arithmetic is 1 division and 2 additions: 3 steps, the same as counted by running it. That is 32 ÷ 3 = 10.67 bytes for each step."
     },
     {
      "id": "sf-d-0042b",
@@ -4948,7 +4948,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-01-03",
    "level": "capstone",
    "serial": 42,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0043",
@@ -5069,7 +5069,7 @@ window.SCALEFABLES_BANK = {
      "label": "Data",
      "kind": "number",
      "lens": "data",
-     "prompt": "How many bytes does it move for each arithmetic step?",
+     "prompt": "How many bytes does it move for each arithmetic step (+, −, ×, ÷)?",
      "choices": [
       {
        "value": 8,
@@ -5089,7 +5089,7 @@ window.SCALEFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "Counted by running it: each pass reads 2 and writes 1 list items, 24 bytes, and does 3 arithmetic steps. That is 24 ÷ 3 = 8 bytes for each step."
+     "explanation": "Each pass reads a[i] and b[i] and writes c[i]: 3 list items × 8 bytes = 24 bytes. The arithmetic is 2 multiplications and 1 addition: 3 steps, the same as counted by running it. That is 24 ÷ 3 = 8 bytes for each step."
     },
     {
      "id": "sf-d-0044b",
@@ -5141,7 +5141,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-01-05",
    "level": 2,
    "serial": 44,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0045",
@@ -5310,7 +5310,7 @@ window.SCALEFABLES_BANK = {
      "label": "Data",
      "kind": "number",
      "lens": "data",
-     "prompt": "How many bytes does it move for each arithmetic step?",
+     "prompt": "How many bytes does it move for each arithmetic step (+, −, ×, ÷)?",
      "choices": [
       {
        "value": 2.2857142857142856,
@@ -5330,7 +5330,7 @@ window.SCALEFABLES_BANK = {
       }
      ],
      "answer": 3,
-     "explanation": "Counted by running it: each pass reads 1 and writes 0 list items, 8 bytes, and does 7 arithmetic steps. That is 8 ÷ 7 = 1.14 bytes for each step.",
+     "explanation": "Each pass reads a[i]: 1 list item × 8 bytes = 8 bytes. x is a plain variable, not a list item, so using it again moves nothing more. The arithmetic is 3 multiplications and 4 additions: 7 steps, the same as counted by running it. That is 8 ÷ 7 = 1.14 bytes for each step.",
      "moral": "The busiest-looking loop is not always the one that moves the most."
     }
    ],
@@ -5351,7 +5351,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-01-07",
    "level": 4,
    "serial": 46,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0047",
@@ -5583,7 +5583,7 @@ window.SCALEFABLES_BANK = {
      "label": "Data",
      "kind": "number",
      "lens": "data",
-     "prompt": "How many bytes does it move for each arithmetic step?",
+     "prompt": "How many bytes does it move for each arithmetic step (+, −, ×, ÷)?",
      "choices": [
       {
        "value": 48,
@@ -5603,7 +5603,7 @@ window.SCALEFABLES_BANK = {
       }
      ],
      "answer": 3,
-     "explanation": "Counted by running it: each pass reads 2 and writes 1 list items, 24 bytes, and does 1 arithmetic step. That is 24 ÷ 1 = 24 bytes for each step."
+     "explanation": "Each pass reads a[i] and b[i] and writes c[i]: 3 list items × 8 bytes = 24 bytes. The arithmetic is 1 addition: 1 step, the same as counted by running it. That is 24 ÷ 1 = 24 bytes for each step."
     },
     {
      "id": "sf-d-0049b",
@@ -5689,7 +5689,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-01-10",
    "level": "capstone",
    "serial": 49,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0050",
@@ -5814,7 +5814,7 @@ window.SCALEFABLES_BANK = {
      "label": "Data",
      "kind": "number",
      "lens": "data",
-     "prompt": "How many bytes does it move for each arithmetic step?",
+     "prompt": "How many bytes does it move for each arithmetic step (+, −, ×, ÷)?",
      "choices": [
       {
        "value": 6,
@@ -5834,7 +5834,7 @@ window.SCALEFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "Counted by running it: each pass reads 2 and writes 1 list items, 24 bytes, and does 2 arithmetic steps. That is 24 ÷ 2 = 12 bytes for each step."
+     "explanation": "Each pass reads y[i] and x[i] and writes y[i]: 3 list items × 8 bytes = 24 bytes. The arithmetic is 1 multiplication and 1 addition: 2 steps, the same as counted by running it. That is 24 ÷ 2 = 12 bytes for each step."
     },
     {
      "id": "sf-d-0051b",
@@ -5886,7 +5886,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-01-12",
    "level": 2,
    "serial": 51,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0052",
@@ -6050,7 +6050,7 @@ window.SCALEFABLES_BANK = {
      "label": "Data",
      "kind": "number",
      "lens": "data",
-     "prompt": "How many bytes does it move for each arithmetic step?",
+     "prompt": "How many bytes does it move for each arithmetic step (+, −, ×, ÷)?",
      "choices": [
       {
        "value": 12,
@@ -6070,7 +6070,7 @@ window.SCALEFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "Counted by running it: each pass reads 1 and writes 0 list items, 8 bytes, and does 1 arithmetic step. That is 8 ÷ 1 = 8 bytes for each step.",
+     "explanation": "Each pass reads a[i]: 1 list item × 8 bytes = 8 bytes. The arithmetic is 1 addition: 1 step, the same as counted by running it. That is 8 ÷ 1 = 8 bytes for each step.",
      "moral": "The busiest-looking loop is not always the one that moves the most."
     }
    ],
@@ -6091,7 +6091,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-01-14",
    "level": 4,
    "serial": 53,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0054",
@@ -6311,7 +6311,7 @@ window.SCALEFABLES_BANK = {
      "label": "Data",
      "kind": "number",
      "lens": "data",
-     "prompt": "How many bytes does it move for each arithmetic step?",
+     "prompt": "How many bytes does it move for each arithmetic step (+, −, ×, ÷)?",
      "choices": [
       {
        "value": 36,
@@ -6331,7 +6331,7 @@ window.SCALEFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "Counted by running it: each pass reads 2 and writes 1 list items, 24 bytes, and does 1 arithmetic step. That is 24 ÷ 1 = 24 bytes for each step."
+     "explanation": "Each pass reads a[i + 1] and a[i] and writes d[i]: 3 list items × 8 bytes = 24 bytes. The arithmetic is 1 subtraction: 1 step, the same as counted by running it. That is 24 ÷ 1 = 24 bytes for each step."
     },
     {
      "id": "sf-d-0056b",
@@ -6417,7 +6417,7 @@ window.SCALEFABLES_BANK = {
    "date": "2027-01-17",
    "level": "capstone",
    "serial": 56,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0057",
@@ -22391,7 +22391,7 @@ window.SCALEFABLES_BANK = {
    "label": "Data",
    "kind": "number",
    "lens": "data",
-   "prompt": "How many bytes does it move for each arithmetic step?",
+   "prompt": "How many bytes does it move for each arithmetic step (+, −, ×, ÷)?",
    "choices": [
     {
      "value": 8,
@@ -22411,11 +22411,11 @@ window.SCALEFABLES_BANK = {
     }
    ],
    "answer": 3,
-   "explanation": "Counted by running it: each pass reads 1 and writes 1 list items, 16 bytes, and does 1 arithmetic step. That is 16 ÷ 1 = 16 bytes for each step.",
+   "explanation": "Each pass reads a[i] and writes b[i]: 2 list items × 8 bytes = 16 bytes. The arithmetic is 1 multiplication: 1 step, the same as counted by running it. That is 16 ÷ 1 = 16 bytes for each step.",
    "moral": "A fast processor spends its life waiting if each step needs new data.",
    "difficulty": 2,
    "serial": 67,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0068",
@@ -22436,7 +22436,7 @@ window.SCALEFABLES_BANK = {
    "label": "Data",
    "kind": "number",
    "lens": "data",
-   "prompt": "How many bytes does it move for each arithmetic step?",
+   "prompt": "How many bytes does it move for each arithmetic step (+, −, ×, ÷)?",
    "choices": [
     {
      "value": 24,
@@ -22456,11 +22456,11 @@ window.SCALEFABLES_BANK = {
     }
    ],
    "answer": 0,
-   "explanation": "Counted by running it: each pass reads 2 and writes 1 list items, 24 bytes, and does 1 arithmetic step. That is 24 ÷ 1 = 24 bytes for each step.",
+   "explanation": "Each pass reads a[i] and b[i] and writes a[i]: 3 list items × 8 bytes = 24 bytes. The arithmetic is 1 addition: 1 step, the same as counted by running it. That is 24 ÷ 1 = 24 bytes for each step.",
    "moral": "A fast processor spends its life waiting if each step needs new data.",
    "difficulty": 2,
    "serial": 68,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-0069",

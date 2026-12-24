@@ -49,6 +49,30 @@ const MODEL = 'Every number is 8 bytes, and every list item read or written trav
 
 const tidyNum = (x) => String(Math.round(x * 100) / 100);
 
+// Shows where a loop's counts come from in its own code (issue #43): which list items each pass
+// reads and writes, and which arithmetic it does. Read from the code shown, then checked against
+// the measured counts, so the words and the measurement can't disagree.
+function walkThrough(l, m) {
+  const body = l.lines.slice(l.lines.findIndex((x) => /^\s+for\b/.test(x)) + 1).filter((x) => /^ {8}/.test(x));
+  const items = (text) => text.match(/\w+\[[^\]]+\]/g) ?? [];
+  const sides = body.map((x) => /^\s*(.+?) = (.+)$/.exec(x).slice(1));
+  const writes = sides.flatMap(([left]) => items(left));
+  const reads = sides.flatMap(([, right]) => items(right));
+  const math = sides.map(([, right]) => right.replace(/\[[^\]]+\]/g, '')).join(' '); // not the i + 1 in a[i + 1]
+  const ops = [['*', 'multiplication'], ['/', 'division'], ['+', 'addition'], ['-', 'subtraction']]
+    .map(([op, name]) => [math.split(` ${op} `).length - 1, name]).filter(([count]) => count);
+  const steps = ops.reduce((sum, [count]) => sum + count, 0);
+  if (reads.length !== m.reads || writes.length !== m.writes || steps !== m.steps) throw new Error(`${l.key}: the code reads as ${reads.length}, ${writes.length}, ${steps}, but measured ${m.reads}, ${m.writes}, ${m.steps}`);
+  const and = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
+  const moved = m.reads + m.writes;
+  const reused = sides.map(([left]) => left).filter((v) => /^\w+$/.test(v) && sides.some(([, right]) => right.split(new RegExp(`\\b${v}\\b`)).length > 2));
+  return [
+    `Each pass reads ${and(reads)}${writes.length ? ` and writes ${and(writes)}` : ''}: ${moved} list ${moved === 1 ? 'item' : 'items'} × 8 bytes = ${m.bytes} bytes.`,
+    ...(reused.length ? [`${and(reused)} ${reused.length === 1 ? 'is a plain variable' : 'are plain variables'}, not ${reused.length === 1 ? 'a list item' : 'list items'}, so using ${reused.length === 1 ? 'it' : 'them'} again moves nothing more.`] : []),
+    `The arithmetic is ${and(ops.map(([count, name]) => `${count} ${name}${count === 1 ? '' : 's'}`))}: ${m.steps} ${m.steps === 1 ? 'step' : 'steps'}, the same as counted by running it.`,
+  ].join(' ');
+}
+
 function plan({ rng, measureAll, seed, weeks }) {
   // ---- measure every loop: bytes and arithmetic per pass
   const call = (l) => `${/def (\w+)\(/.exec(l.lines[0])[1]}(${Array.from({ length: l.arrays }, () => 'make_list(range(1, n + 3))').join(', ')}, n)`;
@@ -91,7 +115,7 @@ function plan({ rng, measureAll, seed, weeks }) {
     steps: (l, r) => q('Data', 'number', 'How many arithmetic steps (+, −, ×, ÷) does each pass do?', pick(r, M[l.key].steps, [1, 2, 3, 4, 5, 6, 7, 8], String), `${said(M[l.key])} Plain counting of the loop itself is left out.`),
     balance: (l, r) => {
       const m = M[l.key];
-      return q('Data', 'number', 'How many bytes does it move for each arithmetic step?', pick(r, m.balance, [m.bytes, m.balance * 2, m.balance / 2, m.bytes + 8, m.balance * 1.5], (v) => `${tidyNum(v)} bytes`), `${said(m)} That is ${m.bytes} ÷ ${m.steps} = ${tidyNum(m.balance)} bytes for each step.`);
+      return q('Data', 'number', 'How many bytes does it move for each arithmetic step (+, −, ×, ÷)?', pick(r, m.balance, [m.bytes, m.balance * 2, m.balance / 2, m.bytes + 8, m.balance * 1.5], (v) => `${tidyNum(v)} bytes`), `${walkThrough(l, m)} That is ${m.bytes} ÷ ${m.steps} = ${tidyNum(m.balance)} bytes for each step.`);
     },
     // One core, against memory: which takes longer per pass?
     bound: (l, r, k) => {
